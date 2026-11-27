@@ -1,4 +1,32 @@
-# Status — 2026-08-02, end of the launch/modeling phase
+# Status — 2026-11-26: v1.4.5 on prod, nothing unreleased
+
+## Open, as of 2026-11-26
+
+**Owner to rule** (one sentence each):
+- Takibi inside the Jikaro: the manual wants a base plate and stand; the stand is not in the catalogue. Add it?
+- Jikaro compact form: 885 / 365 here vs 890 / 370 in its manual.
+- LV-091: width and depth may be swapped.
+- CK-160 BBQ box: enforce "no mixed halves"?
+- Gear bags in a frame: open or closed?
+- `roundedBox` leaves radii of 10 mm or less sharp (left on purpose: rounding them changes the whole catalogue's look).
+- Defaults taken on the evidence, the owner's to overturn: shared joint for frames joined end to end;
+  GS-450R plate 250 x 360; boards 14 / 9 mm; GS-230 without its windscreen in a frame.
+- Stakes are not billed: the catalogue has no stake part, so billing them needs a choice of which stake.
+
+**Parked by the owner** (do not raise): heat-clearance rule (`data/heat-clauses-2026-08-02.json`,
+start from `proposed_rules`); photo mode; tent/shell bodies (need photogrammetry or image-to-3D);
+real campsite pads; the AI entry's remote MCP (stage 3; llms.txt + core + `scripts/igt.mjs` work);
+GS-230 photo top.
+
+**Tarps (dev only, the public build hides shelters):** Octa tip horns ~10 deg too steep in the side
+elevation (point-loaded tip node); TAKIBI Evo Pro and Penta have no cut pattern and bill the cloth
+only. Their manuals are not in `data/buffer/manuals/` yet. Worth doing before tarps go public.
+
+**Not gaps:** GF-051/052 are excluded from the layout system on purpose (fixed garden furniture,
+see overrides). Set-content quantities are not modelled, but the app shows no set-vs-parts saving,
+so nothing a visitor sees depends on them.
+
+## History
 > **2026-11-18: model audit, batch 2 released as v1.4.3** (merged 2026-11-15). Every planner-visible
 > finding of the 2026-11-11 audit is now fixed: seven family branches (frames, boards, cooking,
 > racks, fire and layout tables, self-contained tables, seating), each rebuilt against the
@@ -221,7 +249,7 @@ two operational steps remain, both the owner's (below).
   Live-fire tested: a planted regression was caught by exactly its assertion and the push
   was blocked.
 
-## Owner's two steps before sharing the link
+## Owner's two steps before sharing the link (both settled: the task runs; the site went public 2026-09-30)
 
 1. Install the keepalive task (elevated PowerShell):
    `powershell -ExecutionPolicy Bypass -File scripts\install-task.ps1`
