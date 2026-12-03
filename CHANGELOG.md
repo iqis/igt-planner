@@ -6,6 +6,13 @@ a new feature bumps the minor number, a fix the patch. Released versions are on
 
 ## [Unreleased]
 
+- **Twelve more Snow Peak parts.** The MK Stove builds into the middle of a frame, between trays,
+  as its manual says; the planner refuses it off centre. The Takudo kerosene stove hangs in a
+  frame, and the IGT shogi board drops in like a table top. The Mesh Rack Stand, Gabbing Stand,
+  Single Action Rack and Single Action Table stand beside the table. The Gear Container (three
+  colours), the Gear Tote M and the Table Top Architect set are in the catalogue.
+- **Half net + half griddle.** The Double BBQ Box and the Takibi's grill bridge can now take a
+  half net beside the half griddle (S-029HA + S-029HD). Both go on the bill.
 - **Other makers' inserts.** 24 slot inserts from Camping Moon, BUENOFE, 37Camp and Biloc, in a
   section of their own, grouped by maker. Each one is checked against the IGT slot first: its
   maker's published size has to fit what we measured off Snow Peak's own parts, or Kōrogi has to

@@ -1,4 +1,29 @@
-# Status — 2026-12-02: v1.4.6 on prod (Snow Peak's autumn-2026 parts + the side tray)
+# Status — 2026-12-02: v1.4.6 on prod; dev ahead (third-party inserts, store refresh, 12 new parts)
+
+## 2026-12-02 (later): the 12 watch candidates IN, CK-160 half net + half griddle (dev; prod on hold)
+
+- **Owner: 都收吧** -- all 12 store-watch candidates are catalogue parts (`_add`, each with its
+  evidence); `store_watch.py --report` now finds 0 IGT products missing.
+  - **ST-110 MK Stove** (slot, span 4): manual p.5 frames CK-149/150/903/904 (+GF-015, not a host),
+    trays CK-026/CK-085, shelter legs 300/400; p.9 必ず中央に -> new `centre_only` + problem
+    `w.stove.centre` (3-unit: half-unit tray each side; 4-unit: 1-unit tray each side). Span MEASURED
+    off the front elevation (stand 507); chimney 2000 ESTIMATED (p.11 sketch, not to scale).
+    `mkStoveGroup`. Store-only, 390,500 yen.
+  - **KH-002BK Takudo** (slot, span 3): manual gives 334 h x 371 x 358 only; the in-frame set-up
+    (hangs by its guard in a ~1.5-unit opening, top plate 20 proud) is READ OFF THE PHOTOS.
+    Shelter-only stove (manual p.15). `takudoGroup`.
+  - **PG-025 IGT Shogi Board** (slot, span 3, 377 x 360 x 18; JP point gift, US $290). `shogiBoardGroup`.
+  - **CK-055 Mesh Rack Stand, DB-030 Gabbing Stand, LV-250 Single Action Rack, LV-010TR Single Action
+    Table M (bamboo)**: free-standing props (role seating; `meshRackStandGroup`, `gabbingStandGroup`,
+    `oneActionRackGroup`, `oneActionTableGroup`).
+  - **FES-366-BG/GR/OR Gear Container** (storage, holds 1 unit), **BG-016 Gear Tote M** (case; the
+    US sells it as the Jikaro Carrying Case), **FK-347 TTA set** (CK-300 x2 + CK-303): catalogue parts.
+- **CK-160 half net + half griddle (owner: 允许):** surface `mix` = S-029HA + S-029HD, on the
+  CK-160 (module menu) and on the Takibi's grill bridge (chip `tak.mix`), billed one each.
+  S-029HD is the US 340 x 208 x 33 (UK prints 380 x 215 x 40); its third photo shows it beside a half
+  net on the CK-160. `halfGriddleInto` / `halfGriddleGroup` (bench).
+- Caught before commit: this change's first part.js edit was a brace-less `if` that sent every bench part past the grill branch to
+  the ridged plate; fixed, and the smoke now counts the stoves' meshes on the bench.
 
 ## 2026-12-02: store data, the monthly watch, and four open rulings (dev; prod on hold)
 
@@ -12,10 +37,8 @@
 - **Monthly watch:** task `IgtStoreWatch` (install-watch-task.ps1; 3rd of the month 13:00 UTC,
   runhidden) runs `store_watch.py --report --ntfy`: pushes only on a NEW IGT product not in the
   catalogue, a newly unlisted part, or a price move vs the last report (`data/runs/*_store-watch/`).
-  Decided non-parts go in `catalog/store_watch.json` `ignore`. Owner to rule on today's 12 candidates:
-  ST-110 MK Stove (store-only, IGT plate), KH-002BK Takudo, FES-366 Gear Container x3, FK-347 TTA set,
-  PG-025 IGT shogi board, BG-016 Gear Tote M, CK-055 / DB-030 stands, LV-250 One Action Rack,
-  LV-010TR Renewed Single Action Table M.
+  Decided non-parts go in `catalog/store_watch.json` `ignore`. Today's 12 candidates: all taken in
+  (owner: 都收吧), see the section above.
 - **Takibi in the Jikaro (owner: 要补上):** ST-032BSR Base Plate Stand L/M added (`_add`, role
   takibi_option, `baseStandGroup`: X of two waisted slotted plates, 440x440x107). `core.takibiGround`:
   in a Jikaro's opening the plate AND stand are required (ST-050 manual 必ず…使用), shown ON + locked,
@@ -27,11 +50,7 @@
   spec 580 x 650 x 690, seat 300 (was estimated 600 x 600 x 640 / 260).
 - **Gear bags in a frame: closed** (owner: 合上) -- already drawn so (`gearBagGroup`), no change.
 - **Stakes: not billed** (owner: 不用加).
-- **CK-160 "no mixed halves": explained to the owner, awaiting a ruling.** New evidence against the
-  rule: the US S-029HD page says it goes 'within the Takibi Fire & Grill or the Double BBQ Box', the US
-  sells S-029HSET (S-029HA + S-029HD) as dual surfaces, and S-029HA's JP copy says pair it with a
-  same-size half griddle. Its size is unsettled: UK 380 x 215 x 40, US 13.4" x 8.2" x 1.3" (~340 x 208
-  x 33). The old '20mm too deep' came from the 380.
+- **CK-160 "no mixed halves":** ruled later the same day (owner: 允许), see the section above.
 
 ## 2026-12-02: third-party inserts -- 24 IN (dev), prod awaits the owner
 
@@ -73,9 +92,8 @@ punctuation and image lists on ~100 parts and dropped CK-218's JP specs, since i
 
 ## Open, as of 2026-11-26
 
-**Owner to rule** (one sentence each; the Takibi stand, Jikaro 890/370, LV-091, gear bags and
-stakes were ruled 2026-12-02, see the top):
-- CK-160 BBQ box: offer a half net + half griddle (S-029HA + S-029HD)? Evidence at the top.
+**Owner to rule** (one sentence each; the Takibi stand, Jikaro 890/370, LV-091, gear bags, stakes,
+the CK-160 mix and the 12 watch candidates were ruled 2026-12-02, see the top):
 - `roundedBox` leaves radii of 10 mm or less sharp (left on purpose: rounding them changes the whole catalogue's look).
 - Defaults taken on the evidence, the owner's to overturn: shared joint for frames joined end to end;
   GS-450R plate 250 x 360; boards 14 / 9 mm; GS-230 without its windscreen in a frame.

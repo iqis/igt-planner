@@ -1000,13 +1000,16 @@ const LID_PROUD = 15;
 // bear on the Grill Bridge's rails, and it is a coincidence of the useful kind that the size which
 // spans a 445 bridge is also the size that drops into a 500 x 360 box.
 //
-// Three options, every one a real SKU on the bill:
+// Four options, every one a real SKU on the bill:
 //   nets    what it SHIPS with -- 焼き網 x2, one per unit, already on the box's own line
 //   halves  S-029HA 焼アミハーフ Pro. x2, 339 x 206 each -- cross-listed on the CK-160
+//   mix     S-029HA + S-029HD: one half net, one half griddle (owner, 2026-12-02: 允许). The US
+//           S-029HD page says to use it 'within the Takibi Fire & Grill or the Double BBQ Box', and
+//           its third photo (gallery S-029HD 02) is exactly this: the half griddle beside a half
+//           net on the CK-160's lift frame. The US sells the pair as S-029HSET. Its size is the US
+//           one, 13.4 x 8.2 x 1.3 in (~340 x 208 x 33); the UK's 380 x 215 x 40 is what once made
+//           it look 20mm too deep for the 360, and the photo shows it fits.
 //   plate   GR-006, 500 x 330 -- FULL size: it replaces BOTH nets, not one
-// There is deliberately NO net+plate mix: the only half-size plate Snow Peak makes (S-029HD) is
-// 20mm too deep for the CK-160's 360 and is not on its 関連アイテム list, so that combination would
-// be a shape with no part behind it.
 /** Double BBQ Box (CK-160; JP リフトアップBBQ BOX, "lift-up"): a charcoal BBQ that drops into the
  *  frame. Its manual settles what it is, and it is NOT the grate-half + griddle-half the old bbq
  *  branch drew. There is no griddle:
@@ -1118,6 +1121,11 @@ export function bbqBoxGroup(w, d, h, { color = 0xb9bec4, bodyW = 500, bodyH = 80
     // S-029HA x2, side by side: each lies 206 along the rails and 339 across. (They were turned
     // the other way, 339 along, and overlapped into one 551 x 206 strip.)
     for (const sx of [-1, 1]) net(206, 339, sx * 106);
+  } else if (surface === "mix") {
+    // S-029HA + S-029HD: the half net on one side, the half griddle in the other half's place,
+    // its end tabs on the same rails the net's rim rests on (gallery S-029HD 02).
+    net(206, 339, -106);
+    halfGriddleInto(g, lift + 2, 106, 0);
   } else {
     for (const sx of [-1, 1]) net(lfW / 2 - 3, lfD - 8, sx * (lfW / 4 + 1.5));   // the 焼き網 it ships with
   }
@@ -1289,6 +1297,9 @@ export function moduleGroup(p, w, d, h, color, topTex = null, cfg = null) {
   if (p.shape === "bin") return binGroup(w, d, h, { open: true, color });
   if (p.shape === "slab") return null;
   // The Alma Stove is an appliance standing IN the slot, chimney and all -- its own builder.
+  if (base === "ST-110") return mkStoveGroup(p.assembled_mm?.w ?? w, p.assembled_mm?.d ?? d, p.assembled_mm?.h ?? h, { chimney: p.chimney_mm });
+  if (base === "KH-002BK") return takudoGroup(p.assembled_mm?.w ?? w, p.assembled_mm?.d ?? d, p.assembled_mm?.h ?? h, { rise: p.rise_mm ?? 20 });
+  if (base === "PG-025") return shogiBoardGroup(p.assembled_mm?.w ?? w, p.assembled_mm?.d ?? d, p.assembled_mm?.h ?? h);
   if (base === "ST-210") return almaStoveGroup(p.assembled_mm?.w ?? w, p.assembled_mm?.d ?? d, p.assembled_mm?.h ?? h, { chimney: p.chimney_mm });
   const bspec = burnerOf(p.sku);
   // GP-040 is not a burner -- it is the bare wire frame the GS-1000 stands in. Its own shape,
@@ -4298,7 +4309,8 @@ export function grillNetGroup(w, d, h, color) {
  *  at its own published size:
  *    net     ST-032MAR  焼アミPro.L         484 x 352 x 19   stainless
  *    plate   GR-006     グリルプレート黒皮鉄板  500 x 330 x 35   2.5mm black steel
- *    halves  S-029HA x2 焼アミハーフ Pro.     339 x 206 x 18   two side by side */
+ *    halves  S-029HA x2 焼アミハーフ Pro.     339 x 206 x 18   two side by side
+ *    mix     S-029HA + S-029HD              one half net, one half griddle (~340 x 208 x 33) */
 function surfaceInto(g, kind, y) {
   const netMat = metal(0xd0d4d9, 0.5, 0.4), plateMat = metal(0x33373d, 0.42, 0.55);
   const net = (nw, nd, cx) => {
@@ -4318,6 +4330,7 @@ function surfaceInto(g, kind, y) {
   // two half nets side by side, each 206 along the bridge's rails and 339 across them (they
   // were turned the other way and overlapped into one strip)
   if (kind === "halves") { net(206, 339, -106); net(206, 339, 106); return; }
+  if (kind === "mix") { net(206, 339, -106); halfGriddleInto(g, y + 2, 106, 0); return; }
   if (kind === "plate") {
     grillPanInto(g, y + 23);                             // the same pan the bench draws
   }
@@ -4865,7 +4878,8 @@ export const PROP_BUILDERS = {
   folding: foldingChairGroup, lowbeach: lowBeachChairGroup, sofa: campfieldSofaGroup,
   cushion: loungeCushionGroup, bench: foldingBenchGroup, shelf: bambooShelfGroup,
   take: takeChairGroup, takibi: takibiGroup, gs1000: gs1000Group, cooler: coolerGroup,
-  noga: nogaTableGroup,
+  noga: nogaTableGroup, meshrack: meshRackStandGroup, gabbing: gabbingStandGroup,
+  rack: oneActionRackGroup, oneaction: oneActionTableGroup,
 };
 
 /** A free-standing part -- a chair, a fire pit, a stove -- from its catalog record.
@@ -5003,6 +5017,24 @@ export function grillPanGroup() {
   return { group: g, body: grillPanInto(g, 0) };
 }
 
+/** S-029HD Grill Plate Half Deep Depth: a deep black-iron half pan -- flared walls, a flat floor
+ *  with a raised border pressed into it, and a tab off each END that rests on the rails (hero and
+ *  the two in-use photos, gallery S-029HD). Size is the US store's 13.4 x 8.2 x 1.3 in, ~340 x 208 x
+ *  33 over the tabs; the UK prints 380 x 215 x 40. Laid like the half net it pairs with: 208 along
+ *  the rails (x), 340 across them (z), the tabs at the z ends. The tab length (20 each) and the
+ *  wall's flare are read off the photos. `top` = the tabs' upper face. */
+function halfGriddleInto(g, top, x = 0, z = 0) {
+  const iron = metal(0x2b2d31, 0.35, 0.6);
+  const pan = panInto(g, iron, { w: 208, d: 300, fw: 184, fd: 276, h: 33, r: 12, top, x, z });
+  for (const sz of [-1, 1]) box(g, 150, 3, 22, 1, iron, x, top - 1.5, z + sz * 160);
+  box(g, 164, 1.5, 256, 0, metal(0x3a3d42, 0.3, 0.65), x, top - 33 + 1, z);   // the pressed border's field
+  return pan;
+}
+export function halfGriddleGroup() {
+  const g = new THREE.Group();
+  return { group: g, body: halfGriddleInto(g, 0) };
+}
+
 /** DB-005 Garbage Frame: one bent wire. A rectangular hoop that holds a bag open, standing out
  *  from a table's edge; both of its long runs step up over their middle third (the published 44),
  *  and three black-capped prongs reach back from the run at the table: the two outer ones under
@@ -5037,9 +5069,9 @@ export function garbageFrameGroup(w = 255, d = 320, h = 44, color = 0xc9cdd2) {
  *  lid, a webbing strap with a buckle down each quarter of the two long faces, the straps
  *  carrying on up into two handles that meet in a grip over the middle, and a grab loop on each
  *  end (hero). The published size is the INNER cavity; it is drawn at that size. Top at y = 0. */
-export function softBoxGroup(w, d, h) {
+export function softBoxGroup(w, d, h, { cloth: clothHex = 0x1d1e21 } = {}) {
   const g = new THREE.Group();
-  const cloth = metal(0x1d1e21, 0, 0.92), web = metal(0x111214, 0, 0.85), trim = metal(0x45484d, 0.15, 0.65);
+  const cloth = metal(clothHex, 0, 0.92), web = metal(0x111214, 0, 0.85), trim = metal(0x45484d, 0.15, 0.65);
   const body = new THREE.Mesh(roundedBox(w * MM, h * MM, d * MM, 16 * MM), cloth);
   body.position.y = -h / 2 * MM;
   g.add(body);
@@ -5320,6 +5352,205 @@ export function nogaTableGroup(w = 543, d = 496, h = 400, { frame = 0x1e2023 } =
     bentTube(g, [[bx, h * f, -(zFoot + (zTop - zFoot) * f)], [bx, h * f, zFoot + (zTop - zFoot) * f]], 7, black);
   }
   return { group: g, body: top };
+}
+
+/** MK Stove (ST-110; MKストーブ): a wood stove for the Meraku Pro. shelter that ALSO builds into an IGT
+ *  frame. Published: 590 x 360 x 480 (h) with part of the chimney; 23.5kg. Manual p.9: two people
+ *  set it 必ずIGTフレームの中央に -- in the middle of the frame -- with stainless trays in the gap
+ *  either side; p.5 lists the frames (CK-149/150/903/904, GF-015) and trays (CK-026, CK-085).
+ *  Read off the front elevation (gallery ST-110 06, measured): the stand is 507 across its feet --
+ *  two IGT units, the 500 that drops into the slots -- and 154 high; a louvred skirt 60; a firebox
+ *  254 with the big window on EACH long side (商品説明: 本体の長辺に…2面の大きな耐熱ガラス) and a
+ *  feed door at each end; a flue collar mid-top. The chimney is phi 80 (manual p.8: Φ8 sections);
+ *  its height in a frame is NOT published -- `chimney` is read off the manual's p.11 sketch (~1.5 m
+ *  over the stove's top), which is not drawn to scale. ESTIMATED.
+ *  Local y = 0 is the frame's working top; the stand's feet sit 15 below it on the slot ledges.
+ *  `w` = along the rail (590), `d` = across the frame (360). */
+export function mkStoveGroup(w = 590, d = 360, h = 480, { chimney = 2000 } = {}) {
+  const g = new THREE.Group();
+  const steel = metal(0xc9ccd0, 0.62, 0.4), dark = metal(0x3b3e43, 0.4, 0.6), black = metal(0x16171a, 0.2, 0.8);
+  const glass = new THREE.MeshStandardMaterial({ color: 0x2a3036, metalness: 0.1, roughness: 0.08,
+    transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide });
+  const sink = 15, stand = 154, skirt = 60, fire = h - stand - skirt - 12;
+  const y0 = -sink, ys = y0 + stand, yf = ys + skirt, yt = yf + fire;
+  // the stand: a post at each corner of the two-unit footprint, rails round its foot, the ash drawer
+  const sw = 507, px = sw / 2 - 10, pz = d / 2 - 10;
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) box(g, 20, stand, 20, 2, steel, sx * px, y0 + stand / 2, sz * pz);
+  for (const sz of [-1, 1]) box(g, sw, 12, 20, 2, steel, 0, y0 + 6, sz * pz);
+  for (const sx of [-1, 1]) box(g, 20, 12, d, 2, steel, sx * px, y0 + 6, 0);
+  const base = box(g, 330, 76, 300, 3, dark, 0, y0 + 74, 0);              // the ash drawer
+  box(g, 40, 6, 3, 1, black, 0, y0 + 80, 151);
+  // the louvred skirt, a little wider than the stand
+  box(g, w - 40, skirt, d - 16, 3, steel, 0, ys + skirt / 2, 0);
+  for (const sz of [-1, 1]) for (let i = -4; i <= 4; i++) box(g, 30, 6, 1.5, 0, black, i * 56, ys + skirt * 0.55, sz * ((d - 16) / 2 + 0.5));
+  // the firebox: a window in each long side, a feed door in each end, the top plate and flue collar
+  const bw = w - 30, bd = d - 20;
+  box(g, bw, fire, bd, 4, steel, 0, yf + fire / 2, 0);
+  for (const sz of [-1, 1]) {
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(440 * MM, 140 * MM), glass);
+    pane.position.set(0, (yf + fire * 0.58) * MM, sz * (bd / 2 + 1) * MM);
+    g.add(pane);
+    box(g, 440, 4, 4, 0, black, 0, yf + fire * 0.58 + 72, sz * (bd / 2 + 2));
+    box(g, 440, 4, 4, 0, black, 0, yf + fire * 0.58 - 72, sz * (bd / 2 + 2));
+  }
+  for (const sx of [-1, 1]) {
+    box(g, 4, fire * 0.6, bd * 0.7, 2, dark, sx * (bw / 2 + 2), yf + fire * 0.5, 0);           // feed door
+    bentTube(g, [[sx * (bw / 2 + 2), yt - 40, -90], [sx * (w / 2 + 6), yt - 40, -90],
+      [sx * (w / 2 + 6), yt - 40, 90], [sx * (bw / 2 + 2), yt - 40, 90]], 5, steel, { rad: 10 });   // handle
+  }
+  box(g, w - 10, 12, d - 6, 3, steel, 0, yt + 6, 0);
+  for (const sz of [-1, 1]) for (let i = -6; i <= 6; i++) box(g, 4, 2, 24, 0, black, i * 42, yt + 12.5, sz * (d / 2 - 30));
+  const R = 40, flue = 30, c0 = yt + 12 + flue, c1 = chimney - sink;
+  cyl(g, R + 6, R + 6, flue, 24, steel, 0, yt + 12 + flue / 2, 0);
+  if (c1 > c0) {
+    cyl(g, R, R, c1 - c0, 24, steel, 0, (c0 + c1) / 2, 0);
+    for (let y = c0 + 400; y < c1 - 50; y += 400) cyl(g, R + 2.5, R + 2.5, 14, 24, steel, 0, y, 0);
+  }
+  return { group: g, body: base };
+}
+
+/** Takudo (KH-002BK; タクード): a wick kerosene stove whose wire guard lets it HANG in an IGT
+ *  opening (商品説明: IGTフレームにセットができます). Manual p.14 外形寸法 (置台を含む): 334 high, 371
+ *  wide, 358 deep; the store rounds to 380 x 380 x 340. Neither says how it sets in the frame;
+ *  the store photos (gallery KH-002BK 02/03) do: the guard's top ring sits in an opening about
+ *  1.5 units long between trays, its two wire handles out over the trays' edges, the black top
+ *  plate a little proud of the table and the tank hanging below. Drawn so: `rise` (the top plate
+ *  over the working top) and the 1.5-unit opening are READ OFF THE PHOTOS, not published.
+ *  Local y = 0 is the frame's working top. */
+export function takudoGroup(w = 371, d = 358, h = 334, { rise = 20 } = {}) {
+  const g = new THREE.Group();
+  const black = metal(0x141518, 0.3, 0.55), grey = metal(0x9aa3ad, 0.55, 0.4), chrome = metal(0xd9dde2, 0.9, 0.2);
+  const yb = rise - h;                                      // the 置台's underside
+  cyl(g, d / 2, d / 2, 14, 40, black, 0, yb + 7, 0);        // 置台, the stand tray
+  const tank = cyl(g, 150, 150, 96, 40, black, 0, yb + 14 + 48, 0);
+  cyl(g, 120, 130, 70, 40, grey, 0, yb + 110 + 35, 0);      // the wick body and its knob ring
+  cyl(g, 18, 18, 30, 16, metal(0xb3332b, 0.2, 0.6), 0, yb + 140, 132, Math.PI / 2);
+  cyl(g, 100, 108, h - 210, 40, black, 0, yb + 180 + (h - 210) / 2 - 15, 0);   // 燃焼筒
+  cyl(g, 135, 135, 12, 40, black, 0, rise - 6, 0);          // 天板
+  // the wire guard: rods on a circle, rings at its foot, middle and top, a handle out each end
+  const gr = 165;
+  for (let i = 0; i < 14; i++) {
+    const a = (i / 14) * Math.PI * 2;
+    bentTube(g, [[gr * Math.cos(a), yb + 30, gr * Math.sin(a)], [gr * Math.cos(a), rise - 18, gr * Math.sin(a)]], 2.5, chrome);
+  }
+  const ring = (y, r) => bentTube(g, Array.from({ length: 24 }, (_, k) =>
+    [r * Math.cos(k / 24 * Math.PI * 2), y, r * Math.sin(k / 24 * Math.PI * 2)]), 2.5, chrome, { closed: true });
+  ring(yb + 30, gr); ring(yb + 160, gr); ring(rise - 18, gr);
+  for (const sx of [-1, 1]) bentTube(g, [[sx * gr, rise - 18, -55], [sx * (w / 2 + 4), 2, -55],
+    [sx * (w / 2 + 4), 2, 55], [sx * gr, rise - 18, 55]], 2.5, chrome, { rad: 8 });
+  return { group: g, body: tank };
+}
+
+/** IGT Shogi Board (PG-025; IGT将棋盤): a 1.5-unit hinoki board that drops into the frame like a
+ *  table top (商品説明: IGT規格の1.5ユニットサイズ) and folds in half for its bag. Its size prints
+ *  garbled on the JP page (37736018(h)mm = 377 x 360 x 18); the US page sells it as IGT Shogi.
+ *  A 9 x 9 grid of ink lines with the four star points, the fold across the middle. Top at y = 0. */
+export function shogiBoardGroup(w = 377, d = 360, h = 18) {
+  const g = new THREE.Group();
+  const hinoki = new THREE.MeshStandardMaterial({ color: 0xe6c993, metalness: 0, roughness: 0.75 });
+  const ink = new THREE.MeshStandardMaterial({ color: 0x2a2219, metalness: 0, roughness: 0.9 });
+  const body = box(g, w, h, d, 2, hinoki, 0, -h / 2, 0);
+  box(g, 1.2, 0.6, d, 0, metal(0x8b6c3e, 0.2, 0.8), 0, 0.1, 0);            // the fold
+  const gw = 300, gd = 330;                                                // 9 x 9, cells longer than wide
+  for (let i = 0; i <= 9; i++) {
+    box(g, 1.2, 0.4, gd, 0, ink, -gw / 2 + (i * gw) / 9, 0.2, 0);
+    box(g, gw, 0.4, 1.2, 0, ink, 0, 0.2, -gd / 2 + (i * gd) / 9);
+  }
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(g, 3, 3, 0.6, 10, ink, sx * gw / 6, 0.3, sz * gd / 6);
+  return { group: g, body };
+}
+
+// The two Field Kitchen stands share one frame (CK-055, DB-030: both 500 x 360 x 630, スタンド
+// フレーム／アルミニウム合金・ナイロン). DB-030's photo of the bare frame (gallery DB-030 04): at
+// each end a foot bar with two black caps, a hub on it, and two poles rising from the hub in a V to
+// the top corners; a low bar joins the two hubs. What hangs in it differs.
+function stationStandInto(g, w, d, h, alu, cap) {
+  const ex = w / 2 - 20, hubY = 45;
+  for (const sx of [-1, 1]) {
+    box(g, 26, 22, d - 40, 3, alu, sx * ex, 11, 0);                     // the foot bar
+    for (const sz of [-1, 1]) box(g, 30, 26, 30, 6, cap, sx * ex, 13, sz * (d / 2 - 28));
+    box(g, 40, 40, 40, 6, cap, sx * ex, hubY, 0);                       // the hub
+    for (const sz of [-1, 1]) bentTube(g, [[sx * ex, hubY, 0], [sx * (w / 2 - 6), h - 6, sz * (d / 2 - 6)]], 8, alu);
+  }
+  bentTube(g, [[-ex, hubY, 0], [ex, hubY, 0]], 8, alu);
+}
+/** Mesh Rack Stand (CK-055): the shared stand with a black mesh box hung in it -- three chrome wire
+ *  shelves inside, a curved zip door in the front (gallery CK-055). The box's depth below the top and
+ *  the shelf heights are read off the photos. Floor at y = 0. */
+export function meshRackStandGroup(w = 500, d = 360, h = 630, { frame = 0xc9cdd2, fabric = 0x1b1c1f } = {}) {
+  const g = new THREE.Group();
+  const alu = metal(frame, 0.6, 0.35), cap = metal(0x151618, 0.2, 0.8);
+  stationStandInto(g, w, d, h, alu, cap);
+  const mesh = new THREE.MeshStandardMaterial({ color: fabric, metalness: 0, roughness: 0.9,
+    transparent: true, opacity: 0.72, side: THREE.DoubleSide, depthWrite: false });
+  const top = 470, bw = w - 24, bd = d - 24;
+  const body = box(g, bw, top, bd, 6, mesh, 0, h - top / 2 - 4, 0);
+  box(g, bw + 6, 10, bd + 6, 4, new THREE.MeshStandardMaterial({ color: fabric, roughness: 0.9 }), 0, h - 4, 0);
+  const wire = metal(0xd6d9dd, 0.85, 0.25);
+  for (const y of [h - 150, h - 280, h - 410]) box(g, bw - 20, 4, bd - 20, 0, wire, 0, y, 0);
+  return { group: g, body };
+}
+/** Gabbing Stand (DB-030): the shared stand with a tarpaulin dust bag hung in it -- open top, its
+ *  hem turned down over the rim, poly bags inside held by velcro (gallery DB-030). Floor at y = 0. */
+export function gabbingStandGroup(w = 500, d = 360, h = 630, { frame = 0xc9cdd2, fabric = 0x1b1c1f } = {}) {
+  const g = new THREE.Group();
+  const alu = metal(frame, 0.6, 0.35), cap = metal(0x151618, 0.2, 0.8);
+  stationStandInto(g, w, d, h, alu, cap);
+  const tarp = new THREE.MeshStandardMaterial({ color: fabric, metalness: 0.05, roughness: 0.55, side: THREE.DoubleSide });
+  const bw = w - 24, bd = d - 24, depth = 440;
+  const body = new THREE.Mesh(new THREE.BoxGeometry(bw * MM, depth * MM, bd * MM).toNonIndexed(), tarp);
+  body.position.y = (h - depth / 2) * MM;
+  g.add(body);
+  for (const sz of [-1, 1]) box(g, bw + 8, 70, 4, 2, tarp, 0, h - 35, sz * (bd / 2 + 2));   // the cuff
+  for (const sx of [-1, 1]) box(g, 4, 70, bd + 8, 2, tarp, sx * (bw / 2 + 2), h - 35, 0);
+  box(g, bw - 6, 2, bd - 6, 0, metal(0x9a9da2, 0, 0.6), 0, h - 6, 0);                       // the poly bag's mouth
+  return { group: g, body };
+}
+
+/** Single Action Rack (LV-250; ワンアクションラック): a black frame that springs open in one motion
+ *  and two natural-wood boards laid on it. 1020 x 360 x 830; the upper board's top at 830, the
+ *  lower at 400 -- the IGT Standing and Low heights (商品説明). From the photos (gallery LV-250): two
+ *  legs at each end splaying slightly outward to the foot, a rail under each board along both long
+ *  sides, a thin diagonal stay below each board at the ends. Floor at y = 0. */
+export function oneActionRackGroup(w = 1020, d = 360, h = 830, { frame = 0x1b1c1e, wood = 0x6e4a2c, shelves = [400, h] } = {}) {
+  const g = new THREE.Group();
+  const blk = metal(frame, 0.35, 0.55);
+  const oak = new THREE.MeshStandardMaterial({ color: wood, metalness: 0, roughness: 0.7 });
+  const t = 22, topX = w / 2 - 120, footX = w / 2 - 70, z = d / 2 - 18;
+  let body = null;
+  for (const y of shelves) {
+    const b = box(g, w, t, d, 2, oak, 0, y - t / 2, 0);
+    body = body || b;
+    for (const sz of [-1, 1]) box(g, 2 * topX + 40, 14, 14, 1, blk, 0, y - t - 7, sz * z);
+  }
+  for (const sx of [-1, 1]) for (const sz of [-1, 1])
+    bentTube(g, [[sx * topX, h - t, sz * z], [sx * footX, 0, sz * z]], 9, blk);
+  for (const sx of [-1, 1]) for (const y of shelves)
+    bentTube(g, [[sx * (topX - 4), y - t - 14, -z], [sx * (topX - 4), y - t - 90, z]], 3, blk);
+  return { group: g, body };
+}
+
+/** Single Action Table Medium, bamboo (LV-010TR; ワンアクションテーブル竹): two bamboo leaves that
+ *  open on a centre hinge and bring the legs out from inside with them (商品説明). 720 x 900 x 660,
+ *  folded 360 x 900 x 90. From the photos (gallery LV-010TR): at each end a pair of aluminium legs
+ *  crossed in an X under the hinge, a thin stay along the table between the crossings. The leg
+ *  stations' inset from the ends is read off the photos. `w` across the leaves (720), `d` along the
+ *  hinge (900). Floor at y = 0. */
+export function oneActionTableGroup(w = 720, d = 900, h = 660, { frame = 0xc9cdd2, wood = 0xd8b77c } = {}) {
+  const g = new THREE.Group();
+  const alu = metal(frame, 0.6, 0.35);
+  const bamboo = new THREE.MeshStandardMaterial({ color: wood, metalness: 0, roughness: 0.7 });
+  const t = 20;
+  const body = box(g, w / 2 - 1, t, d, 2, bamboo, -w / 4, h - t / 2, 0);
+  box(g, w / 2 - 1, t, d, 2, bamboo, w / 4, h - t / 2, 0);
+  const zs = d / 2 - 110, top = h - t, xt = w / 2 - 150, xf = w / 2 - 50;
+  for (const sz of [-1, 1]) {
+    bentTube(g, [[-xt, top, sz * zs], [xf, 0, sz * zs]], 10, alu);
+    bentTube(g, [[xt, top, sz * zs], [-xf, 0, sz * zs]], 10, alu);
+  }
+  const yc = top * xf / (xt + xf);                                     // where each X crosses
+  bentTube(g, [[0, yc, -zs], [0, yc, zs]], 3, alu);
+  return { group: g, body };
 }
 
 /** IGT Side Tray (FES-043-BK): a 500 x 191 black stainless sheet with no legs, hung off an end by two

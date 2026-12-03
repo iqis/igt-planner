@@ -1682,6 +1682,7 @@ function fillActions(box, n) {
       [null, `— ${t("tak.bare")}`, null, t("tak.bare.tip")],
       ["net", `▦ ${t("tak.net")}`, "ST-032MAR", t("tak.net.tip")],
       ["halves", `▤▤ ${t("tak.halves")}`, "S-029HA", t("tak.halves.tip")],
+      ["mix", `▤▬ ${t("tak.mix")}`, "S-029HA + S-029HD", t("tak.mix.tip")],
       ["plate", `▬ ${t("tak.plate")}`, "GR-006", t("tak.plate.tip")]])
       box.append(chip(label, (n.surface || null) === key, sku ? `${sku} — ${hint}` : hint,
         () => { n.surface = key; render(); }));
@@ -1996,14 +1997,15 @@ const MODULE_CONFIGS = {
       closed:  ["▬ cover on", "the cover clamped flat over the stove — sits ~15mm proud; off, it's flush"],
     },
   },
-  // Every option is a real SKU, and Snow Peak cross-lists both of the bought ones on this box's own
-  // page. No net+plate mix: the only half-size plate (S-029HD) is 20mm too deep for the 360 and
-  // isn't on its 関連アイテム list -- that combination would be a shape with no part behind it.
+  // Every option is a real SKU. Snow Peak cross-lists S-029HA and GR-006 on this box's own page, and
+  // the US S-029HD page names this box ('within ... the Double BBQ Box'); its photo shows the half
+  // griddle beside a half net on the lift frame. Owner 2026-12-02: the mix is allowed.
   "CK-160": {
     default: "nets",
     options: {
       nets:   ["◫◫ two nets", "焼き網 ×2 — what it ships with"],
       halves: ["▤▤ two half nets", "S-029HA 焼アミハーフ Pro. ×2, 339×206 each — cross-listed on this box"],
+      mix:    ["▤▬ half net + half griddle", "S-029HA + S-029HD Grill Plate Half Deep Depth (~340×208×33) — the US page names this box"],
       plate:  ["▬ griddle plate", "GR-006 グリルプレート黒皮鉄板, 500×330 — FULL size, it replaces both nets. Its 500 IS this box's 500"],
     },
   },

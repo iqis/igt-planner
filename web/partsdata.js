@@ -40,6 +40,7 @@ export const burnerOf = sku => BURNERS[sku] || BURNERS[sku.replace(/-(US|INT|EC|
 export const BBQ_SURFACE_SKUS = {
   nets:   [],
   halves: ["S-029HA", "S-029HA"],
+  mix:    ["S-029HA", "S-029HD"],
   plate:  ["GR-006"],
 };
 

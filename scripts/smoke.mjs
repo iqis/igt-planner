@@ -195,6 +195,23 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   check("core: the Alma Stove's frame list is strict (not the lightweight CK-913)",
     keys(sLight).includes("w.stove.host"), keys(sLight).join(","));
   check("core: the Alma Stove wants a DESIGNATED tray beside it", keys(sSide).includes("w.stove.side.other"), keys(sSide).join(","));
+  // The MK Stove (ST-110): two units, 必ずIGTフレームの中央に (manual p.9) -- a half-unit tray each side on
+  // a 3-unit frame, a 1-unit tray each side on a 4-unit; off centre is refused.
+  const mk3 = stove("CK-149", [["CK-026", 1, 0], ["ST-110", 4, 1], ["CK-026", 1, 5]]);
+  const mk4 = stove("CK-150", [["CK-085", 2, 0], ["ST-110", 4, 2], ["CK-085", 2, 6]]);
+  const mkOff = stove("CK-150", [["CK-085", 2, 0], ["CK-026", 1, 2], ["ST-110", 4, 3], ["CK-026", 1, 7]]);
+  check("core: the MK Stove goes dead centre, between designated trays", mk3.buildable && mk4.buildable,
+    [keys(mk3), keys(mk4)].join(" | "));
+  check("core: the MK Stove off centre is refused", keys(mkOff).includes("w.stove.centre"), keys(mkOff).join(","));
+  // The new store-watch parts: the Takudo (1.5 units) and the shogi board (1.5 units) fill a 3-unit
+  // bay; the stands, rack and table stand free; the containers and the TTA set are catalogue parts.
+  const tk = stove("CK-149", [["KH-002BK", 3, 0], ["PG-025", 3, 3]]);
+  const free = core.evaluate({ app: "igt-planner", v: 1, nodes: ["CK-055", "DB-030", "LV-250", "LV-010TR"]
+    .map((sku, k) => ({ i: k + 1, sku, x: k * 1500, z: 2000, rot: 0 })) });
+  check("core: Takudo + shogi board fill a 3-unit bay; the stands, rack and table bill",
+    tk.buildable && ["CK-055", "DB-030", "LV-250", "LV-010TR"].every(s => free.bill.lines.some(l => l.sku === s))
+      && ["FES-366-GR", "FK-347", "BG-016"].every(s => core.PARTS[s]),
+    keys(tk).join(",") + " " + JSON.stringify(free.bill.lines.map(l => l.sku)));
   // A module sold as a set bills one set per two placed; a collapsible frame's rails are in its box.
   const pairs = core.evaluate({ app: "igt-planner", v: 1, nodes: [{ i: 1, sku: "CK-903", leg: "CK-112", x: 0, z: 0, rot: 0,
     placements: [0, 1, 2].map(start => ({ sku: "CK-036", span: 1, start })) }] }).bill.lines;
@@ -251,6 +268,15 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   // LV-091's manual: 幅580 x 奥行650 x 高さ860.
   const lv091 = core.PARTS["LV-091"].assembled_mm;
   check("core: the Low Beach Chair is 580 wide, 650 deep", lv091.w === 580 && lv091.d === 650, JSON.stringify(lv091));
+  // Half net + half griddle (owner 2026-12-02: allowed): S-029HA + S-029HD on the CK-160 and on the
+  // Takibi's grill bridge, one of each.
+  const qtyOf = (r, s) => r.bill.lines.filter(l => l.sku === s).reduce((a, l) => a + (l.qty || 1), 0);
+  const bbqMix = core.evaluate({ app: "igt-planner", v: 1, nodes: [{ i: 1, sku: "CK-149", leg: "CK-112", x: 0, z: 0, rot: 0,
+    placements: [{ sku: "CK-160", span: 4, start: 0, config: "mix" }] }] });
+  const takMix = fire({ x: 2000, z: 0, rot: 0, bridge: true, surface: "mix" });
+  check("core: a half net + half griddle bills S-029HA + S-029HD, one each (BBQ box and Takibi bridge)",
+    [bbqMix, takMix].every(r => qtyOf(r, "S-029HA") === 1 && qtyOf(r, "S-029HD") === 1)
+      && core.PARTS["S-029HD"].assembled_mm?.w === 340, JSON.stringify([fl(bbqMix), fl(takMix)]));
 }
 
 // ---- every language has every key ------------------------------------------------------------
@@ -614,7 +640,8 @@ try {
   // Land Lock loft, the GP-040 wire frame, the Alma Stove, the Noga Table, a thin slab (CK-036).
   // A dispatch crash in any of them fails here.
   for (const sku of PUBLIC ? [] : ["CK-149", "LV-085", "TP-862", "TP-671R", "GP-040", "ST-210", "LV-500", "CK-036", "FES-043-BK",
-    "CM-CK-26", "BNF-BFSBA014", "37C-FR235"]) {
+    "CM-CK-26", "BNF-BFSBA014", "37C-FR235", "ST-110", "KH-002BK", "PG-025", "CK-055", "DB-030", "LV-250", "LV-010TR",
+    "FES-366-OR", "BG-016", "S-029HD"]) {
     const bp = await browser.newPage();
     const bErrors = [];
     bp.on("console", m => { if (m.type() === "error" && !IGNORABLE(m.text())) bErrors.push(m.text()); });
@@ -624,6 +651,12 @@ try {
     const alive = await bp.evaluate(() => !!window.__bench);
     check(`bench draws ${sku}`, alive && bErrors.length === 0,
       alive ? bErrors.slice(0, 2).join(" | ") : "bench never booted");
+    // A stove is dozens of meshes. A dispatch slip once sent every part past the grill branch to
+    // the 8-mesh ridged plate, and every bench still booted clean.
+    if (["ST-210", "ST-110", "KH-002BK"].includes(sku)) {
+      const meshes = await bp.evaluate(() => { let n = 0; window.__bench.scene.traverse(o => { if (o.isMesh) n++; }); return n; });
+      check(`bench builds ${sku} from its own builder`, meshes > 15, `meshes=${meshes}`);   // the ridged plate is 8
+    }
     await bp.close();
   }
 } finally {

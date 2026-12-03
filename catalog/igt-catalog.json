@@ -645,7 +645,7 @@
    }
   }
  },
- "count": 183,
+ "count": 195,
  "unmatched_sku": [
   "CK-904SET",
   "CK-080SET",
@@ -806,7 +806,11 @@
     "iron-grill-table",
     "cookers"
    ],
-   "assembled_mm": null,
+   "assembled_mm": {
+    "w": 340,
+    "d": 208,
+    "h": 33
+   },
    "packed_mm": null,
    "weight_g": null,
    "material": "",
@@ -829,8 +833,9 @@
    "span_source": null,
    "span_evidence": null,
    "attach": "slot_in",
+   "published_mm": null,
    "system": "takibi",
-   "curated_reason": "Same as S-029HA. Its own description says 'Use the Grill Plate Half Deep Depth within the Takibi Fire & Grill'."
+   "curated_reason": "Same as S-029HA. Its own description says 'Use the Grill Plate Half Deep Depth within the Takibi Fire & Grill or the Double BBQ Box'. SIZE: the US store's 13.4 x 8.2 x 1.3 in = ~340 x 208 x 33 (over the end tabs); the UK store prints 380 x 215 x 40, which is what once made it look 20mm too deep for the CK-160's 360 -- the US figure, and the vendor's third photo (gallery S-029HD 02: the half griddle beside a half net on the CK-160's lift frame), say it fits. Drawn as the half-net + half-griddle surface (`mix`) on the CK-160 and the Takibi grill bridge (owner 2026-12-02: allowed)."
   },
   {
    "sku": "CPL-JT2U",
@@ -883,6 +888,39 @@
     "jp": null
    },
    "curated_reason": "The optional 1-Unit bridge for the Jikaro (ST-050). It lays across the compact (short-edge-in, 370mm) opening to make ONE IGT unit-slot. Like the connection hook and rail joint it cannot exist on its own -- it modifies the Jikaro -- so the planner never places it as its own node; it is a toggle on a Jikaro and its SKU rides that Jikaro's bill. Official Snow Peak SKU (sits next to ST-050), now rare. role 'bridge' is picked up by no palette. See layout.bridges."
+  },
+  {
+   "sku": "BG-016",
+   "handle": null,
+   "title_en": "Gear Tote M",
+   "title_jp": "ギアトートM",
+   "barcode": "",
+   "role": "case",
+   "collections": [],
+   "region_exclusive": null,
+   "assembled_mm": {
+    "w": 900.0,
+    "d": 140.0,
+    "h": 520.0
+   },
+   "packed_mm": null,
+   "weight_g": 2000,
+   "material": "420Dナイロン",
+   "price": {
+    "us": 13995,
+    "jp": 12980,
+    "uk": 13500
+   },
+   "available": {},
+   "image": "https://cdn.shopify.com/s/files/1/0330/3299/4860/products/BG-016_alt02.jpg?v=1630023751",
+   "url": {
+    "us": "https://www.snowpeak.com/products/jikaro-carrying-case",
+    "jp": "https://ec.snowpeak.co.jp/item/SNP0115A0007"
+   },
+   "curated_reason": "A big tote that carries a 3-unit IGT with its bamboo tops and legs in side pockets (商品説明: 3ユニットのIGTテーブルをメインに、各種竹天板、脚部などのパーツを…収納), and the Jikaro whole -- which is why the US sells the same SKU as the 'Jikaro Carrying Case'. 900 x 140 x 520, 2kg.",
+   "fabric_hex": "0x22262a",
+   "holds_units": 3,
+   "manual": "https://snowpeak-ec.s3.amazonaws.com/sys-master/AmazonS3Images/h3f/he5/8804595793950/BG-016_manual.pdf"
   },
   {
    "sku": "UG-140",
@@ -3374,6 +3412,111 @@
    "manual": "https://ec.snowpeak.co.jp/assets/images/manual/CK-912_manual_web_all.pdf"
   },
   {
+   "sku": "CK-055",
+   "handle": null,
+   "title_en": "Mesh Rack Stand",
+   "title_jp": "メッシュラックスタンド",
+   "barcode": "",
+   "role": "seating",
+   "collections": [],
+   "region_exclusive": null,
+   "assembled_mm": {
+    "w": 500.0,
+    "d": 360.0,
+    "h": 630.0
+   },
+   "packed_mm": null,
+   "weight_g": 2200,
+   "material": "スタンドフレーム／アルミニウム合金・ナイロン、メッシュボックス／ポリエステル、金網/スチール(クロームメッキ)",
+   "price": {
+    "us": 19495,
+    "jp": 14800,
+    "uk": 19000
+   },
+   "available": {},
+   "image": "https://cdn.shopify.com/s/files/1/0330/3299/4860/products/ck-055_hero_01.jpg?v=1641491768",
+   "url": {
+    "us": "https://www.snowpeak.com/products/mesh-rack-stand-1",
+    "jp": "https://ec.snowpeak.co.jp/item/SNP0118A0027"
+   },
+   "curated_reason": "Field-kitchen stand with a mesh box (three wire shelves, zip door) for dishes and food; 商品説明: 「アイアングリルテーブル（IGT）」ともマッチングする. It connects to nothing -- a free-standing piece beside the table, like the chairs and the cooler. 50 x 36 x 63 cm (the 500 x 360 is two IGT units' footprint), 2.2kg. 2019 Good Design Award.",
+   "prop": "meshrack",
+   "frame_hex": "0xc9cdd2",
+   "fabric_hex": "0x1b1c1f"
+  },
+  {
+   "sku": "DB-030",
+   "handle": null,
+   "title_en": "Gabbing Stand",
+   "title_jp": "ガビングスタンド",
+   "barcode": "",
+   "role": "seating",
+   "collections": [],
+   "region_exclusive": "jp",
+   "assembled_mm": {
+    "w": 500.0,
+    "d": 360.0,
+    "h": 630.0
+   },
+   "packed_mm": null,
+   "weight_g": 2000,
+   "material": "スタンドフレーム／アルミニウム合金・ナイロン、ガビングバッグ／ターポリン",
+   "price": {
+    "us": null,
+    "jp": 18260,
+    "uk": 16500
+   },
+   "available": {},
+   "image": "https://img.snowpeak.co.jp/img/item/SNP01/SNP0118A0034/SNP0118A0034_l_c101.jpg",
+   "url": {
+    "us": null,
+    "jp": "https://ec.snowpeak.co.jp/item/SNP0118A0034"
+   },
+   "curated_reason": "Field-kitchen dust bin: the Mesh Rack Stand's frame with a tarpaulin bag that takes up to three poly bags on velcro for sorting, its drawstring hem closes at night. 商品説明: 「アイアングリルテーブル（IGT）」ともマッチングする. Free-standing beside the table, connects to nothing. 50 x 36 x 63 cm, 2.0kg.",
+   "prop": "gabbing",
+   "frame_hex": "0xc9cdd2",
+   "fabric_hex": "0x1b1c1f",
+   "manual": "https://snowpeak-ec.s3.amazonaws.com/sys-master/AmazonS3Images/h89/he3/8844336037918/DB-030_manual.pdf"
+  },
+  {
+   "sku": "LV-010TR",
+   "handle": null,
+   "title_en": "Single Action Table Medium (Bamboo)",
+   "title_jp": "ワンアクションテーブル竹",
+   "barcode": "",
+   "role": "seating",
+   "collections": [],
+   "region_exclusive": null,
+   "assembled_mm": {
+    "w": 720.0,
+    "d": 900.0,
+    "h": 660.0
+   },
+   "packed_mm": {
+    "w": 360.0,
+    "d": 900.0,
+    "h": 90.0
+   },
+   "weight_g": 10000,
+   "material": "天板／竹集成材、スタンド／アルミニウム合金(アルマイト加工)、ケース／ポリエステル",
+   "price": {
+    "us": 34995,
+    "jp": 41800,
+    "uk": 37500
+   },
+   "available": {},
+   "image": "https://cdn.shopify.com/s/files/1/0330/3299/4860/products/single_action_table_medium_lv-010tr_hero_01.jpg?v=1590506685",
+   "url": {
+    "us": "https://www.snowpeak.com/products/single-action-table-medium-lv-010tr",
+    "jp": "https://ec.snowpeak.co.jp/item/SNP0119A0258"
+   },
+   "curated_reason": "Table whose two bamboo leaves open on a centre hinge and bring the legs out with them. 720 x 900 x 660 (folded 360 x 900 x 90), 10kg. Raised by the store watch because its JP copy files it with the IGT; it connects to nothing -- 660 is the IGT Sitting height, so it stands level beside a sitting-height frame. The US sells it as 'Renewed Single Action Table Medium'.",
+   "prop": "oneaction",
+   "frame_hex": "0xc9cdd2",
+   "wood_hex": "0xd8b77c",
+   "manual": "https://snowpeak-ec.s3.amazonaws.com/sys-master/AmazonS3Images/ha8/hf5/8892569649182/LV-010TR_manual.pdf"
+  },
+  {
    "sku": "LV-065TR",
    "handle": null,
    "title_en": "Bamboo Folding Bench",
@@ -3793,6 +3936,44 @@
    "wood_hex": "0xb08560",
    "chair": "lowbeach",
    "fabric_type": "canvas"
+  },
+  {
+   "sku": "LV-250",
+   "handle": null,
+   "title_en": "Single Action Rack",
+   "title_jp": "ワンアクションラック",
+   "barcode": "",
+   "role": "seating",
+   "collections": [],
+   "region_exclusive": null,
+   "assembled_mm": {
+    "w": 1020.0,
+    "d": 360.0,
+    "h": 830.0
+   },
+   "packed_mm": null,
+   "weight_g": 9000,
+   "material": "フレーム/アルミニウム合金、ステンレス、スチール 天板/天然木",
+   "price": {
+    "us": 64795,
+    "jp": 75020,
+    "uk": 62000
+   },
+   "available": {},
+   "image": "https://cdn.shopify.com/s/files/1/0330/3299/4860/products/LV-250_alt04.jpg?v=1630022191",
+   "url": {
+    "us": "https://www.snowpeak.com/products/single-action-rack",
+    "jp": "https://ec.snowpeak.co.jp/item/SNP0119A0270"
+   },
+   "curated_reason": "Two-shelf rack whose frame springs open in one motion; two natural-wood boards lie on it. 商品説明: 上段の天板は地上高830mm、下段は地上高400mmで、IGTのスタイルにマッチするようシステムデザイン -- the IGT Standing and Low heights, and the 360 depth of a unit. Nothing hooks: a free-standing piece. 102 x 36 x 83 cm, 9kg.",
+   "prop": "rack",
+   "shelf_mm": [
+    400,
+    830
+   ],
+   "frame_hex": "0x1b1c1e",
+   "wood_hex": "0x6e4a2c",
+   "manual": "https://snowpeak-ec.s3.amazonaws.com/sys-master/AmazonS3Images/h5d/hed/8884004978718/LV-250_manual.pdf"
   },
   {
    "sku": "LV-500",
@@ -4461,6 +4642,39 @@
     "us": null,
     "jp": "https://ec.snowpeak.co.jp/item/SNP0124A0502"
    }
+  },
+  {
+   "sku": "FK-347",
+   "handle": null,
+   "title_en": "Table Top Architect Set",
+   "title_jp": "テーブルトップアーキテクトセット",
+   "barcode": "",
+   "role": "set",
+   "collections": [],
+   "region_exclusive": "jp",
+   "assembled_mm": null,
+   "packed_mm": null,
+   "weight_g": null,
+   "material": "",
+   "price": {
+    "us": null,
+    "jp": 15400,
+    "uk": null
+   },
+   "available": {},
+   "image": "https://img.snowpeak.co.jp/img/item/SNP01/SNP0125A0318/SNP0125A0318_l_a001.jpg",
+   "url": {
+    "us": null,
+    "jp": "https://ec.snowpeak.co.jp/item/SNP0125A0318"
+   },
+   "curated_reason": "Table Top Architect (TTA) set, JP only: セット内容 CK-300 クランプ x2 + CK-303 ユニットフレーム x1, 15,400 yen. Both parts are already in the catalogue as TTA edge clamps; the set is how they are bought together.",
+   "contains": [
+    "CK-300",
+    "CK-300",
+    "CK-303"
+   ],
+   "contains_source": "jp-set-contents",
+   "contains_evidence": "CK-300 テーブルトップアーキテクト クランプ×2、CK-303 テーブルトップアーキテクト ユニットフレーム×1"
   },
   {
    "sku": "GF-015",
@@ -8018,6 +8232,122 @@
    "manual": "https://snowpeak-ec.s3.amazonaws.com/sys-master/AmazonS3Images/h2a/hea/8897671036958/GS-450R_manual.pdf"
   },
   {
+   "sku": "KH-002BK",
+   "handle": null,
+   "title_en": "Takudo Kerosene Stove",
+   "title_jp": "タクード",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": "jp",
+   "assembled_mm": {
+    "w": 371.0,
+    "d": 358.0,
+    "h": 334.0
+   },
+   "packed_mm": null,
+   "weight_g": 6000,
+   "material": "",
+   "price": {
+    "us": null,
+    "jp": 52580,
+    "uk": null
+   },
+   "available": {},
+   "image": "https://img.snowpeak.co.jp/img/item/SNP01/SNP0117A0153/SNP0117A0153_s_a001.jpg",
+   "url": {
+    "us": null,
+    "jp": "https://ec.snowpeak.co.jp/item/SNP0117A0153"
+   },
+   "curated_reason": "Wick kerosene stove. 商品説明: IGTフレームにセットができます. Manual p.14 外形寸法 (置台を含む): 334 high, 371 wide, 358 deep, about 6kg (the store rounds to 380 x 380 x 340). Neither the manual nor the page says HOW it sets in a frame; the store photos do (gallery KH-002BK 02/03): it hangs by its wire guard in an opening between trays, the guard's two handles out over the trays' edges, the black top plate a little proud of the table and the tank below the frame. The opening reads ~1.5 units against the guard's ring, so span 3 -- ESTIMATED from the photos, as is the top plate's 20mm rise. Manual p.15 (キャンプで使用する場合): only inside a Snow Peak shelter or 2-room shelter, one burner per shelter, never in a tent, under a tarp or outdoors. On the 300 legs its tank reaches the ground.",
+   "span": 3,
+   "along_rail_mm": 371.0,
+   "rise_mm": 20,
+   "manual": "https://snowpeak-ec.s3.amazonaws.com/sys-master/AmazonS3Images/h6d/h55/8865010941982/KH-002BK_manual.pdf"
+  },
+  {
+   "sku": "PG-025",
+   "handle": null,
+   "title_en": "IGT Shogi Board",
+   "title_jp": "IGT将棋盤",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "assembled_mm": {
+    "w": 377.0,
+    "d": 360.0,
+    "h": 18.0
+   },
+   "packed_mm": null,
+   "weight_g": 1200,
+   "material": "本体／ヒノキ集成材、真鍮、ゴム、駒／天然木（カバ）、本体収納袋／帆布、駒袋／綿",
+   "price": {
+    "us": 29000,
+    "jp": 28000,
+    "uk": null
+   },
+   "available": {},
+   "image": "https://cdn.shopify.com/s/files/1/0330/3299/4860/files/PG-025_20230823-SP_M4_04084_path_jpg.png?v=1715209548",
+   "url": {
+    "us": "https://www.snowpeak.com/products/igt-shogi",
+    "jp": "https://ec.snowpeak.co.jp/item/SNP0123A0484"
+   },
+   "curated_reason": "A shogi board the size of 1.5 IGT units (商品説明: IGT規格の1.5ユニットサイズの将棋盤), hinoki glulam from TUGUCA offcuts, folds in half into its canvas bag; the pieces come with it. It drops into a frame like a table top (store photos, gallery PG-025 01-05: in a frame beside a stainless tray). Size prints garbled on the JP page -- '37736018(h)mm' = 377 x 360 x 18 -- and 377 is 1.5 units (375), 360 the slot's depth: span 3. JP sells it only as a POINT GIFT (28,000 points, 1 point = 1 yen); the US sells it as 'IGT Shogi'.",
+   "span": 3,
+   "along_rail_mm": 377.0
+  },
+  {
+   "sku": "ST-110",
+   "handle": null,
+   "title_en": "MK Stove",
+   "title_jp": "MKストーブ",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": "jp",
+   "assembled_mm": {
+    "w": 590.0,
+    "d": 360.0,
+    "h": 480.0
+   },
+   "packed_mm": null,
+   "weight_g": 23500,
+   "material": "ストーブ本体／ステンレス、窓ガラス／耐熱ガラス、ガラス固定ロープ／セラミックロープ、煙突セット／ステンレス、ハンドル／ステンレス、灰かき／ステンレス、IGT固定プレート／ステンレス、煙突収納ケース／ポリエステル(PVCコーティング)",
+   "price": {
+    "us": null,
+    "jp": 390500,
+    "uk": null
+   },
+   "available": {},
+   "image": "https://img.snowpeak.co.jp/img/item/SNP01/SNP0125A0847/SNP0125A0847_s_a003.jpg",
+   "url": {
+    "us": null,
+    "jp": "https://ec.snowpeak.co.jp/item/SNP0125A0847"
+   },
+   "curated_reason": "Wood stove for the Meraku Pro. shelter that also builds into an IGT frame (商品説明: IGTフレームにも対応しており、組み込むことで…). JP 【店頭販売のみ】 -- sold in Snow Peak stores only, 390,500 yen. Published 59 x 36 x 48 (h) cm with part of the chimney, 23.5kg. MANUAL p.5 (ストーブ組込対応表): frames CK-149, CK-150, CK-903, CK-904 and GF-015 (the Garden Unit Table wood-top set, not a planner host; its 2PCS top is excluded); trays beside it CK-026 or CK-085 (トレー対応表); legs inside a shelter 300/400 only, 660/830 outside only (IGT脚対応表). p.9: two people set it 必ずIGTフレームの中央に and fill the gaps with stainless trays -- so on a 3-unit frame a half-unit tray each side, on a 4-unit a 1-unit tray each side; p.6/p.11: the IGT leg fixing plates go under the four legs and are pegged down (pegs not included, forged 30cm+). The 2-unit span is MEASURED off the front elevation (gallery ST-110 06): the stand is 507 across against a 590 body; the stand/skirt/firebox split (154/60/254) is read off the same photo. Chimney phi 80 (p.8); its height in a frame is not published -- 2000 over the stove's foot is read off the p.11 sketch, which is not to scale. ESTIMATED.",
+   "span": 4,
+   "along_rail_mm": 500.0,
+   "chimney_mm": 2000,
+   "manual": "https://ec.snowpeak.co.jp/assets/images/manual/ST-110_manual_web.pdf",
+   "designated_hosts": [
+    "CK-149",
+    "CK-150",
+    "CK-903",
+    "CK-904"
+   ],
+   "designated_neighbours": [
+    "CK-026",
+    "CK-085"
+   ],
+   "shelter_legs": [
+    "CK-109",
+    "CK-112"
+   ],
+   "centre_only": true,
+   "store_only": true
+  },
+  {
    "sku": "ST-210",
    "handle": null,
    "title_en": "Alma Stove",
@@ -8444,6 +8774,105 @@
    "inner_dims": true,
    "curated_reason": "Waterproof Gear Box 2 Unit. Same as BG-031 -- a storage box that holds TWO units, 内寸 (inner) 530x370x270, bigger than a 2-unit footprint (500x360) in both directions. Not a slot insert; the '2 Unit' is capacity, not size.",
    "manual": "https://snowpeak-ec.s3.amazonaws.com/sys-master/AmazonS3Images/h60/hf4/8824573591582/BG-032_manual.pdf"
+  },
+  {
+   "sku": "FES-366-BG",
+   "handle": null,
+   "title_en": "Gear Container (Beige)",
+   "title_jp": "ギアコンテナ ベージュ",
+   "barcode": "",
+   "role": "storage",
+   "collections": [],
+   "region_exclusive": "jp",
+   "assembled_mm": {
+    "w": 395.0,
+    "d": 285.0,
+    "h": 310.0
+   },
+   "packed_mm": null,
+   "weight_g": 820,
+   "material": "生地／420Dナイロン(PVC加工)、取っ手／PPテープ、巾着部分／ナイロンメッシュ、底板／ポリエチレン",
+   "price": {
+    "us": null,
+    "jp": 7480,
+    "uk": 5500
+   },
+   "available": {},
+   "image": "https://img.snowpeak.co.jp/img/item/SNP01/SNP0126A2376/SNP0126A2376_l_a001.jpg",
+   "url": {
+    "us": null,
+    "jp": "https://ec.snowpeak.co.jp/item/SNP0126A2376"
+   },
+   "curated_reason": "Limited-colour Gear Container: 'アイアングリルテーブル（IGT）1ユニット分のサイズにシステムデザインされた収納ケース' -- a soft case sized to hold ONE UNIT's worth of IGT parts (a 1-unit stainless tray, the 雪峰苑 set). 395 x 285 x 310, 820g, 7,480 yen, five per customer. Like BG-031, NOT a slot insert: it holds a unit, it does not drop into one. Shares the UG-080 Gear Container manual.",
+   "fabric_hex": "0xc9b99a",
+   "holds_units": 1,
+   "manual": "https://ec.snowpeak.co.jp/assets/images/manual/UG-080_manual_web.pdf"
+  },
+  {
+   "sku": "FES-366-GR",
+   "handle": null,
+   "title_en": "Gear Container (Green)",
+   "title_jp": "ギアコンテナ グリーン",
+   "barcode": "",
+   "role": "storage",
+   "collections": [],
+   "region_exclusive": "jp",
+   "assembled_mm": {
+    "w": 395.0,
+    "d": 285.0,
+    "h": 310.0
+   },
+   "packed_mm": null,
+   "weight_g": 820,
+   "material": "生地／420Dナイロン(PVC加工)、取っ手／PPテープ、巾着部分／ナイロンメッシュ、底板／ポリエチレン",
+   "price": {
+    "us": null,
+    "jp": 7480,
+    "uk": 5500
+   },
+   "available": {},
+   "image": "https://img.snowpeak.co.jp/img/item/SNP01/SNP0126A2377/SNP0126A2377_l_a001.jpg",
+   "url": {
+    "us": null,
+    "jp": "https://ec.snowpeak.co.jp/item/SNP0126A2377"
+   },
+   "curated_reason": "Limited-colour Gear Container: 'アイアングリルテーブル（IGT）1ユニット分のサイズにシステムデザインされた収納ケース' -- a soft case sized to hold ONE UNIT's worth of IGT parts (a 1-unit stainless tray, the 雪峰苑 set). 395 x 285 x 310, 820g, 7,480 yen, five per customer. Like BG-031, NOT a slot insert: it holds a unit, it does not drop into one. Shares the UG-080 Gear Container manual.",
+   "fabric_hex": "0x8c9a3c",
+   "holds_units": 1,
+   "manual": "https://ec.snowpeak.co.jp/assets/images/manual/UG-080_manual_web.pdf"
+  },
+  {
+   "sku": "FES-366-OR",
+   "handle": null,
+   "title_en": "Gear Container (Orange)",
+   "title_jp": "ギアコンテナ オレンジ",
+   "barcode": "",
+   "role": "storage",
+   "collections": [],
+   "region_exclusive": "jp",
+   "assembled_mm": {
+    "w": 395.0,
+    "d": 285.0,
+    "h": 310.0
+   },
+   "packed_mm": null,
+   "weight_g": 820,
+   "material": "生地／420Dナイロン(PVC加工)、取っ手／PPテープ、巾着部分／ナイロンメッシュ、底板／ポリエチレン",
+   "price": {
+    "us": null,
+    "jp": 7480,
+    "uk": 5500
+   },
+   "available": {},
+   "image": "https://img.snowpeak.co.jp/img/item/SNP01/SNP0126A2378/SNP0126A2378_l_a001.jpg",
+   "url": {
+    "us": null,
+    "jp": "https://ec.snowpeak.co.jp/item/SNP0126A2378"
+   },
+   "curated_reason": "Limited-colour Gear Container: 'アイアングリルテーブル（IGT）1ユニット分のサイズにシステムデザインされた収納ケース' -- a soft case sized to hold ONE UNIT's worth of IGT parts (a 1-unit stainless tray, the 雪峰苑 set). 395 x 285 x 310, 820g, 7,480 yen, five per customer. Like BG-031, NOT a slot insert: it holds a unit, it does not drop into one. Shares the UG-080 Gear Container manual.",
+   "fabric_hex": "0xd0742c",
+   "holds_units": 1,
+   "manual": "https://ec.snowpeak.co.jp/assets/images/manual/UG-080_manual_web.pdf"
   },
   {
    "sku": "ST-032BP",

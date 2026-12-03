@@ -6,7 +6,7 @@ import { materialFor, roundedBox, boardMaterial, flatRect,
 import { moduleGroup, flatBoardGeo, frameGroup, tableGroup, jikaroGroup,
          hangRackGroup, clampGroup, screenGroup, lanternHangerGroup, ttaFrameGroup,
          boxHangerGroup, sideTrayGroup, cylinderStandGroup,
-         ringGroup, caseGroup, railsGroup, plateGroup, gridPlateGroup, grillNetGroup,
+         ringGroup, caseGroup, railsGroup, plateGroup, gridPlateGroup, grillNetGroup, halfGriddleGroup,
          slideExtGroup, entryIgtGroup, slimIgtGroup, extIgtGroup, igtWoodTop, lv310Group,
          propGroup, shelterOf, shelterVerts, tarpPitchGroup, landLockGroup,
          pentaTarpGroup } from "./parts3d.js";
@@ -293,13 +293,16 @@ function benchGeo(p, box) {
   // grillNetGroup); solid cast plates (S-029HD) keep the ridged slab.
   // Parts the planner never places alone: each its own builder, not the generic bin or slab.
   if (sku === "GR-006") return grillPanGroup().group;                    // a black steel pan
-  if (role === "storage") return softBoxGroup(w, d, h).group;            // BG-031/032: a closed soft box
+  if (role === "storage")                                                 // BG-031/032, FES-366: a closed soft box
+    return softBoxGroup(w, d, h, { cloth: Number(p.fabric_hex) || undefined }).group;
+  if (sku === "BG-016") return softBoxGroup(w, d, h, { cloth: Number(p.fabric_hex) || undefined }).group;   // a tall tote, not a wrap case
   if (sku === "GF-010") return slatInsertGroup(w, d, h, color).group;    // eight half-round slats
   if (sku === "GF-015") return gardenUnitTableGroup(w, d, h).group;      // slatted top, IGT opening, square legs
   if (sku === "ST-032BP") return basePlateGroup(w, d, h).group;          // black tray with four slots
   if (sku === "ST-032BSR") return baseStandGroup().group;                // two slotted plates in an X
   if (sku === "ST-032S") return coalBedGroup(w).group;                   // the slotted cast grate
   if (role === "takibi_surface") return grillNetGroup(w, d, h, color).group;   // ST-032MAR: a net, not a slab
+  if (sku === "S-029HD") return halfGriddleGroup().group;               // the deep half pan
   if (role === "accessory" && !moduleGroup(p, w, d, h, color) && h < 40)
     return (sku === "S-029HA" ? grillNetGroup(w, d, h, color) : gridPlateGroup(w, d, h, color)).group;
 

@@ -1090,7 +1090,8 @@ export function bomLines() {
     if (PARTS[n.sku].prop === "takibi") {
       if (n.bridge) lines.push({ sku: "ST-032GBR", req: true });
       if (n.bridge && n.surface)
-        for (const sku of ({ net: ["ST-032MAR"], plate: ["GR-006"], halves: ["S-029HA", "S-029HA"] }[n.surface] || []))
+        for (const sku of ({ net: ["ST-032MAR"], plate: ["GR-006"], halves: ["S-029HA", "S-029HA"],
+                           mix: ["S-029HA", "S-029HD"] }[n.surface] || []))
           if (PARTS[sku]) lines.push({ sku, req: true });
       if (n.coal) lines.push({ sku: "ST-032S", req: true });
       const gr = takibiGround(n);
@@ -1318,6 +1319,8 @@ export function warnings() {
       if (!listed(p.designated_hosts, n.sku))
         add("problem", "w.stove.host", { a: pl.sku, h: n.sku }, { list: p.designated_hosts.join(", ") });
       if (pl.start <= 0 || pl.start + pl.span >= slots) { add("problem", "w.stove.end", { a: pl.sku }); continue; }
+      // The MK Stove (ST-110) goes 必ずIGTフレームの中央に (manual p.9): dead centre, the same gap each side.
+      if (p.centre_only && 2 * pl.start + pl.span !== slots) add("problem", "w.stove.centre", { a: pl.sku });
       const sides = [cells[pl.start - 1], cells[pl.start + pl.span]];
       if (sides.some(s => !s)) add("problem", "w.stove.side.empty", { a: pl.sku });
       for (const s of new Set(sides.filter(Boolean).map(s => s.sku))) {
