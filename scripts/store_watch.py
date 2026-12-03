@@ -157,9 +157,16 @@ def watch(parts, us_rows, uk_rows, jp_rows, ignore):
                 if v.get("sku"):
                     listed.update(sku_keys(v["sku"]))
     listed.update(k for r in jp_rows if r.get("sku") for k in sku_keys(r["sku"].strip()))
+    # A catalogue SKU is often the bare model and the stores sell it by colour: LV-091 is listed as
+    # LV-091KH / LV-091BR / LV-091-AZ. So a listed SKU that is ours plus a colour tail counts.
+    def is_listed(sku):
+        if any(k in listed for k in sku_keys(sku)):
+            return True
+        tail = re.compile(re.escape(sku) + r"-?[A-Z]{1,3}$")
+        return any(tail.match(s) for s in listed)
     unlisted = sorted(p["sku"] for p in parts
                       if not p.get("brand") and not p.get("excluded") and p["role"] != "figure"
-                      and not any(k in listed for k in sku_keys(p["sku"])))
+                      and not is_listed(p["sku"]))
 
     prices = {}
     want = {k: p["sku"] for p in parts if not p.get("brand") for k in sku_keys(p["sku"])}
