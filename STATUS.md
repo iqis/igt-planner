@@ -179,7 +179,7 @@ so nothing a visitor sees depends on them.
 > pick boxes no longer write depth (CK-220); a non-board layout table no longer takes its height as
 > its thickness (LV-039); TP-260 at its fabric size; self-contained tables' feet on the ground;
 > CK-080R-EC black; the bench hands slot modules over along-rail first.
-> **Still open, batch 2 (shapes to rebuild):** GS-450R (open bowl, 250 x 360 plate), GS-355 (flush,
+> **Open on 11-15, batch 2 (ALL SHIPPED in 1.4.3 on 2026-11-18, see CHANGELOG -- not open now):** GS-450R (open bowl, 250 x 360 plate), GS-355 (flush,
 > tray below), GS-1000, GP-040, CK-090 legs on the stand, CK-080R frame section, CK-180 length and
 > teak, collapsible frames' silver end bars, Takibi bowl/legs/colour, Jikaro legs, corner outlines
 > re-traced, CK-153/154 brackets under the board, board thickness, LV-039's own builder, the chairs.
