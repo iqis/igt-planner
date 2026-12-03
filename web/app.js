@@ -4831,7 +4831,7 @@ function openPartPage(sku, { push = false } = {}) {
   body.append(dl);
   // Another maker's part says so, and says why the planner trusts it to fit (thirdparty.json).
   if (p.brand) {
-    const ev = p.evidence || [];
+    const ev = p.fit_evidence || [];
     const how = ev.includes("size") && ev.includes("korogi") ? "both" : ev.includes("korogi") ? "korogi" : "size";
     body.append(el("p", "ppnote", t(`pp.third.${how}`, { brand: p.brand })));
     if (p.assembled_estimated) body.append(el("p", "ppnote", t("pp.third.est")));

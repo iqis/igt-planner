@@ -6260,10 +6260,10 @@
     "us": null,
     "jp": "https://37camp.com/products/fr235"
    },
-   "evidence": [
+   "fit_evidence": [
     "size"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://37camp.com/products/fr235"
    ],
    "shape": "slab",
@@ -6306,10 +6306,10 @@
     "us": "https://korogi.co/products/37camp-1-5u-stainless-steel-sink-for-igt",
     "jp": "https://37camp.com/products/fr247"
    },
-   "evidence": [
+   "fit_evidence": [
     "korogi"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://korogi.co/products/37camp-1-5u-stainless-steel-sink-for-igt"
    ],
    "shape": "bin",
@@ -6352,11 +6352,11 @@
     "us": "https://korogi.co/products/1u-carbon-fiber-roll-up-drainer",
     "jp": "https://37camp.com/products/fr253"
    },
-   "evidence": [
+   "fit_evidence": [
     "size",
     "korogi"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://37camp.com/products/fr253",
     "https://korogi.co/products/1u-carbon-fiber-roll-up-drainer"
    ],
@@ -6399,10 +6399,10 @@
     "us": "https://bigtentoutdoors.com/products/biloc-igt-folding-wire-basket",
     "jp": null
    },
-   "evidence": [
+   "fit_evidence": [
     "size"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://bigtentoutdoors.com/products/biloc-igt-folding-wire-basket"
    ],
    "shape": "mesh",
@@ -6444,10 +6444,10 @@
     "us": "https://bigtentoutdoors.com/products/biloc-igt-table-top-plate",
     "jp": null
    },
-   "evidence": [
+   "fit_evidence": [
     "size"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://bigtentoutdoors.com/products/biloc-igt-table-top-plate"
    ],
    "shape": "slab",
@@ -6489,10 +6489,10 @@
     "us": "https://bigtentoutdoors.com/products/biloc-igt-table-top-plate",
     "jp": null
    },
-   "evidence": [
+   "fit_evidence": [
     "size"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://bigtentoutdoors.com/products/biloc-igt-table-top-plate"
    ],
    "shape": "slab",
@@ -6534,10 +6534,10 @@
     "us": "https://bigtentoutdoors.com/products/igt-mesh-tray",
     "jp": null
    },
-   "evidence": [
+   "fit_evidence": [
     "size"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://bigtentoutdoors.com/products/igt-mesh-tray"
    ],
    "shape": "mesh",
@@ -6579,10 +6579,10 @@
     "us": "https://bigtentoutdoors.com/products/igt-mesh-tray",
     "jp": null
    },
-   "evidence": [
+   "fit_evidence": [
     "size"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://bigtentoutdoors.com/products/igt-mesh-tray"
    ],
    "shape": "mesh",
@@ -6624,10 +6624,10 @@
     "us": "https://bigtentoutdoors.com/products/igt-mesh-tray",
     "jp": null
    },
-   "evidence": [
+   "fit_evidence": [
     "size"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://bigtentoutdoors.com/products/igt-mesh-tray"
    ],
    "shape": "mesh",
@@ -6669,10 +6669,10 @@
     "us": "https://bigtentoutdoors.com/products/igt-mesh-tray",
     "jp": null
    },
-   "evidence": [
+   "fit_evidence": [
     "size"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://bigtentoutdoors.com/products/igt-mesh-tray"
    ],
    "shape": "mesh",
@@ -6714,10 +6714,10 @@
     "us": "https://bigtentoutdoors.com/products/igt-folding-mesh-basket",
     "jp": null
    },
-   "evidence": [
+   "fit_evidence": [
     "size"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://bigtentoutdoors.com/products/igt-folding-mesh-basket"
    ],
    "shape": "mesh",
@@ -6759,10 +6759,10 @@
     "us": "https://bigtentoutdoors.com/products/igt-insert-lid-aluminum",
     "jp": null
    },
-   "evidence": [
+   "fit_evidence": [
     "size"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://bigtentoutdoors.com/products/igt-insert-lid-aluminum"
    ],
    "shape": "slab",
@@ -6804,10 +6804,10 @@
     "us": "https://bigtentoutdoors.com/products/igt-insert-lid-aluminum",
     "jp": null
    },
-   "evidence": [
+   "fit_evidence": [
     "size"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://bigtentoutdoors.com/products/igt-insert-lid-aluminum"
    ],
    "shape": "slab",
@@ -7348,10 +7348,10 @@
     "us": "https://korogi.co/products/camping-moon-1u-stainless-steel-bbq-box",
     "jp": null
    },
-   "evidence": [
+   "fit_evidence": [
     "korogi"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://korogi.co/products/camping-moon-1u-stainless-steel-bbq-box"
    ],
    "shape": "bin",
@@ -7395,10 +7395,10 @@
     "us": "https://korogi.co/products/5u-dual-valve-stove-lantern-insert-for-igt",
     "jp": null
    },
-   "evidence": [
+   "fit_evidence": [
     "korogi"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://korogi.co/products/5u-dual-valve-stove-lantern-insert-for-igt"
    ],
    "shape": "slab",
@@ -7442,10 +7442,10 @@
     "us": "https://korogi.co/products/5u-stainless-steel-cutlery-box-igt-shelcon",
     "jp": null
    },
-   "evidence": [
+   "fit_evidence": [
     "korogi"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://korogi.co/products/5u-stainless-steel-cutlery-box-igt-shelcon"
    ],
    "shape": "bin",
@@ -7487,11 +7487,11 @@
     "us": "https://www.campingmoon.com/products/ck-12bk-1p-igt-top-board-for-bridge-table-laser-half-unit-black",
     "jp": null
    },
-   "evidence": [
+   "fit_evidence": [
     "size",
     "korogi"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://www.campingmoon.com/products/ck-12bk-1p-igt-top-board-for-bridge-table-laser-half-unit-black",
     "https://korogi.co/products/5u-aluminum-insert-pair-for-igt"
    ],
@@ -7534,10 +7534,10 @@
     "us": "https://www.campingmoon.com/products/ck-12f-1p-igt-top-board-for-bridge-table-laser-half-unit-black",
     "jp": null
    },
-   "evidence": [
+   "fit_evidence": [
     "korogi"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://korogi.co/products/5u-aluminum-lattice-insert-pair-for-igt"
    ],
    "shape": "slab",
@@ -7579,10 +7579,10 @@
     "us": "https://www.campingmoon.com/products/ck-24bf-folding-hex-mesh-storage-basket-igt-camping-organizer-box",
     "jp": null
    },
-   "evidence": [
+   "fit_evidence": [
     "size"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://www.campingmoon.com/products/ck-24bf-folding-hex-mesh-storage-basket-igt-camping-organizer-box"
    ],
    "shape": "mesh",
@@ -7624,10 +7624,10 @@
     "us": "https://www.campingmoon.com/products/ck-24bk-igt-mesh-box-for-bridge-table-tray-storage-case-steel",
     "jp": null
    },
-   "evidence": [
+   "fit_evidence": [
     "size"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://www.campingmoon.com/products/ck-24bk-igt-mesh-box-for-bridge-table-tray-storage-case-steel"
    ],
    "shape": "mesh",
@@ -7671,10 +7671,10 @@
     "us": "https://korogi.co/products/1u-cover-for-flat-burner-stove",
     "jp": null
    },
-   "evidence": [
+   "fit_evidence": [
     "korogi"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://korogi.co/products/1u-cover-for-flat-burner-stove"
    ],
    "shape": "slab",
@@ -7716,10 +7716,10 @@
     "us": "https://www.campingmoon.com/products/ck-25f-1p-igt-top-board-for-bridge-table-laser-one-unit-black",
     "jp": null
    },
-   "evidence": [
+   "fit_evidence": [
     "size"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://www.campingmoon.com/products/ck-25f-1p-igt-top-board-for-bridge-table-laser-one-unit-black"
    ],
    "shape": "slab",
@@ -7761,11 +7761,11 @@
     "us": "https://www.campingmoon.com/products/ck-25pg-canister-top-stove-plate-stainless-steel-frame-igt-table-top-gas-burner-windproof-recessed-design-for-camping",
     "jp": null
    },
-   "evidence": [
+   "fit_evidence": [
     "size",
     "korogi"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://korogi.co/products/1u-windproof-burner-plate-for-igt"
    ],
    "shape": "bin",
@@ -7807,10 +7807,10 @@
     "us": "https://www.campingmoon.com/products/ck-26-igt-compatible-1-unit-sink-box-stainless-steel",
     "jp": null
    },
-   "evidence": [
+   "fit_evidence": [
     "korogi"
    ],
-   "evidence_src": [
+   "fit_src": [
     "https://korogi.co/products/6l-stainless-steel-sink-for-igt-1"
    ],
    "shape": "bin",

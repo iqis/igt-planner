@@ -7,7 +7,7 @@ Owner's rule: first take what CERTAINLY meets the IGT standard AND comes as a sy
 measurements: insert across 340-365, along n x 125 -12/+1; every candidate per interface). The owner
 approved batch 1 = the 24 passing slot inserts (Camping Moon 11, BUENOFE 7, 37Camp 3, Biloc 3):
 catalog/thirdparty.json, merged by build_catalog.py as role slot_module with `brand`, `model`,
-`evidence` (size / korogi), `evidence_src`, `shape` (slab / bin / mesh -> moduleGroup), `color_hex`
+`fit_evidence` (size / korogi), `fit_src`, `shape` (slab / bin / mesh -> moduleGroup), `color_hex`
 (folded into COLORS at load), `assembled_estimated` + `est_note` for 7 unpublished heights. SKUs carry a
 brand prefix (CM- 37C- BNF- BIL-): Camping Moon's CK-26 is not Snow Peak's CK-026. Palette section
 #thirdparty, subhead per maker, row drops the maker's name; hover card + part page say maker and

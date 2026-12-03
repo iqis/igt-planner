@@ -1647,7 +1647,7 @@ export function partInfo(sku) {
     weight_g: p.weight_g || undefined, material_jp: p.material || undefined,
     url: p.url || undefined, manual: p.manual || undefined,
     // another maker's part: who makes it, and why it is trusted to fit (catalog/thirdparty.json)
-    maker: p.brand || undefined, maker_model: p.model || undefined, fit_evidence: p.evidence || undefined,
+    maker: p.brand || undefined, maker_model: p.model || undefined, fit_evidence: p.fit_evidence || undefined,
     takes, onto, unlisted,
     not_with: p.manual_incompatible_with || undefined,
     manual_lists: p.manual_compatible_with || undefined,

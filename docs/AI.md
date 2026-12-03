@@ -121,7 +121,7 @@ adjusters — the bill adds them, because they follow from the layout.
   than their slot and rest on the rails; trust `span`.
 - **Other makers' inserts carry a `brand`.** Camping Moon, 37Camp, BUENOFE and Biloc slot
   inserts (SKUs `CM-`, `37C-`, `BNF-`, `BIL-`) are in the catalog, each checked against the IGT
-  slot; `evidence` says how (`size`: published size fits, `korogi`: test-fitted by Kōrogi). Use
+  slot; `fit_evidence` says how (`size`: published size fits, `korogi`: test-fitted by Kōrogi). Use
   them like any slot module, and say they are not Snow Peak when you list them.
 - **400mm is the datum.** Every Snow Peak low table is 400mm tall, and so is the IGT on
   `CK-112` legs. Tables that meet flush must be at the same height; one step apart needs a

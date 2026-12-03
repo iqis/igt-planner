@@ -252,7 +252,7 @@ def main():
     for s, t in tp.items():
         a = t["assembled_mm"]
         L.append(f"| {s} | {t['title_en']} | {t['span'] / 2:g}U | {a['w']:g} x {a['d']:g} x {a['h']:g}"
-                 f"{' (h est.)' if t.get('assembled_estimated') else ''} | {' + '.join(t['evidence'])} |")
+                 f"{' (h est.)' if t.get('assembled_estimated') else ''} | {' + '.join(t['fit_evidence'])} |")
     L.append("")
     OUT.write_text("\n".join(L), encoding="utf-8")
     tally = {}

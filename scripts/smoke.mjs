@@ -221,7 +221,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const outside = tp.filter(p => {
     const along = p.along_rail_mm, across = p.assembled_mm.d;
     return p.role !== "slot_module" || !(across >= 340 && across <= 365) || !(along >= p.span * 125 - 12 && along <= p.span * 125 + 1)
-      || !p.evidence?.length || !p.evidence_src?.length;
+      || !p.fit_evidence?.length || !p.fit_src?.length;
   }).map(p => p.sku);
   check("core: 24 third-party inserts, each inside the IGT slot window with its evidence", tp.length === 24 && !outside.length,
     JSON.stringify({ n: tp.length, outside }));

@@ -571,8 +571,8 @@ function paintLinks() {
   if (p.brand) {
     // another maker's part: its shop pages, then the evidence it fits (thirdparty.json)
     const host = u => new URL(u).hostname.replace(/^www\./, "");
-    for (const u of new Set([p.url?.us, p.url?.jp, ...(p.evidence_src || [])].filter(Boolean)))
-      link(host(u), u, (p.evidence_src || []).includes(u) ? "evidence that it fits the IGT slot" : u);
+    for (const u of new Set([p.url?.us, p.url?.jp, ...(p.fit_src || [])].filter(Boolean)))
+      link(host(u), u, (p.fit_src || []).includes(u) ? "evidence that it fits the IGT slot" : u);
   } else {
     link("snowpeak.com", p.url?.us);
     link("ec.snowpeak.co.jp", p.url?.jp);
@@ -701,7 +701,7 @@ function paintFacts() {
   $("facts").innerHTML =
     row("sku", p.sku)
     + row("maker", p.brand && `${p.brand} ${p.model || ""}`.trim())
-    + row("fit evidence", p.evidence?.join(" + "))
+    + row("fit evidence", p.fit_evidence?.join(" + "))
     + row("estimated", p.est_note)
     + row("title (jp)", p.title_jp)
     + row("role", p.role)
