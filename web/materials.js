@@ -98,7 +98,7 @@ export function roundedBox(w, h, d, radius = 2) {
  *  It goes together either way round, and that is two different tables:
  *
  *      long_in    outer 1120, opening 600, four 365mm straight edges   (the published one)
- *      short_in   outer  885, opening 365, four 600mm straight edges
+ *      short_in   outer  890, opening 370, four 600mm straight edges   (ST-050 manual)
  *
  *  The outer boundary is an octagon: four straight sides (the segments' outer edges) and
  *  four 45-degree chamfers, which come out at 45 for free -- a chamfer runs from one

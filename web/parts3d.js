@@ -2256,10 +2256,15 @@ export function foldingChairGroup(w, d, h, { frame = 0x232528, fabric = 0x8c8279
  *  From the side view in the LV-091 gallery (LowPng, black frame, scaled by the 400 mm table
  *  standing beside it): front foot 57 behind the lip, leg top 365 behind it and 419 up; seat
  *  pivot 95 behind the lip at 322; leg and bar cross about 220 up; back hinge 391 behind the
- *  lip; skid 127 long, its end 579 behind the lip (the published depth); arm top 468, arm
- *  244 long; back 24 degrees off plumb. The rear views (lv-091_reverse, LV-093 alt_07) show the
- *  lateral X and the plumb-looking front legs outboard of it. The back leans its 24 degrees
- *  unless that would carry its top past the skids, in which case the depth wins. */
+ *  lip; skid 127 long, its end 579 behind the lip; arm top 468, arm 244 long; back 24 degrees
+ *  off plumb. The rear views (lv-091_reverse, LV-093 alt_07) show the lateral X and the
+ *  plumb-looking front legs outboard of it.
+ *
+ *  The 579 is NOT the depth, though it was drawn as one until 2026-12-02. The manual's スペック is
+ *  幅580 x 奥行650 x 高さ860 (data/manuals/LV-091.pdf) -- the catalog had w and d swapped, and the
+ *  580 it called the depth is the WIDTH. The 650 is the reclined back: 391 + tan 24 x (844 - 324)
+ *  puts the top tube 623 behind the lip, its cloth to ~640. So the frame stations hang off the LIP
+ *  and the box's rear only bounds the back's lean -- which, at 650, is the full 24 degrees. */
 export function lowBeachChairGroup(w, d, h, { frame = 0xbfc3c7, fabric = 0xc6b487, wood = 0xd8bd86, seatH = 300, canvasTex = null } = {}) {
   const g = new THREE.Group();
   const tubeMat = metalE(frame, 0.45, 0.42);
@@ -2273,7 +2278,7 @@ export function lowBeachChairGroup(w, d, h, { frame = 0xbfc3c7, fabric = 0xc6b48
   // side-profile stations as [z, y]
   const FF = [z0 - 57, 8], LT = [z0 - 365, 432];        // front foot, leg top at the arm bracket
   const SF = [z0 - 16, seatH + 62], SP = [z0 - 95, seatH + 54], HB = [z0 - 391, seatH + 24];   // seat front tube, seat pivot, back hinge
-  const KB = [-z0 + 127, R], KE = [-z0 + 6, R];         // the skid: where the seat bar meets the floor, and its end
+  const KB = [z0 - 453, R], KE = [z0 - 574, R];         // the skid: where the seat bar meets the floor, and its end
   const topY = h - 15.5;                                // top tube centre: tube + cloth over it = h
   const lean = Math.min(Math.tan(24 * Math.PI / 180), (HB[0] - 16 - (-z0)) / (topY - HB[1]));
   const BT = [HB[0] - lean * (topY - HB[1]), topY];
@@ -2283,9 +2288,9 @@ export function lowBeachChairGroup(w, d, h, { frame = 0xbfc3c7, fabric = 0xc6b48
     tube([P(FF, xa), P(LT, xa)]);                                           // front leg
     tube([P(SF, xs), P(HB, xs), P(BT, xs)], 18);                            // seat rail into back post
     tube([P(SP, xs - 2 * R), P(KB, xs - 2 * R), P(KE, xs - 2 * R)], 30);    // seat bar and its floor skid, inside the rail
-    tube([[sx * xs, XT[1], XT[0] + sx * R], [-sx * (xs - 2 * R), 2 * R + 4, -z0 + 60 + sx * R]]);   // lateral X, to the opposite skid (the pair lapped)
+    tube([[sx * xs, XT[1], XT[0] + sx * R], [-sx * (xs - 2 * R), 2 * R + 4, z0 - 520 + sx * R]]);   // lateral X, to the opposite skid (the pair lapped)
     cyl(g, 12.5, 14, 14, 10, rubber, sx * xa, 7, FF[0]);                    // front foot
-    box(g, 22, 14, 26, 2, rubber, sx * (xs - 2 * R), 7, -z0 + 13);          // skid end cap
+    box(g, 22, 14, 26, 2, rubber, sx * (xs - 2 * R), 7, z0 - 567);          // skid end cap
     box(g, 4, 20, 96, 1, steel, sx * (xa - 14), 440, LT[0] - 8);            // the bracket the leg hangs from
     box(g, 45, 16, 244, 3, woodMat, sx * xa, 460, z0 - 348);                // arm, top at 468
   }
@@ -2865,7 +2870,7 @@ export function jikaroGroup({ outer, opening, edge, height, color, ringMat }) {
 
 /** The OPTIONAL Jikaro bridge (ST-051 1-Unit / CPL-JT2U 2-Unit): brackets laid over the fire
  *  opening with bars sliding into them, turning the hole into an IGT unit-slot. Stainless.
- *  `opening` = the Jikaro's central opening (600 spread / 365 compact); `units` = 1 or 2. Built
+ *  `opening` = the Jikaro's central opening (600 spread / 370 compact); `units` = 1 or 2. Built
  *  with its top at y = 0 so the caller drops it at the ring's datum height. Returns { group }. */
 export function jikaroBridge({ opening, units = 2, tex = null }) {
   const g = new THREE.Group();
@@ -4418,7 +4423,8 @@ export function grillBridgeGroup(w, d, h, { color = 0xb9bec4, surface = null } =
  *  Feet at y = 0, rim at y = h -- built the way a prop is built, because a fire pit stands on the
  *  ground and does not hang from a rail. `d` is unused: the rim is square and `w` says so. */
 export function takibiGroup(w, d, h, { steel = 0xc8cbce, depth = TAKIBI_DEPTH, bridge = false,
-                                       surface = null, coalBed = false, basePlate = false } = {}) {
+                                       surface = null, coalBed = false, basePlate = false,
+                                       baseStand = false } = {}) {
   const g = new THREE.Group();
   const pit = new THREE.Group();               // all of it but the ground plate, which it stands ON
   g.add(pit);
@@ -4520,11 +4526,20 @@ export function takibiGroup(w, d, h, { steel = 0xc8cbce, depth = TAKIBI_DEPTH, b
     const bed = 310;
     coalBedInto(pit, bed, apexY + (bed / 2) / half * drop);
   }
-  // ベースプレートL: 450x450x9 of black steel on the floor. The pit's feet land inside it (they
-  // reach 178 from the centre), so the whole pit stands 9 higher when it is there.
-  if (basePlate) {
-    box(g, 450, 9, 450, 2, metal(0x2a2c2f, 0.35, 0.65), 0, 4.5, 0);
-    pit.position.y = 9 * MM;
+  // ベースプレートL, and under it ベースプレートスタンドL/M. The plate is a TRAY -- a 2mm floor at the
+  // bottom, a rolled rim 9 up -- and the pit's feet land on the floor inside the rim, so the plate
+  // alone lifts the pit 2, not 9 (until 2026-12-02 it said 9 and drew a solid slab). The stand is an
+  // X of two plates 107 tall; the base plate lies on it, and the pit's feet go THROUGH the plate's
+  // holes into dents beside the stand's claws (ST-032BSR manual, steps 3-4) -- so with the stand
+  // the pit stands on the stand, 107 up (less the dents' few mm, unpublished). The stand is never
+  // used without the plate ("別途ベースプレート…が必要です"), so it brings the plate with it.
+  if (basePlate || baseStand) {
+    const lift = baseStand ? STAND_H : 0;
+    const bp = basePlateGroup(450, 450, 9).group;          // rim top at its y = 0
+    bp.position.y = (lift + 9) * MM;
+    g.add(bp);
+    if (baseStand) g.add(baseStandGroup().group);
+    pit.position.y = (baseStand ? STAND_H : 2) * MM;
   }
   // グリルブリッジL + whatever is laid on it.
   if (bridge) {
@@ -5164,6 +5179,52 @@ export function basePlateGroup(w = 450, d = 450, h = 9) {
   g.add(floor);
   bentTube(g, [[hw, -3, -hd], [hw, -3, hd], [-hw, -3, hd], [-hw, -3, -hd]], 3, iron, { rad: r, closed: true });
   return { group: g, body: floor };
+}
+
+/** ST-032BSR Base Plate Stand L/M: two black steel plates slit into each other as an X on the
+ *  diagonals of a 440 square (619 / sqrt 2 = 438), feet at y = 0, top at 107. Read off the flat
+ *  photograph of the two plates (a004, 619 = 1415 px): full height only in the end tabs; the body is
+ *  inset ~6 top and bottom, and from 150 out it waists to 63 tall at the slit, both edges curving in
+ *  alike -- the plate is reversible, 'L' or 'M' engraved on the side that goes up. Four long 45-degree
+ *  slots and one short one in each half, mirrored about the slit. The claws that locate the base
+ *  plate stand ~4 proud of the top edge and are left out: invisible at any distance the planner is
+ *  looked at from. 440x440x107, 1.8kg, published. */
+export const STAND_H = 107;
+export function baseStandGroup(len = 619, h = STAND_H) {
+  const g = new THREE.Group();
+  const iron = metal(0x1c1e21, 0.3, 0.6);
+  iron.side = THREE.DoubleSide;
+  const L = len / 2, tab = 22, inset = 6, waistX = 150, waist = 22;   // waist: how far each edge comes in
+  const s = new THREE.Shape();
+  // Outline, anticlockwise from the bottom-left corner: end tab, inset body, waisted middle, and back.
+  s.moveTo(-L, 0); s.lineTo(-L + tab, 0); s.lineTo(-L + tab, inset); s.lineTo(-waistX, inset);
+  s.quadraticCurveTo(-waistX / 2, waist, 0, waist); s.quadraticCurveTo(waistX / 2, waist, waistX, inset);
+  s.lineTo(L - tab, inset); s.lineTo(L - tab, 0); s.lineTo(L, 0); s.lineTo(L, h);
+  s.lineTo(L - tab, h); s.lineTo(L - tab, h - inset); s.lineTo(waistX, h - inset);
+  s.quadraticCurveTo(waistX / 2, h - waist, 0, h - waist); s.quadraticCurveTo(-waistX / 2, h - waist, -waistX, h - inset);
+  s.lineTo(-L + tab, h - inset); s.lineTo(-L + tab, h); s.lineTo(-L, h); s.closePath();
+  // The slots: 83 long and 8 wide at 45 degrees, leaning away from the slit on each side.
+  const slot = (cx, cy, len2, sgn) => {
+    const ux = Math.SQRT1_2 * sgn, uy = -Math.SQRT1_2, hw = 4, hl = len2 / 2;
+    const px = -uy * hw, py = ux * hw;                     // the slot's half-width, across it
+    const p = new THREE.Path();
+    p.moveTo(cx - ux * hl - px, cy - uy * hl - py); p.lineTo(cx + ux * hl - px, cy + uy * hl - py);
+    p.lineTo(cx + ux * hl + px, cy + uy * hl + py); p.lineTo(cx - ux * hl + px, cy - uy * hl + py);
+    p.closePath();
+    s.holes.push(p);
+  };
+  for (const sgn of [-1, 1]) {
+    for (const c of [239.5, 184.5, 127.5, 73.5]) slot(sgn * c, 52, 80, -sgn);
+    slot(sgn * 33.5, 62, 22, -sgn);
+  }
+  const geo = new THREE.ExtrudeGeometry(s, { depth: 2, bevelEnabled: false });
+  geo.translate(0, 0, -1); geo.scale(MM, MM, MM);
+  for (const ry of [Math.PI / 4, -Math.PI / 4]) {
+    const m = new THREE.Mesh(geo, iron);
+    m.rotation.y = ry;
+    g.add(m);
+  }
+  return { group: g, body: g.children[0] };
 }
 
 /** ST-032S Fireplace Coal Bed L, alone: the slotted cast grate the Takibi carries (coalBedInto). */

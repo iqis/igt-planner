@@ -25,7 +25,7 @@ import {
   occupancy, openEdges, overhead, partsForRole, place, portsAt, pruneModules, railW,
   readLayout, resolve, rootOf, rotv, rulerSeq, runOf, sel, selfIgt,
   selfIgtEdges, serializeLayout, slideBounds, slideOffset, slotX, slotsOf, spanOf, state,
-  stepDropMm, stepRoom, steps, subtreeIds, topOf, turnOf, warnings, partInfo,
+  stepDropMm, stepRoom, steps, subtreeIds, topOf, turnOf, warnings, partInfo, takibiGround,
 } from "./core.js";
 import { endJoint, sharesJoint } from "./core.js";   // frames
 import { moduleGroup, flatBoardGeo as flatGeo, frameGroup, tableGroup,
@@ -881,7 +881,8 @@ function drawProp(g, n) {
   //    stove's 1,800g. The stove is what you own; the can is what you happened to bring.
   const built = propGroup(p, {
     folded: n.config === "folded",                                        // lounge cushion: round vs folded
-    bridge: !!n.bridge, surface: n.surface || null, coalBed: !!n.coal, basePlate: !!n.base,
+    bridge: !!n.bridge, surface: n.surface || null, coalBed: !!n.coal,
+    basePlate: takibiGround(n).base, baseStand: takibiGround(n).stand,
     canister: !!n.canister,
   }, {
     canvas: () => chairTex("canvas", CANVAS_TEX, 4, true),
@@ -1562,7 +1563,7 @@ function fillLegs(box, n) {
 function fillActions(box, n) {
   if (isJikaro(n)) {
     // The Jikaro is four trapezoids, and which way round they go is the whole table:
-    // 1120mm with a 600mm fire hole, or 885mm with a 365mm one. Not a finish option.
+    // 1120mm with a 600mm fire hole, or 890mm with a 370mm one. Not a finish option.
     for (const [key, c] of Object.entries(LAYOUT.tables[JIKARO].configs))
       box.append(chip(tOr(`cfg.jikaro.${key}`, c.name), n.config === key,
         t("jik.cfg.tip", { outer: c.outer_mm, opening: c.opening_mm, edge: c.edge_mm }),
@@ -1686,8 +1687,16 @@ function fillActions(box, n) {
         () => { n.surface = key; render(); }));
     box.append(chip(n.coal ? t("tak.coal.on") : t("tak.coal.off"), !!n.coal, t("tak.coal.tip"),
       () => { n.coal = !n.coal; render(); }));
-    box.append(chip(n.base ? t("tak.base.on") : t("tak.base.off"), !!n.base, t("tak.base.tip"),
-      () => { n.base = !n.base; render(); }));
+    // The plate and its stand: required in a Jikaro's opening (takibiGround), so there they show ON
+    // and say why instead of toggling; elsewhere the stand brings the plate, and dropping the plate
+    // drops the stand.
+    const gr = takibiGround(n), req = gr.ring ? ` · ${t("tak.ring")}` : "";
+    box.append(chip((gr.base ? t("tak.base.on") : t("tak.base.off")) + req, gr.base,
+      gr.ring ? t("tak.ring.tip") : t("tak.base.tip"),
+      () => { if (gr.ring) return; n.base = !gr.base; if (!n.base) delete n.stand; render(); }));
+    box.append(chip((gr.stand ? t("tak.stand.on") : t("tak.stand.off")) + req, gr.stand,
+      gr.ring ? t("tak.ring.tip") : t("tak.stand.tip"),
+      () => { if (gr.ring) return; n.stand = !n.stand; if (n.stand) n.base = true; else delete n.stand; render(); }));
   }
   // The GS-1000's canister. drawProp has read `n.canister` since the stove landed and NOTHING ever
   // wrote it -- the option existed only from the console, which is the same as not existing.
@@ -3124,8 +3133,8 @@ function paintPalette() {
     hearth.innerHTML = "";
     for (const p of BY_ROLE.hearth)
       hearth.append(partRow(p, () => addNode(p.sku), false,
-        `${p.sku} — stands on the ground beside the layout. Its bridge, cooking surface, coal bed and `
-        + `base plate are options ON it (select it), and each is a real part on the bill.`));
+        `${p.sku} — stands on the ground beside the layout. Its bridge, cooking surface, coal bed, `
+        + `base plate and plate stand are options ON it (select it), and each is a real part on the bill.`));
   }
 
   // Shelter footprints (tents / shells / tarps) -- a ground outline dropped as a scale reference.

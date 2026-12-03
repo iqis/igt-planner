@@ -55,6 +55,17 @@ export let rulerSeq = 1;   // ids for measurements -- their own counter, reassig
 export const nextRulerId = () => rulerSeq++;
 
 export const byId = id => state.nodes.find(n => n.id === id);
+
+/** The Takibi's ground options as BUILT and BILLED, which is not always as flagged. In a Jikaro's
+ *  opening the plate and its stand are not options: ST-050's manual, 焚火台L・Mを設置 -- 注意,
+ *  「必ず焚火台ベースプレート、焚火台ベースプレートスタンドL/Mを使用してください」. And the stand is
+ *  never used without the plate on it (ST-032BSR: 別途ベースプレート…が必要です), so it brings one. */
+export function takibiGround(n) {
+  const h = n.edge === "opening" ? byId(n.host) : null;
+  const ring = !!(h && isJikaro(h));
+  const stand = ring || !!n.stand;
+  return { ring, stand, base: stand || !!n.base };
+}
 export const sel = () => byId(state.sel);
 
 // Rotate a vector in the ground plane. three's `rotation.y = -r` maps a local vector at
@@ -74,7 +85,7 @@ export const overhead = () => GRID.families?.standard?.end_overhead_mm ?? 96;
 
 // The Jikaro Firering Table is FOUR trapezoid segments, and they go together either way
 // round -- long edge inward (the published 1120mm ring with a 600mm fire hole) or short edge
-// inward (a compact 885mm ring with a 365mm hole). Same four pieces; two different tables.
+// inward (a compact 890mm ring with a 370mm hole, ST-050 manual). Same four pieces; two different tables.
 // So its footprint is not a property of the SKU, it is a property of the NODE.
 export const JIKARO = "ST-050";
 export const jikaroCfg = n => (LAYOUT.tables?.[JIKARO]?.configs || {})[n?.config || "long_in"];
@@ -823,8 +834,8 @@ export function legalOn(e) {
 
 /** An aperture admits what MEASURES inside it -- nothing else about it is a rule. This is the whole
  *  of "the big ring takes the Takibi and the small one doesn't": a Takibi Fire & Grill L is 455mm
- *  square, the spread opening is 600 and the compact one 365, so the arithmetic decides and no list
- *  has to be maintained. (The compact 365 is not left empty -- it takes the GS-1000 burner by the
+ *  square, the spread opening is 600 and the compact one 370, so the arithmetic decides and no list
+ *  has to be maintained. (The compact 370 is not left empty -- it takes the GS-1000 burner by the
  *  other route: bridge it with ST-051 and it IS a 1-Unit IGT bay, which GP-040 drops into.)
  *  Every other edge is untouched: only an opening measures its guest. */
 export function fitsOpening(p, e) {
@@ -1074,15 +1085,17 @@ export function bomLines() {
     // alone (CK-90x-1, CK-91x-1) only change a frame's size ("for a secondary frame size option",
     // US copy). This line billed a second set with every collapsible frame until 2026-12-02.
     // The Takibi's options are real parts on a real bill, though none is ever a node: the bridge
-    // can't stand alone (its manual forbids it), the coal bed and base plate have no position that
-    // isn't the Takibi's, and a cooking surface only exists on the bridge.
+    // can't stand alone (its manual forbids it), the coal bed, base plate and plate stand have no
+    // position that isn't the Takibi's, and a cooking surface only exists on the bridge.
     if (PARTS[n.sku].prop === "takibi") {
       if (n.bridge) lines.push({ sku: "ST-032GBR", req: true });
       if (n.bridge && n.surface)
         for (const sku of ({ net: ["ST-032MAR"], plate: ["GR-006"], halves: ["S-029HA", "S-029HA"] }[n.surface] || []))
           if (PARTS[sku]) lines.push({ sku, req: true });
       if (n.coal) lines.push({ sku: "ST-032S", req: true });
-      if (n.base) lines.push({ sku: "ST-032BP", req: true });
+      const gr = takibiGround(n);
+      if (gr.base) lines.push({ sku: "ST-032BP", req: true });
+      if (gr.stand && PARTS["ST-032BSR"]) lines.push({ sku: "ST-032BSR", req: true });
     }
     // The optional Jikaro bridge is a real SKU on the table's bill, though never its own node.
     if (isJikaro(n) && n.bridge) {
@@ -1144,7 +1157,7 @@ export function bomLines() {
 export const SAVE_V = 1;
 // Everything a node carries that is a DECISION. Anything absent from a node is simply left out.
 export const INTENT = ["sku", "host", "edge", "leg", "legFinish", "floating", "locked", "step", "slide",
-                "config", "sharedJoint", "bridge", "surface", "coal", "base", "canister", "pose", "placements",
+                "config", "sharedJoint", "bridge", "surface", "coal", "base", "stand", "canister", "pose", "placements",
                 "pitch"];
 
 /** The scene as a plain object -- intent only. `sel` is not saved: a selection is not a design. */

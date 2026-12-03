@@ -536,7 +536,9 @@ def main():
             "packed_mm": j.get("packed_mm"),
             "weight_g": add.get("weight_g") or j.get("weight_g"),
             "material": j.get("material", ""),
-            "price": add.get("price") or region_prices(sku, None, regions),
+            # Stated prices win; a region the entry leaves null comes from the store snapshots.
+            "price": {**region_prices(sku, None, regions),
+                      **{k: v for k, v in (add.get("price") or {}).items() if v is not None}},
             "available": {},
             "image": add.get("image"),
             "url": add.get("url") or {"us": None, "jp": j.get("jp_url")},

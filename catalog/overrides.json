@@ -16,7 +16,7 @@
   "ST-051": {
    "role": "bridge",
    "title_en": "Jikaro Table 1 Unit Bridge",
-   "reason": "The optional 1-Unit bridge for the Jikaro (ST-050). It lays across the compact (short-edge-in, 365mm) opening to make ONE IGT unit-slot. Like the connection hook and rail joint it cannot exist on its own -- it modifies the Jikaro -- so the planner never places it as its own node; it is a toggle on a Jikaro and its SKU rides that Jikaro's bill. Official Snow Peak SKU (sits next to ST-050), now rare. role 'bridge' is picked up by no palette. See layout.bridges."
+   "reason": "The optional 1-Unit bridge for the Jikaro (ST-050). It lays across the compact (short-edge-in, 370mm) opening to make ONE IGT unit-slot. Like the connection hook and rail joint it cannot exist on its own -- it modifies the Jikaro -- so the planner never places it as its own node; it is a toggle on a Jikaro and its SKU rides that Jikaro's bill. Official Snow Peak SKU (sits next to ST-050), now rare. role 'bridge' is picked up by no palette. See layout.bridges."
   },
   "CPL-JT2U": {
    "role": "bridge",
@@ -102,8 +102,8 @@
    "role": "seating",
    "title_en": "Low Beach Chair",
    "assembled_mm": {
-    "w": 650,
-    "d": 580,
+    "w": 580,
+    "d": 650,
     "h": 860
    },
    "seat_h_mm": 300,
@@ -122,17 +122,17 @@
     "us": "https://www.snowpeak.com/products/low-beach-chair",
     "jp": null
    },
-   "reason": "Low Beach Chair (LV-091KH): a low, reclined beach chair -- SILVER aluminium tube frame, khaki canvas sling (seat + high reclined back, 0xc6b487 sampled from the photo), two STRAIGHT laminated-bamboo armrests. Low 300mm seat, 650x580x860. A prop like the folding chair; chair type 'lowbeach'."
+   "reason": "Low Beach Chair (LV-091KH): a low, reclined beach chair -- SILVER aluminium tube frame, khaki canvas sling (seat + high reclined back, 0xc6b487 sampled from the photo), two STRAIGHT laminated-bamboo armrests. Low 300mm seat, 580 wide x 650 deep x 860 -- the manual's スペック, 幅580×奥行650×高さ860 (data/manuals/LV-091.pdf); w and d were swapped here until 2026-12-02. The 650 is the reclined back's reach, not the skids' (579, see lowBeachChairGroup). A prop like the folding chair; chair type 'lowbeach'."
   },
   "LV-093": {
    "role": "seating",
    "title_en": "Luxury Low Beach Chair",
    "assembled_mm": {
-    "w": 600,
-    "d": 600,
-    "h": 640
+    "w": 580,
+    "d": 650,
+    "h": 690
    },
-   "seat_h_mm": 260,
+   "seat_h_mm": 300,
    "price": {
     "us": 24995,
     "jp": null,
@@ -148,7 +148,7 @@
     "us": "https://www.snowpeak.com/products/gray-low-beach-chair-short",
     "jp": null
    },
-   "reason": "Luxury Low Beach Chair (LV-093GY): same low-beach form as LV-091 but a LOWER back (owner's note), a BLACK-coated frame (not silver), and a gray-taupe canvas (0x6e5b54 sampled). Reuses the lowbeach builder -- the lower back falls out of the smaller h (640 vs 860). Wood armrests. Dims ~600x600x640 / 260mm seat are estimated off the photo (Snow Peak publishes no clean US spec)."
+   "reason": "Luxury Low Beach Chair (LV-093GY): same low-beach form as LV-091 but a LOWER back (owner's note), a BLACK-coated frame (not silver), and a gray-taupe canvas (0x6e5b54 sampled). Reuses the lowbeach builder -- the lower back falls out of the smaller h (690 vs 860; the US copy's '7 inches lower' is 178, and 860 - 178 = 682). Wood armrests. 580x650x690, seat 300: the JP spec for ローチェアショート (LV-093GY/IV). Until 2026-12-02 these were ~600x600x640 / 260, estimated off the photo before the JP spec was read."
   },
   "SET-200": {
    "role": "seating",
@@ -1587,6 +1587,26 @@
    },
    "reason": "ベースプレートL: the ash/heat plate that lies on the GROUND under the Takibi L. 450x450x9, black-painted steel, 1.9kg -- all published. Not a node: its position is not a choice, it IS the Takibi's footprint, so like the Jikaro's bridge it is a TOGGLE on its host and its SKU rides that host's bill. role 'takibi_option' is picked up by no palette."
   },
+  "ST-032BSR": {
+   "role": "takibi_option",
+   "title_en": "Base Plate Stand L/M",
+   "assembled_mm": {
+    "w": 440.0,
+    "d": 440.0,
+    "h": 107.0
+   },
+   "weight_g": 1800,
+   "price": {
+    "us": 3995,
+    "jp": 5280,
+    "uk": 4200
+   },
+   "url": {
+    "us": "https://www.snowpeak.com/products/base-plate-stand-l-m",
+    "jp": "https://ec.snowpeak.co.jp/item/SNP0123A0805"
+   },
+   "reason": "ベースプレートスタンドL/M: two slotted black steel plates, 619 long and 107 tall at the ends, slit into each other as an X on the diagonals of a 440 square (619/sqrt2 = 438). The base plate lies on it, its holes over the stand's claws, and the Takibi's feet go in the dents beside the claws (ST-032BSR manual, 組み立てと使用方法 3-4). It only works UNDER a base plate ('お使い頂くには別途ベースプレートMもしくはLが必要です'), so turning it on turns the plate on. And the Jikaro (ST-050) manual makes both REQUIRED for a Takibi in its opening: 焚火台L・Mを設置 -- 注意 '必ず焚火台ベースプレート、焚火台ベースプレートスタンドL/Mを使用してください'. 440x440x107, 1.8kg, cationic-coated steel, made in Japan: all published. A toggle on the Takibi like the plate, never a node."
+  },
   "ST-032GBR": {
    "role": "takibi_option",
    "title_en": "Fireplace Grill Bridge L",
@@ -2164,7 +2184,7 @@
  "GS-1000": {
   "role": "hearth",
   "prop": "gs1000",
-  "reason": "Round stove, phi-350 x h420 (settled from its own manual's 仕様 table -- see below). It does not sit in the IGT grid on its own: it mounts via the GP-040 joint frame, and GP-040 is the part that occupies units. ROLE CHANGED accessory -> hearth 2026-07-16, and 'hearth' here means what it means in connections.interfaces -- THE THING THAT STANDS IN A FIRE RING -- not 'a fire pit'. That is exactly what this is: the owner's 定番 is a Takibi L in the Jikaro's spread 600 opening and a GS-1000 in the compact 365 one, and phi-350 < 365 says the opening is cut for it. The role is what carries that: kindOf -> prop (it is placed and dragged, never hooked into the grid), BY_ROLE.hearth puts it in the Fire palette, and partsForRole('hearth') offers it at the ring's aperture -- where fitsOpening then measures it. Nothing about the GP-040 route changes; the two are independent.",
+  "reason": "Round stove, phi-350 x h420 (settled from its own manual's 仕様 table -- see below). It does not sit in the IGT grid on its own: it mounts via the GP-040 joint frame, and GP-040 is the part that occupies units. ROLE CHANGED accessory -> hearth 2026-07-16, and 'hearth' here means what it means in connections.interfaces -- THE THING THAT STANDS IN A FIRE RING -- not 'a fire pit'. That is exactly what this is: the owner's 定番 is a Takibi L in the Jikaro's spread 600 opening and a GS-1000 in the compact 370 one (the ST-050 manual's own pairing: 剛炎使用時 開口部370), and phi-350 < 370 says the opening is cut for it. The role is what carries that: kindOf -> prop (it is placed and dragged, never hooked into the grid), BY_ROLE.hearth puts it in the Fire palette, and partsForRole('hearth') offers it at the ring's aperture -- where fitsOpening then measures it. Nothing about the GP-040 route changes; the two are independent.",
   "confidence": "high"
  },
  "CK-090": {

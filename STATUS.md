@@ -1,5 +1,38 @@
 # Status — 2026-12-02: v1.4.6 on prod (Snow Peak's autumn-2026 parts + the side tray)
 
+## 2026-12-02: store data, the monthly watch, and four open rulings (dev; prod on hold)
+
+- **Store data** from snowpeak-sale-watch's daily snapshots, no crawl. `scripts/store_watch.py`
+  refreshes `data/us_products_latest.json` (US stock + price; collection memberships kept from the
+  last live `fetch_us.py`), `fetch_regions.py` JP/UK. **A price is the REGULAR price = the highest a
+  store has listed since the watch began** (`shopify_history_max`; JP max over every `catalog_*`):
+  ~900 US/UK variants were on sale, and the JP store marks down in steps with no compare-at
+  (CK-219 14,800 -> 4,290). Limit: a markdown older than 2026-07-14 reads as regular (LV-071RD
+  ¥9,300 vs GY ¥19,800). `_add` parts now fill a null region from the snapshots (build_catalog).
+- **Monthly watch:** task `IgtStoreWatch` (install-watch-task.ps1; 3rd of the month 13:00 UTC,
+  runhidden) runs `store_watch.py --report --ntfy`: pushes only on a NEW IGT product not in the
+  catalogue, a newly unlisted part, or a price move vs the last report (`data/runs/*_store-watch/`).
+  Decided non-parts go in `catalog/store_watch.json` `ignore`. Owner to rule on today's 12 candidates:
+  ST-110 MK Stove (store-only, IGT plate), KH-002BK Takudo, FES-366 Gear Container x3, FK-347 TTA set,
+  PG-025 IGT shogi board, BG-016 Gear Tote M, CK-055 / DB-030 stands, LV-250 One Action Rack,
+  LV-010TR Renewed Single Action Table M.
+- **Takibi in the Jikaro (owner: 要补上):** ST-032BSR Base Plate Stand L/M added (`_add`, role
+  takibi_option, `baseStandGroup`: X of two waisted slotted plates, 440x440x107). `core.takibiGround`:
+  in a Jikaro's opening the plate AND stand are required (ST-050 manual 必ず…使用), shown ON + locked,
+  billed; elsewhere `n.stand` is a toggle that brings the plate. With the stand the pit stands 107 up
+  (feet through the plate's holes onto the stand); plate alone now lifts it 2 (its floor), not 9.
+- **Jikaro compact = 890 / 370** (owner: 按照说明书来), layout.json `short_in`; panel depth still 260.
+- **LV-091 = 580 w x 650 d** (manual 幅580×奥行650); the 650 is the reclined back, the skid stays at
+  the measured 579 from the lip (lowBeachChairGroup stations now hang off the lip). LV-093 to its JP
+  spec 580 x 650 x 690, seat 300 (was estimated 600 x 600 x 640 / 260).
+- **Gear bags in a frame: closed** (owner: 合上) -- already drawn so (`gearBagGroup`), no change.
+- **Stakes: not billed** (owner: 不用加).
+- **CK-160 "no mixed halves": explained to the owner, awaiting a ruling.** New evidence against the
+  rule: the US S-029HD page says it goes 'within the Takibi Fire & Grill or the Double BBQ Box', the US
+  sells S-029HSET (S-029HA + S-029HD) as dual surfaces, and S-029HA's JP copy says pair it with a
+  same-size half griddle. Its size is unsettled: UK 380 x 215 x 40, US 13.4" x 8.2" x 1.3" (~340 x 208
+  x 33). The old '20mm too deep' came from the 380.
+
 ## 2026-12-02: third-party inserts -- 24 IN (dev), prod awaits the owner
 
 Owner's rule: first take what CERTAINLY meets the IGT standard AND comes as a system.
@@ -40,16 +73,13 @@ punctuation and image lists on ~100 parts and dropped CK-218's JP specs, since i
 
 ## Open, as of 2026-11-26
 
-**Owner to rule** (one sentence each):
-- Takibi inside the Jikaro: the manual wants a base plate and stand; the stand is not in the catalogue. Add it?
-- Jikaro compact form: 885 / 365 here vs 890 / 370 in its manual.
-- LV-091: width and depth may be swapped.
-- CK-160 BBQ box: enforce "no mixed halves"?
-- Gear bags in a frame: open or closed?
+**Owner to rule** (one sentence each; the Takibi stand, Jikaro 890/370, LV-091, gear bags and
+stakes were ruled 2026-12-02, see the top):
+- CK-160 BBQ box: offer a half net + half griddle (S-029HA + S-029HD)? Evidence at the top.
 - `roundedBox` leaves radii of 10 mm or less sharp (left on purpose: rounding them changes the whole catalogue's look).
 - Defaults taken on the evidence, the owner's to overturn: shared joint for frames joined end to end;
   GS-450R plate 250 x 360; boards 14 / 9 mm; GS-230 without its windscreen in a frame.
-- Stakes are not billed: the catalogue has no stake part, so billing them needs a choice of which stake.
+- Stakes are not billed (owner 2026-12-02: 不用加).
 
 **Parked by the owner** (do not raise): heat-clearance rule (`data/heat-clauses-2026-08-02.json`,
 start from `proposed_rules`); photo mode; tent/shell bodies (need photogrammetry or image-to-3D);

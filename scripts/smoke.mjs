@@ -231,6 +231,26 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const fr235 = core.evaluate({ app: "igt-planner", v: 1, nodes: [{ i: 1, sku: "CK-149", leg: "CK-112", x: 0, z: 0, rot: 0,
     placements: [0, 1].map(start => ({ sku: "37C-FR235", span: 1, start })) }] }).bill.lines;
   check("core: two 37Camp half tops bill one pair", fr235.find(l => l.sku === "37C-FR235")?.qty === 1, JSON.stringify(fr235));
+
+  // The Takibi in a Jikaro stands on the base plate AND its stand (ST-050 manual: 必ず…使用); on the
+  // ground both are options, and the stand brings the plate.
+  const fire = (tak, cfg = "long_in") => core.evaluate({ app: "igt-planner", v: 1, nodes: [
+    { i: 1, sku: "ST-050", x: 0, z: 0, rot: 0, config: cfg }, { i: 2, sku: "ST-032RS", ...tak }] });
+  const fl = r => r.bill.lines.map(l => l.sku);
+  const inRing = fire({ host: 1, edge: "opening" }), bare = fire({ x: 2000, z: 0, rot: 0 }),
+        stood = fire({ x: 2000, z: 0, rot: 0, stand: true });
+  check("core: a Takibi in the Jikaro bills its base plate and plate stand",
+    inRing.buildable && fl(inRing).includes("ST-032BP") && fl(inRing).includes("ST-032BSR"), JSON.stringify(fl(inRing)));
+  check("core: on the ground the plate and stand are options, and the stand brings the plate",
+    !fl(bare).includes("ST-032BP") && !fl(bare).includes("ST-032BSR")
+      && fl(stood).includes("ST-032BP") && fl(stood).includes("ST-032BSR"), JSON.stringify([fl(bare), fl(stood)]));
+  // The compact Jikaro is the manual's 890 / 370 (剛炎使用時), and the 350 GS-1000 still fits its opening.
+  const compact = core.evaluate({ app: "igt-planner", v: 1, nodes: [{ i: 1, sku: "ST-050", x: 0, z: 0, rot: 0, config: "short_in" }] });
+  check("core: the compact Jikaro is 890 square", compact.extent.w_mm === 890 && compact.extent.d_mm === 890,
+    JSON.stringify(compact.extent));
+  // LV-091's manual: 幅580 x 奥行650 x 高さ860.
+  const lv091 = core.PARTS["LV-091"].assembled_mm;
+  check("core: the Low Beach Chair is 580 wide, 650 deep", lv091.w === 580 && lv091.d === 650, JSON.stringify(lv091));
 }
 
 // ---- every language has every key ------------------------------------------------------------

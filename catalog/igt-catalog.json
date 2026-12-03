@@ -129,7 +129,13 @@
      "  the SHORT side is measured TWICE, independently: 364mm as a007's outer straight edge,",
      "  366mm as a008's opening. And a008's bbox comes out 885 predicted vs 890 measured.",
      "  Two photographs at two scales agree with each other and with the spec table, once the",
-     "  scales are kept apart. That is the check that says the model is right."
+     "  scales are kept apart. That is the check that says the model is right.",
+     "",
+     "2026-12-02, the owner: follow the manual. ST-050's スペック gives 剛炎使用時 890x890x400,",
+     "開口部 370x370 -- the 890 a008 measured, not the 885 the arithmetic predicted. So the compact",
+     "form is 890 / 370. Its panel depth is unchanged ((890-370)/2 = 260, as the spread's",
+     "(1120-600)/2), so the extra 5 sits in the joints at the inner corners, not in the segment:",
+     "segment_mm.short stays the 365 measured twice."
     ],
     "segments": 4,
     "segment_mm": {
@@ -150,16 +156,16 @@
      },
      "short_in": {
       "name": "short edge in (compact)",
-      "outer_mm": 885,
-      "opening_mm": 365,
+      "outer_mm": 890,
+      "opening_mm": 370,
       "edge_mm": 600,
       "bridge_units": 1,
       "bridge_sku": "ST-051",
       "bay_d_mm": 360,
-      "note": "Compact -- the 'short edge in' assembly the user calls NEI-BEN (inward), Snow Peak's 'square mode'. A 365mm opening (= a 1-Unit IGT bay when bridged) and four long 600mm outer edges. The same four pieces, turned around."
+      "note": "Compact -- the 'short edge in' assembly the user calls NEI-BEN (inward), Snow Peak's 'square mode'. 890 / 370 as its manual's スペック gives them (剛炎使用時 890x890x400, 開口部370x370). A 370mm opening (= a 1-Unit IGT bay when bridged) and four long 600mm outer edges. The same four pieces, turned around."
      }
     },
-    "bridge_note": "The central opening only becomes usable IGT space with an OPTIONAL bridge accessory laid across it (2 brackets over the opening + N bars sliding into their grooves, stainless). Like the connection hook and rail joint, a bridge cannot stand alone -- it modifies the Jikaro. See layout.bridges. Opening 600 -> 2-Unit bridge, opening 365 -> 1-Unit bridge; the opening size is what decides which fits.",
+    "bridge_note": "The central opening only becomes usable IGT space with an OPTIONAL bridge accessory laid across it (2 brackets over the opening + N bars sliding into their grooves, stainless). Like the connection hook and rail joint, a bridge cannot stand alone -- it modifies the Jikaro. See layout.bridges. Opening 600 -> 2-Unit bridge, opening 370 -> 1-Unit bridge; the opening size is what decides which fits.",
     "hook_edges": "In the SPREAD (long-edge-in) form, ALL EIGHT edges take IGT extensions -- the four outer straight sides (a011 shows a Bamboo IGT Table on one, on 400mm legs) AND the four 45-degree chamfers (owner correction; earlier the chamfers were withheld). The compact form offers the four straight sides."
    },
    "GF-051": {
@@ -639,7 +645,7 @@
    }
   }
  },
- "count": 182,
+ "count": 183,
  "unmatched_sku": [
   "CK-904SET",
   "CK-080SET",
@@ -876,7 +882,7 @@
     "us": null,
     "jp": null
    },
-   "curated_reason": "The optional 1-Unit bridge for the Jikaro (ST-050). It lays across the compact (short-edge-in, 365mm) opening to make ONE IGT unit-slot. Like the connection hook and rail joint it cannot exist on its own -- it modifies the Jikaro -- so the planner never places it as its own node; it is a toggle on a Jikaro and its SKU rides that Jikaro's bill. Official Snow Peak SKU (sits next to ST-050), now rare. role 'bridge' is picked up by no palette. See layout.bridges."
+   "curated_reason": "The optional 1-Unit bridge for the Jikaro (ST-050). It lays across the compact (short-edge-in, 370mm) opening to make ONE IGT unit-slot. Like the connection hook and rail joint it cannot exist on its own -- it modifies the Jikaro -- so the planner never places it as its own node; it is a toggle on a Jikaro and its SKU rides that Jikaro's bill. Official Snow Peak SKU (sits next to ST-050), now rare. role 'bridge' is picked up by no palette. See layout.bridges."
   },
   {
    "sku": "UG-140",
@@ -2409,7 +2415,7 @@
    "span_evidence": null,
    "attach": "slot_in",
    "prop": "gs1000",
-   "curated_reason": "Round stove, phi-350 x h420 (settled from its own manual's 仕様 table -- see below). It does not sit in the IGT grid on its own: it mounts via the GP-040 joint frame, and GP-040 is the part that occupies units. ROLE CHANGED accessory -> hearth 2026-07-16, and 'hearth' here means what it means in connections.interfaces -- THE THING THAT STANDS IN A FIRE RING -- not 'a fire pit'. That is exactly what this is: the owner's 定番 is a Takibi L in the Jikaro's spread 600 opening and a GS-1000 in the compact 365 one, and phi-350 < 365 says the opening is cut for it. The role is what carries that: kindOf -> prop (it is placed and dragged, never hooked into the grid), BY_ROLE.hearth puts it in the Fire palette, and partsForRole('hearth') offers it at the ring's aperture -- where fitsOpening then measures it. Nothing about the GP-040 route changes; the two are independent.",
+   "curated_reason": "Round stove, phi-350 x h420 (settled from its own manual's 仕様 table -- see below). It does not sit in the IGT grid on its own: it mounts via the GP-040 joint frame, and GP-040 is the part that occupies units. ROLE CHANGED accessory -> hearth 2026-07-16, and 'hearth' here means what it means in connections.interfaces -- THE THING THAT STANDS IN A FIRE RING -- not 'a fire pit'. That is exactly what this is: the owner's 定番 is a Takibi L in the Jikaro's spread 600 opening and a GS-1000 in the compact 370 one (the ST-050 manual's own pairing: 剛炎使用時 開口部370), and phi-350 < 370 says the opening is cut for it. The role is what carries that: kindOf -> prop (it is placed and dragged, never hooked into the grid), BY_ROLE.hearth puts it in the Fire palette, and partsForRole('hearth') offers it at the ring's aperture -- where fitsOpening then measures it. Nothing about the GP-040 route changes; the two are independent.",
    "manual": "https://snowpeak-ec.s3.amazonaws.com/sys-master/AmazonS3Images/h20/h56/8804190257182/GS-1000_manual.pdf"
   },
   {
@@ -2436,7 +2442,7 @@
    "price": {
     "us": 23995,
     "jp": 21120,
-    "uk": null
+    "uk": 23000
    },
    "available": {},
    "image": null,
@@ -3421,8 +3427,8 @@
    "material": "竹集成材、ステンレス、アルミニウム合金",
    "price": {
     "us": 15995,
-    "jp": null,
-    "uk": null
+    "jp": 29040,
+    "uk": 23500
    },
    "available": {},
    "image": "https://www.snowpeak.com/cdn/shop/products/long_folding_shelf_bamboo_lv-066tr_hero_01.jpg?width=1000",
@@ -3460,8 +3466,8 @@
    "material": "本体／アルミニウム合金、ポリエチレン、合成ゴム、シート／ポリエステル帆布",
    "price": {
     "us": 17995,
-    "jp": null,
-    "uk": null
+    "jp": 19800,
+    "uk": 16000
    },
    "available": {},
    "image": "https://www.snowpeak.com/cdn/shop/products/folding_bench_gy_lv-071gy_hero_01.jpg?width=1000",
@@ -3499,8 +3505,8 @@
    "material": "フレーム/アルミニウム合金、シート/ポリエステル",
    "price": {
     "us": 18995,
-    "jp": null,
-    "uk": null
+    "jp": 18480,
+    "uk": 14000
    },
    "available": {},
    "image": "https://www.snowpeak.com/cdn/shop/products/mesh_folding_bench_lv-071m-bk_hero_01.jpg?width=1000",
@@ -3538,7 +3544,7 @@
    "material": "本体／アルミニウム合金、ポリエチレン、合成ゴム、シート／ポリエステル帆布",
    "price": {
     "us": 17995,
-    "jp": null,
+    "jp": 9300,
     "uk": null
    },
    "available": {},
@@ -3577,8 +3583,8 @@
    "material": "本体／アルミニウム合金、シート／ポリエステル帆布、アームレスト／ポリエステル帆布・ウレタンフォーム",
    "price": {
     "us": 14995,
-    "jp": null,
-    "uk": null
+    "jp": 21120,
+    "uk": 18000
    },
    "available": {},
    "image": "https://www.snowpeak.com/cdn/shop/products/folding_chair_gy_lv-077gy_hero_01.jpg?v=1587494927&width=1000",
@@ -3616,8 +3622,8 @@
    "material": "フレーム/アルミニウム合金、シート/ポリエステル、アームレスト/ウレタンフォーム",
    "price": {
     "us": 15995,
-    "jp": null,
-    "uk": null
+    "jp": 19580,
+    "uk": 16000
    },
    "available": {},
    "image": "https://www.snowpeak.com/cdn/shop/products/mesh_folding_chair_lv-077m-bk_hero_01.jpg?width=1000",
@@ -3655,8 +3661,8 @@
    "material": "本体／アルミニウム合金、シート／ポリエステル帆布、アームレスト／ポリエステル帆布・ウレタンフォーム",
    "price": {
     "us": 14995,
-    "jp": null,
-    "uk": null
+    "jp": 14300,
+    "uk": 13500
    },
    "available": {},
    "image": "https://www.snowpeak.com/cdn/shop/products/folding_chair_rd_lv-077rd_hero_01.jpg?width=1000",
@@ -3694,8 +3700,8 @@
    "material": "フレーム／竹集成材・アルミニウム合金、金具／ステンレス、シート／綿帆布（6号）",
    "price": {
     "us": 21995,
-    "jp": null,
-    "uk": null
+    "jp": 23760,
+    "uk": 14000
    },
    "available": {},
    "image": "https://www.snowpeak.com/cdn/shop/files/take1_v1.jpg?width=1000",
@@ -3726,8 +3732,8 @@
    "collections": [],
    "region_exclusive": "jp",
    "assembled_mm": {
-    "w": 650,
-    "d": 580,
+    "w": 580,
+    "d": 650,
     "h": 860
    },
    "packed_mm": null,
@@ -3744,7 +3750,7 @@
     "us": "https://www.snowpeak.com/products/low-beach-chair",
     "jp": null
    },
-   "curated_reason": "Low Beach Chair (LV-091KH): a low, reclined beach chair -- SILVER aluminium tube frame, khaki canvas sling (seat + high reclined back, 0xc6b487 sampled from the photo), two STRAIGHT laminated-bamboo armrests. Low 300mm seat, 650x580x860. A prop like the folding chair; chair type 'lowbeach'.",
+   "curated_reason": "Low Beach Chair (LV-091KH): a low, reclined beach chair -- SILVER aluminium tube frame, khaki canvas sling (seat + high reclined back, 0xc6b487 sampled from the photo), two STRAIGHT laminated-bamboo armrests. Low 300mm seat, 580 wide x 650 deep x 860 -- the manual's スペック, 幅580×奥行650×高さ860 (data/manuals/LV-091.pdf); w and d were swapped here until 2026-12-02. The 650 is the reclined back's reach, not the skids' (579, see lowBeachChairGroup). A prop like the folding chair; chair type 'lowbeach'.",
    "seat_h_mm": 300,
    "frame_hex": "0xbfc3c7",
    "fabric_hex": "0xc6b487",
@@ -3762,9 +3768,9 @@
    "collections": [],
    "region_exclusive": "jp",
    "assembled_mm": {
-    "w": 600,
-    "d": 600,
-    "h": 640
+    "w": 580,
+    "d": 650,
+    "h": 690
    },
    "packed_mm": null,
    "weight_g": null,
@@ -3780,8 +3786,8 @@
     "us": "https://www.snowpeak.com/products/gray-low-beach-chair-short",
     "jp": null
    },
-   "curated_reason": "Luxury Low Beach Chair (LV-093GY): same low-beach form as LV-091 but a LOWER back (owner's note), a BLACK-coated frame (not silver), and a gray-taupe canvas (0x6e5b54 sampled). Reuses the lowbeach builder -- the lower back falls out of the smaller h (640 vs 860). Wood armrests. Dims ~600x600x640 / 260mm seat are estimated off the photo (Snow Peak publishes no clean US spec).",
-   "seat_h_mm": 260,
+   "curated_reason": "Luxury Low Beach Chair (LV-093GY): same low-beach form as LV-091 but a LOWER back (owner's note), a BLACK-coated frame (not silver), and a gray-taupe canvas (0x6e5b54 sampled). Reuses the lowbeach builder -- the lower back falls out of the smaller h (690 vs 860; the US copy's '7 inches lower' is 178, and 860 - 178 = 682). Wood armrests. 580x650x690, seat 300: the JP spec for ローチェアショート (LV-093GY/IV). Until 2026-12-02 these were ~600x600x640 / 260, estimated off the photo before the JP spec was read.",
+   "seat_h_mm": 300,
    "frame_hex": "0x232528",
    "fabric_hex": "0x6e5b54",
    "wood_hex": "0xb08560",
@@ -3885,8 +3891,8 @@
    "material": "生地／綿帆布（8号）、中綿／ウレタンフォーム・EPE",
    "price": {
     "us": 4995,
-    "jp": null,
-    "uk": null
+    "jp": 6820,
+    "uk": 6500
    },
    "available": {},
    "image": "https://www.snowpeak.com/cdn/shop/products/TM-096GR_hero01.jpg?width=800",
@@ -3919,8 +3925,8 @@
    "material": "生地／綿帆布（8号）、中綿／ウレタンフォーム・EPE",
    "price": {
     "us": 4995,
-    "jp": null,
-    "uk": null
+    "jp": 6820,
+    "uk": 6500
    },
    "available": {},
    "image": "https://www.snowpeak.com/cdn/shop/products/TM-096OR_hero01.jpg?width=800",
@@ -4600,8 +4606,8 @@
    "material": "［シェルター］本体／75Dシリコンポリエステルリップストップ・遮光ピグメントPUコーティング耐水圧1,500mmミニマム（ルーフ部、ウォール部、ウィンドウ部）、210DポリエステルオックスPUコーティング耐水圧 450mmミニマム（スカート部）、シールドルーフ／75Dシリコンポリエステルリップストップ・遮光ピグメントPUコーティング耐水圧1,500mmミニマム、インナールーム／20Dポリエステルタフタリップストップ（ルーフ部、ウォール部）、40DナイロンタフタリップストップPUコーティング耐水圧1,800mmミニマム（ボトム部）、フレーム／A6061、［グランドシート］本体／210DポリエステルオックスPUコーティング耐水圧 1800mmミニマム",
    "price": {
     "us": null,
-    "jp": null,
-    "uk": null
+    "jp": 253000,
+    "uk": 175000
    },
    "available": {},
    "image": null,
@@ -4786,8 +4792,8 @@
    "material": "フライシート／75Dポリエステルタフタ・PUコーティング耐水圧1,800mmミニマム・撥水加工・UVカット加工、インナーテント／68Dポリエステルタフタ（ウォール部）、210Dポリエステルオックス・PUコーティング耐水圧1,800mmミニマム（ボトム部）、フレーム／A7001、A6061（Φ12.8mm、Φ12mm、Φ11.8mm）",
    "price": {
     "us": null,
-    "jp": null,
-    "uk": null
+    "jp": 29800,
+    "uk": 38500
    },
    "available": {},
    "image": null,
@@ -4848,8 +4854,8 @@
    "material": "フライシート／75Dポリエステルタフタ・PUコーティング耐水圧1,800mmミニマム・撥水加工・UVカット加工、インナーテント／ 68Dポリエステルタフタ（ウォール部）、210Dポリエステルオックス・PUコーティング耐水圧1,800mmミニマム（ボトム部）、フレーム／A7001、A6061（Φ9.3mm、Φ8.5mm）",
    "price": {
     "us": null,
-    "jp": null,
-    "uk": null
+    "jp": 24800,
+    "uk": 31000
    },
    "available": {},
    "image": null,
@@ -4910,7 +4916,7 @@
    "material": "フライシート／75Dポリエステルタフタ・PUコーティング耐水圧1,800mmミニマム・撥水加工・UVカット加工、インナーテント／68Dポリエステルタフタ（ウォール部）、210Dポリエステルオックス・PUコーティング耐水圧1,800mmミニマム（ボトム部）、フレーム／A7001、A6061（Φ13mm、Φ14.5mm）",
    "price": {
     "us": null,
-    "jp": null,
+    "jp": 39800,
     "uk": null
    },
    "available": {},
@@ -5034,8 +5040,8 @@
    "material": "テント本体／75Dポリエステルタフタ・PUコーティング耐水圧1,800mmミニマム・撥水加工・UVカット加工、インナーテント／68Dポリエステルタフタ（ウォール部）、210Dポリエステルオックス・PUコーティング耐水圧1,800mmミニマム（ボトム部）、フレーム／A6061（Φ13mm）",
    "price": {
     "us": null,
-    "jp": null,
-    "uk": null
+    "jp": 29800,
+    "uk": 30000
    },
    "available": {},
    "image": null,
@@ -5096,8 +5102,8 @@
    "material": "フライシート／20Dシリコンポリエステルミニリップストップ・PUコーティング耐水圧1,500mmミニマム、インナーテント／20Dポリエステルミニリップストップ（ウォール部）、30Dナイロンリップストップ・PUコーティング耐水圧1,500mmミニマム（ボトム部）、フレーム／A7001（Φ9mm）",
    "price": {
     "us": null,
-    "jp": null,
-    "uk": null
+    "jp": 66000,
+    "uk": 60000
    },
    "available": {},
    "image": null,
@@ -5158,8 +5164,8 @@
    "material": "フライシート／20Dシリコンポリエステルミニリップストップ・PUコーティング耐水圧1,500mmミニマム、インナーテント／20Dポリエステルミニリップストップ（ウォール部）、30Dナイロンリップストップ・PUコーティング耐水圧1,500mmミニマム（ボトム部）、フレーム／A7001（Φ9mm）",
    "price": {
     "us": null,
-    "jp": null,
-    "uk": null
+    "jp": 79200,
+    "uk": 70000
    },
    "available": {},
    "image": null,
@@ -5290,8 +5296,8 @@
    "material": "75Dポリエステルタフタ・遮光ピグメントPUコーティング耐水圧1,800mmミニマム・撥水加工・UVカット加工",
    "price": {
     "us": null,
-    "jp": null,
-    "uk": null
+    "jp": 17160,
+    "uk": 14500
    },
    "available": {},
    "image": null,
@@ -5415,8 +5421,8 @@
    "material": "タープ本体／210Dポリエステルオックス・PUコーティング耐水圧1,800mmミニマム・撥水加工・UVカット加工、インナールーフ／ポリエステル・コットン混紡",
    "price": {
     "us": null,
-    "jp": null,
-    "uk": null
+    "jp": 95040,
+    "uk": 74500
    },
    "available": {},
    "image": null,
@@ -5576,8 +5582,8 @@
    "material": "シェルター本体／150Dポリエステルオックス・遮光ピグメントPUコーティング耐水圧3,000mmミニマム・撥水加工・UVカット加工（ルーフ部）、150Dポリエステルオックス・PUコーティング耐水圧1,800mmミニマム・撥水加工・UVカット加工（ウォール部）、210Dポリエステルオックス・PUコーティング耐水圧450mmミニマム（スカート部）、フレーム／A6061(Φ16mm、Φ19mm)",
    "price": {
     "us": null,
-    "jp": null,
-    "uk": null
+    "jp": 237600,
+    "uk": 182500
    },
    "available": {},
    "image": null,
@@ -5739,8 +5745,8 @@
    "material": "本体／75Dシリコンポリエステルリップストップ・遮光ピグメントPUコーティング耐水圧1,500mmミニマム",
    "price": {
     "us": null,
-    "jp": null,
-    "uk": null
+    "jp": 154000,
+    "uk": 128500
    },
    "available": {},
    "image": null,
@@ -5801,8 +5807,8 @@
    "material": "150Dポリエステルオックス・遮光ピグメントPUコーティング耐水圧3,000ｍｍミニマム・撥水加工・UVカット加工（ルーフ部）、150Dポリエステルオックス・PUコーティング耐水圧1,800ｍｍミニマム・撥水加工・UVカット加工（ウォール部）",
    "price": {
     "us": null,
-    "jp": null,
-    "uk": null
+    "jp": 118800,
+    "uk": 93000
    },
    "available": {},
    "image": null,
@@ -8459,7 +8465,7 @@
    "price": {
     "us": 3795,
     "jp": 3960,
-    "uk": null
+    "uk": 3700
    },
    "available": {},
    "image": null,
@@ -8468,6 +8474,40 @@
     "jp": "https://ec.snowpeak.co.jp/item/SNP0104A0263"
    },
    "curated_reason": "ベースプレートL: the ash/heat plate that lies on the GROUND under the Takibi L. 450x450x9, black-painted steel, 1.9kg -- all published. Not a node: its position is not a choice, it IS the Takibi's footprint, so like the Jikaro's bridge it is a TOGGLE on its host and its SKU rides that host's bill. role 'takibi_option' is picked up by no palette."
+  },
+  {
+   "sku": "ST-032BSR",
+   "handle": null,
+   "title_en": "Base Plate Stand L/M",
+   "title_jp": "ベースプレートスタンドL/M",
+   "barcode": "",
+   "role": "takibi_option",
+   "collections": [],
+   "region_exclusive": "jp",
+   "assembled_mm": {
+    "w": 440.0,
+    "d": 440.0,
+    "h": 107.0
+   },
+   "packed_mm": {
+    "w": 619.0,
+    "d": 20.0,
+    "h": 107.0
+   },
+   "weight_g": 1800,
+   "material": "スチール（カチオン電着塗装）",
+   "price": {
+    "us": 3995,
+    "jp": 5280,
+    "uk": 4200
+   },
+   "available": {},
+   "image": null,
+   "url": {
+    "us": "https://www.snowpeak.com/products/base-plate-stand-l-m",
+    "jp": "https://ec.snowpeak.co.jp/item/SNP0123A0805"
+   },
+   "curated_reason": "ベースプレートスタンドL/M: two slotted black steel plates, 619 long and 107 tall at the ends, slit into each other as an X on the diagonals of a 440 square (619/sqrt2 = 438). The base plate lies on it, its holes over the stand's claws, and the Takibi's feet go in the dents beside the claws (ST-032BSR manual, 組み立てと使用方法 3-4). It only works UNDER a base plate ('お使い頂くには別途ベースプレートMもしくはLが必要です'), so turning it on turns the plate on. And the Jikaro (ST-050) manual makes both REQUIRED for a Takibi in its opening: 焚火台L・Mを設置 -- 注意 '必ず焚火台ベースプレート、焚火台ベースプレートスタンドL/Mを使用してください'. 440x440x107, 1.8kg, cationic-coated steel, made in Japan: all published. A toggle on the Takibi like the plate, never a node."
   },
   {
    "sku": "ST-032GBR",
@@ -8493,7 +8533,7 @@
    "price": {
     "us": 6495,
     "jp": 7392,
-    "uk": null
+    "uk": 6200
    },
    "available": {},
    "image": null,
@@ -8523,7 +8563,7 @@
    "price": {
     "us": 5995,
     "jp": 6600,
-    "uk": null
+    "uk": 5800
    },
    "available": {},
    "image": null,
@@ -8553,7 +8593,7 @@
    "price": {
     "us": 5995,
     "jp": 9240,
-    "uk": null
+    "uk": 6600
    },
    "available": {},
    "image": null,

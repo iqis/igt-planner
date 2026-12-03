@@ -16,7 +16,7 @@ import { hookBoardGroup, igtSideTrayGroup } from "./parts3d.js";   // boards
 import { burnerGroup, gs230Group, burnerOf } from "./parts3d.js";   // cooking
 import { myTableGroup, grillBridgeGroup, connTableGroup } from "./parts3d.js";   // fire
 import { garbageFrameGroup, gardenRingTableGroup, grillPanGroup, softBoxGroup, slatInsertGroup,
-         gardenUnitTableGroup, basePlateGroup, coalBedGroup } from "./parts3d.js";   // bench-only parts
+         gardenUnitTableGroup, basePlateGroup, baseStandGroup, coalBedGroup } from "./parts3d.js";   // bench-only parts
 
 /* The bench.
  *
@@ -297,6 +297,7 @@ function benchGeo(p, box) {
   if (sku === "GF-010") return slatInsertGroup(w, d, h, color).group;    // eight half-round slats
   if (sku === "GF-015") return gardenUnitTableGroup(w, d, h).group;      // slatted top, IGT opening, square legs
   if (sku === "ST-032BP") return basePlateGroup(w, d, h).group;          // black tray with four slots
+  if (sku === "ST-032BSR") return baseStandGroup().group;                // two slotted plates in an X
   if (sku === "ST-032S") return coalBedGroup(w).group;                   // the slotted cast grate
   if (role === "takibi_surface") return grillNetGroup(w, d, h, color).group;   // ST-032MAR: a net, not a slab
   if (role === "accessory" && !moduleGroup(p, w, d, h, color) && h < 40)

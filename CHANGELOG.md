@@ -11,6 +11,15 @@ a new feature bumps the minor number, a fix the patch. Released versions are on
   maker's published size has to fit what we measured off Snow Peak's own parts, or Kōrogi has to
   have test-fitted it. The part page says which, and says when a height is estimated. The review,
   with the brands not taken yet and why, is in docs/third-party.md.
+- **Prices and stock, December 2026.** Read from the stores' own daily listings. A part's price is
+  now its regular price: Black Friday prices and clearance markdowns no longer show as the price.
+  Parts that had no Japanese or UK price have one where the store lists them.
+- **A Takibi in the Jikaro stands on its base plate and plate stand**, as the Jikaro's manual
+  requires; both are on the bill. The Base Plate Stand L/M is new, and on the ground it is an option
+  that brings the base plate with it.
+- **The compact Jikaro is 890 mm with a 370 mm opening**, its manual's numbers (it was 885 / 365).
+- **The Low Beach Chair is 580 wide and 650 deep**, per its manual; width and depth were swapped.
+  The Luxury Low Beach Chair takes its Japanese spec: 580 x 650 x 690, seat 300.
 
 ## [1.4.6] — 2026-12-02
 
