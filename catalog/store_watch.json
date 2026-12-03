@@ -1,0 +1,13 @@
+{
+ "_comment": "Decisions for scripts/store_watch.py: Snow Peak products that name the IGT but are not IGT parts, so the monthly watch does not raise them again. `sku` = one product, `name` = a regex on its name. A product the owner has not ruled on stays OUT of this file, so the watch keeps showing it.",
+ "ignore": {
+  "sku": {
+   "CS-218": "serving spoon -- its copy mentions the IGT kitchen, it is cutlery",
+   "CS-219": "serving fork -- as CS-218"
+  },
+  "name": {
+   "TUGUCA": "wooden shelving line filed under IGT&Kitchen on the JP store; never enters a unit slot (build_catalog FOREIGN_SYSTEMS)",
+   "T-?Shirt|Tシャツ": "apparel with an IGT print"
+  }
+ }
+}

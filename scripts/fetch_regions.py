@@ -67,14 +67,30 @@ def uk_prices():
         print("no UK snapshot; falling back to a live fetch", file=sys.stderr)
         return uk_prices_live()
 
-    prods = json.loads(gzip.open(snaps[-1]).read().decode("utf-8"))["raw"]
+    return {s: int(round(v * 100)) for s, v in shopify_history_max("uk").items()}
+
+
+def shopify_history_max(region):
+    """{sku: the highest regular price a Shopify store (us / uk) has listed, over every snapshot}.
+    A markdown does not always carry a compare-at price (the UK Land Lock: 1,825 -> 1,595 GBP with
+    none), so the highest price seen is the regular one; a real price rise is the new highest."""
     out = {}
-    for p in prods:
-        for v in p.get("variants", []):
-            sku = (v.get("sku") or "").strip()
-            if sku and v.get("price"):
-                out[sku] = int(round(float(v["price"]) * 100))
+    for snap in sorted(glob.glob(str(SALE_WATCH / region / "raw_*.json.gz"))):
+        for p in json.loads(gzip.open(snap).read().decode("utf-8"))["raw"]:
+            for v in p.get("variants", []):
+                sku = (v.get("sku") or "").strip()
+                if sku and v.get("price"):
+                    out[sku] = max(out.get(sku, 0.0), regular(v.get("price"), v.get("compare_at_price")))
     return out
+
+
+def regular(price, compare_at):
+    """The REGULAR price. In a sale the stores put the sale price in `price` and the regular one in
+    `compare_at`; a planner quoting a Black Friday price as the part's price would be wrong for 11
+    months of the year (2026-12-02: ~900 UK and US variants on sale)."""
+    p = float(price or 0)
+    c = float(compare_at or 0) if compare_at not in (None, "None", "") else 0.0
+    return max(p, c)
 
 
 def uk_prices_live():
@@ -97,11 +113,17 @@ def uk_prices_live():
 def jp_prices():
     """{jp_url: yen} from the sale-watch snapshots -- those rows have no SKU, but my
     JP spec crawl kept each item's URL, which is join enough."""
+    # The HIGHEST price each item has carried since the watch began, not today's: the JP store marks
+    # things down without a compare-at price, in steps (2026-08-07, 10-03: CK-219 14,800 -> 4,290,
+    # Land Lock 217,800 -> 126,500), so one day's snapshot reads a clearance price as the price.
     snaps = sorted(glob.glob(str(SALE_WATCH / "jp" / "catalog_2*.json.gz")))
-    if not snaps:
-        return {}
-    rows = json.loads(gzip.open(snaps[-1]).read().decode("utf-8"))["products"]
-    return {r["url"]: int(round(float(r["price"]))) for r in rows if r.get("url") and r.get("price")}
+    out = {}
+    for snap in snaps:
+        for r in json.loads(gzip.open(snap).read().decode("utf-8"))["products"]:
+            if r.get("url") and r.get("price"):
+                y = int(round(regular(r["price"], r.get("compare_at"))))
+                out[r["url"]] = max(out.get(r["url"], 0), y)
+    return out
 
 
 def main():

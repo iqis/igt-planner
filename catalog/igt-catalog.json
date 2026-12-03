@@ -1,6 +1,6 @@
 {
  "generated_from": {
-  "us": "2026-07-14T00-52-25Z",
+  "us": "2026-12-02T07:15:01+00:00",
   "jp": "2026-07-13T21-55-56Z"
  },
  "grid": {
@@ -674,7 +674,7 @@
    "price": {
     "us": null,
     "jp": 4510,
-    "uk": null
+    "uk": 3400
    },
    "available": {},
    "image": null,
@@ -807,7 +807,7 @@
    "price": {
     "us": 4995,
     "jp": null,
-    "uk": 3290
+    "uk": 4700
    },
    "available": {
     "us": true
@@ -894,7 +894,7 @@
    "weight_g": 600,
    "material": "ポリエステル（PVC加工）、PPテープ",
    "price": {
-    "us": 3006,
+    "us": 4295,
     "jp": 5280,
     "uk": 4200
    },
@@ -926,7 +926,7 @@
    "weight_g": 850,
    "material": "ポリエステル（PVC加工）、PPテープ",
    "price": {
-    "us": 3496,
+    "us": 4995,
     "jp": 5808,
     "uk": 4700
    },
@@ -1125,7 +1125,7 @@
     "uk": 15500
    },
    "available": {
-    "us": false
+    "us": true
    },
    "image": "https://cdn.shopify.com/s/files/1/0330/3299/4860/products/bamboo_corner_R_ck-119tr_hero_01.jpg?v=1590087351",
    "images_jp": [],
@@ -1173,9 +1173,9 @@
    "weight_g": null,
    "material": "竹集成材、アルミ、ステンレス",
    "price": {
-    "us": 13226,
+    "us": 18895,
     "jp": 14800,
-    "uk": 7400
+    "uk": 18500
    },
    "available": {
     "us": true
@@ -1217,9 +1217,9 @@
    "weight_g": null,
    "material": "竹集成材、アルミ、ステンレス",
    "price": {
-    "us": 13226,
+    "us": 18895,
     "jp": 14800,
-    "uk": 7400
+    "uk": 18500
    },
    "available": {
     "us": true
@@ -1354,7 +1354,7 @@
    "price": {
     "us": 4995,
     "jp": 6050,
-    "uk": null
+    "uk": 3700
    },
    "available": {
     "us": true
@@ -1494,9 +1494,9 @@
    "weight_g": 160,
    "material": "本体/ステンレス、ブラケット/ポリプロピレン",
    "price": {
-    "us": 3146,
-    "jp": 3800,
-    "uk": 1800
+    "us": 4495,
+    "jp": 3850,
+    "uk": 4500
    },
    "available": {
     "us": true
@@ -1532,7 +1532,7 @@
    "price": {
     "us": 4495,
     "jp": 5610,
-    "uk": 2250
+    "uk": 4500
    },
    "available": {
     "us": true
@@ -1576,7 +1576,7 @@
    "price": {
     "us": 21595,
     "jp": 26400,
-    "uk": 5000
+    "uk": 12500
    },
    "available": {
     "us": true
@@ -1617,7 +1617,7 @@
     "uk": 5500
    },
    "available": {
-    "us": false
+    "us": true
    },
    "image": "https://cdn.shopify.com/s/files/1/0330/3299/4860/products/slide_regular_ck-153tr_alt_02.jpg?v=1590087440",
    "images_jp": [],
@@ -1657,7 +1657,7 @@
     "uk": 6000
    },
    "available": {
-    "us": false
+    "us": true
    },
    "image": "https://cdn.shopify.com/s/files/1/0330/3299/4860/products/slide_regular_ck-153tr_alt_02_d1689112-852e-44ee-a98a-c63add0706af.jpg?v=1590087468",
    "images_jp": [],
@@ -2294,10 +2294,10 @@
    "price": {
     "us": 12495,
     "jp": 14960,
-    "uk": 4000
+    "uk": 10000
    },
    "available": {
-    "us": false
+    "us": true
    },
    "image": "https://cdn.shopify.com/s/files/1/0330/3299/4860/files/CK-230_20231120-SP_M4_01181_path_jpg.png?v=1712273845",
    "images_jp": [],
@@ -2507,7 +2507,7 @@
    "price": {
     "us": 5316,
     "jp": 6300,
-    "uk": 2920
+    "uk": 7300
    },
    "available": {
     "us": false
@@ -2546,12 +2546,12 @@
    "requires_connector": null,
    "evidence": "\"Use the Takibi Garden Table with the Takibi Fire & Grill and Bamboo Extensions\" -- the Bamboo Extensions are IGT parts (CK-118TR etc).",
    "price": {
-    "us": 139996,
+    "us": 199995,
     "jp": 199800,
-    "uk": 82800
+    "uk": 207000
    },
    "available": {
-    "us": false
+    "us": true
    },
    "image": "https://cdn.shopify.com/s/files/1/0330/3299/4860/products/GF-051_hero_01.jpg?v=1752062857",
    "url": {
@@ -2585,12 +2585,12 @@
    "requires_connector": null,
    "evidence": "XL sibling of GF-051.",
    "price": {
-    "us": 171986,
+    "us": 245695,
     "jp": 199800,
-    "uk": 123500
+    "uk": 247000
    },
    "available": {
-    "us": false
+    "us": true
    },
    "image": "https://cdn.shopify.com/s/files/1/0330/3299/4860/products/GF-052_hero_01.jpg?v=1752062857",
    "url": {
@@ -2633,7 +2633,7 @@
     "uk": 17800
    },
    "available": {
-    "us": false
+    "us": true
    },
    "image": "https://cdn.shopify.com/s/files/1/0330/3299/4860/products/1_b0f968f9-e4de-4a05-b455-cb53777b3ceb.jpg?v=1587538357",
    "url": {
@@ -2672,7 +2672,7 @@
     "uk": 36500
    },
    "available": {
-    "us": false
+    "us": true
    },
    "image": "https://cdn.shopify.com/s/files/1/0330/3299/4860/products/stainless_kitchen_table_lv-310_hero_01.jpg?v=1587541936",
    "images_jp": [],
@@ -2766,7 +2766,7 @@
     "uk": 32500
    },
    "available": {
-    "us": false
+    "us": true
    },
    "image": "https://cdn.shopify.com/s/files/1/0330/3299/4860/products/jikaro_fire_ring_table_st-050_hero_01.jpg?v=1588711254",
    "url": {
@@ -2997,7 +2997,7 @@
    "price": {
     "us": null,
     "jp": 6732,
-    "uk": 2900
+    "uk": 5800
    },
    "available": {},
    "image": null,
@@ -3028,7 +3028,7 @@
    "price": {
     "us": null,
     "jp": 4620,
-    "uk": 3600
+    "uk": 4500
    },
    "available": {},
    "image": null,
@@ -3091,7 +3091,7 @@
    "price": {
     "us": null,
     "jp": 3300,
-    "uk": 1680
+    "uk": 4200
    },
    "available": {},
    "image": null,
@@ -3184,7 +3184,7 @@
    "price": {
     "us": 11995,
     "jp": 14300,
-    "uk": 8800
+    "uk": 11000
    },
    "available": {
     "us": true
@@ -3221,7 +3221,7 @@
    "price": {
     "us": 13495,
     "jp": 16500,
-    "uk": 9600
+    "uk": 12000
    },
    "available": {
     "us": true
@@ -3258,7 +3258,7 @@
    "price": {
     "us": 15495,
     "jp": 18700,
-    "uk": 10400
+    "uk": 13000
    },
    "available": {
     "us": true
@@ -3954,7 +3954,7 @@
    "price": {
     "us": null,
     "jp": 76560,
-    "uk": 31000
+    "uk": 62000
    },
    "available": {},
    "image": "https://cdn.shopify.com/s/files/1/0330/3299/4860/products/UG-302_hero01.jpg",
@@ -4396,7 +4396,7 @@
     "uk": 6500
    },
    "available": {
-    "us": false
+    "us": true
    },
    "image": "https://cdn.shopify.com/s/files/1/0330/3299/4860/products/cutting_board_l_cs-208_hero_01.jpg?v=1591130809",
    "images_jp": [],
@@ -6965,7 +6965,7 @@
     "uk": 4700
    },
    "available": {
-    "us": false
+    "us": true
    },
    "image": "https://cdn.shopify.com/s/files/1/0330/3299/4860/products/CK-085_hero01.jpg?v=1630023719",
    "images_jp": [],
@@ -7007,7 +7007,7 @@
     "uk": 4500
    },
    "available": {
-    "us": false
+    "us": true
    },
    "image": "https://cdn.shopify.com/s/files/1/0330/3299/4860/products/bamboo_short_insert_ck-125tr_hero_01.jpg?v=1590087388",
    "images_jp": [],
@@ -7050,7 +7050,7 @@
     "uk": 6200
    },
    "available": {
-    "us": false
+    "us": true
    },
    "image": "https://cdn.shopify.com/s/files/1/0330/3299/4860/products/bamboo_W_insert_ck-126tr_alt_02.jpg?v=1590087413",
    "images_jp": [],
@@ -8090,7 +8090,7 @@
     "uk": 4700
    },
    "available": {
-    "us": true
+    "us": false
    },
    "image": "https://cdn.shopify.com/s/files/1/0330/3299/4860/products/waterproof_unit_gear_bag_200_UG-471_hero.jpg?v=1588366010",
    "images_jp": [],
@@ -8333,7 +8333,7 @@
    "price": {
     "us": 44995,
     "jp": 54120,
-    "uk": 30000
+    "uk": 50000
    },
    "available": {
     "us": true
@@ -8369,7 +8369,7 @@
    "price": {
     "us": 15116,
     "jp": 26180,
-    "uk": 12600
+    "uk": 21000
    },
    "available": {
     "us": false
@@ -8417,7 +8417,7 @@
     "uk": 31000
    },
    "available": {
-    "us": true
+    "us": false
    },
    "image": "https://cdn.shopify.com/s/files/1/0330/3299/4860/products/bg-032_hero_01.jpg?v=1641491523",
    "images_jp": [],
