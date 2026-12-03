@@ -1,5 +1,16 @@
 # Status — 2026-12-02: v1.4.6 on prod (Snow Peak's autumn-2026 parts + the side tray)
 
+## 2026-12-02: third-party parts -- reviewed, NOTHING in the catalogue yet (owner to rule)
+
+Owner's rule: first take what CERTAINLY meets the IGT standard AND comes as a system.
+`py scripts/thirdparty_review.py` -> docs/third-party.md: the standard from our own Snow Peak
+measurements (insert across 340-365, along n x 125 -12/+1), every candidate judged per interface.
+Raw shop captures in data/buffer/thirdparty/2026-12-02/ (Shopify products.json via the browser --
+curl gets `local_rate_limited`). Passing: 24 slot inserts from Camping Moon (11), BUENOFE (7),
+37Camp (3), Biloc (3). Hosts (their frames, tables, Biloc's Octa ring, 37Camp's unit container) and
+new interfaces (side hangers on the long rail, BUENOFE rail joints, adjustable legs) come after.
+Pending (no sizes): Henrik Seo, MONTERRA. Out: BIGANT, Wood & Burn, TOKYO CRAFTS, theEarth.
+
 ## 2026-12-02: Snow Peak's autumn-2026 IGT parts (released in 1.4.6)
 
 Owner asked to add what Kōrogi's "My IGT" builder (korogi.co/pages/my-igt) showed that we lacked.
