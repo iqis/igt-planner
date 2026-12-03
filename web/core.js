@@ -1059,10 +1059,10 @@ export function bomLines() {
     // (本体x2), and an end has two holes -- so one set makes one joint.
     if (n.host && n.kind === "frame" && PARTS[FRAME_HOOK])
       lines.push({ sku: FRAME_HOOK, req: true });
-    if (n.kind === "frame") {
-      const rails = PARTS[n.sku].requires_rails;
-      if (rails && PARTS[rails]) lines.push({ sku: rails, req: true });
-    }
+    // A collapsible frame's rails come IN its box -- CK-903 セット内容 連結フレーム(x2)、アルミレール(x2),
+    // and its 3.5kg is the whole frame -- so they are not a line of their own. The rail sets sold
+    // alone (CK-90x-1, CK-91x-1) only change a frame's size ("for a secondary frame size option",
+    // US copy). This line billed a second set with every collapsible frame until 2026-12-02.
     // The Takibi's options are real parts on a real bill, though none is ever a node: the bridge
     // can't stand alone (its manual forbids it), the coal bed and base plate have no position that
     // isn't the Takibi's, and a cooking surface only exists on the bridge.
@@ -1097,7 +1097,18 @@ export function bomLines() {
     const rH = rungAt(topOf(hi)), rL = rungAt(topOf(lo));
     if (rH >= 0 && rL - rH === 1) lines.push({ sku: "CK-151", req: true });
   }
-  return lines;
+  // A module sold as a SET (CK-036: two half-unit panels in one box) bills one set per `per_set`
+  // placed -- the tarp poles' arithmetic. Its weight_g is the set's, so the carry weight follows.
+  const placed = new Map();
+  for (const l of lines) if (l.pl && (PARTS[l.sku]?.per_set || 1) > 1) placed.set(l.sku, (placed.get(l.sku) || 0) + 1);
+  if (!placed.size) return lines;
+  const owed = new Map([...placed].map(([sku, k]) => [sku, Math.ceil(k / PARTS[sku].per_set)]));
+  return lines.filter(l => {
+    if (!l.pl || !owed.has(l.sku)) return true;
+    const left = owed.get(l.sku);
+    owed.set(l.sku, left - 1);
+    return left > 0;
+  });
 }
 
 
@@ -1264,6 +1275,34 @@ export function warnings() {
       }
       if (sides.size >= 2) add("problem", "w.gas.blocked", { a: pl.sku });
       else if (sides.size === 1) add("note", "w.gas.one", { a: pl.sku });
+    }
+  }
+
+  // A WOOD STOVE IN THE FRAME. The Alma Stove (ST-210) is the first part whose manual says WHERE in
+  // the frame it may go and what must sit beside it, and for a stove the lists are strict -- 指定された
+  // 組み合わせ以外では絶対に使用しないでください -- so `designated_hosts` is NOT widened by frame
+  // equivalence the way a whitelist is in compat(): the lightweight CK-913 has the CK-903's footprint
+  // and still is not on the list. Manual p.36: never in an end unit (the x figure); a designated tray
+  // in the unit on EACH side, so it cannot shift sideways. p.31: bamboo trays may warp from the heat;
+  // inside a shelter only on the 300/400 legs (the 660/830 put the stove too near the roof).
+  const listed = (list, sku) => !!list && (list.includes(sku) || list.includes(baseSku(sku)));
+  for (const n of state.nodes) {
+    if (!hasBay(n)) continue;
+    const cells = occupancy(n), slots = slotsOf(n);
+    for (const pl of n.placements) {
+      const p = PARTS[pl.sku];
+      if (!p?.designated_hosts) continue;
+      if (!listed(p.designated_hosts, n.sku))
+        add("problem", "w.stove.host", { a: pl.sku, h: n.sku }, { list: p.designated_hosts.join(", ") });
+      if (pl.start <= 0 || pl.start + pl.span >= slots) { add("problem", "w.stove.end", { a: pl.sku }); continue; }
+      const sides = [cells[pl.start - 1], cells[pl.start + pl.span]];
+      if (sides.some(s => !s)) add("problem", "w.stove.side.empty", { a: pl.sku });
+      for (const s of new Set(sides.filter(Boolean).map(s => s.sku))) {
+        if (!listed(p.designated_neighbours, s)) add("problem", "w.stove.side.other", { a: pl.sku, b: s });
+        else if (/竹/.test(PARTS[s]?.material || "")) add("note", "w.stove.bamboo", { a: pl.sku, b: s });
+      }
+      if (p.shelter_legs && n.leg && !p.shelter_legs.includes(n.leg))
+        add("note", "w.stove.legs", { a: pl.sku, leg: n.leg });
     }
   }
 

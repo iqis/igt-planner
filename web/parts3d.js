@@ -1283,6 +1283,8 @@ export function moduleGroup(p, w, d, h, color, topTex = null, cfg = null) {
   // because its hero crop is mostly the black lid. The grey EVA is the same on both bags,
   // so the builder's own sampled default stands and the swatch stays out of it.
   if (base === "UG-471" || base === "UG-472") return gearBagGroup(w, d, h);
+  // The Alma Stove is an appliance standing IN the slot, chimney and all -- its own builder.
+  if (base === "ST-210") return almaStoveGroup(p.assembled_mm?.w ?? w, p.assembled_mm?.d ?? d, p.assembled_mm?.h ?? h, { chimney: p.chimney_mm });
   const bspec = burnerOf(p.sku);
   // GP-040 is not a burner -- it is the bare wire frame the GS-1000 stands in. Its own shape,
   // ahead of the generic branches that used to dress it in a housing, a head and a knob.
@@ -4843,6 +4845,7 @@ export const PROP_BUILDERS = {
   folding: foldingChairGroup, lowbeach: lowBeachChairGroup, sofa: campfieldSofaGroup,
   cushion: loungeCushionGroup, bench: foldingBenchGroup, shelf: bambooShelfGroup,
   take: takeChairGroup, takibi: takibiGroup, gs1000: gs1000Group, cooler: coolerGroup,
+  noga: nogaTableGroup,
 };
 
 /** A free-standing part -- a chair, a fire pit, a stove -- from its catalog record.
@@ -5163,4 +5166,92 @@ export function coalBedGroup(w = 310) {
   const g = new THREE.Group();
   coalBedInto(g, w, 0);
   return { group: g, body: g.children[0] };
+}
+
+/** Alma Stove (ST-210; アルマストーブ): a wood stove built INTO an IGT frame, glass on all four
+ *  sides. Its manual's spec drawing (p.25) is the source: 517 over the handles across the frame,
+ *  271 along the rail, 356 high, 360 at the base -- the base is the part that drops into the slot
+ *  (the IGT slot is 360 deep) -- and 2958 to the chimney's top. The rest is read off the photos
+ *  (gallery ST-210): a stainless firebox with a perforated vent band, a hipped hood of four glass
+ *  panes in stainless edge strips, a flat top with the flue collar, a U handle out of each end,
+ *  and a phi-100 chimney (manual p.38 names the 10x40cm section) in four sections.
+ *  The proportions inside the 356 (base sunk 60 below the rails, the band 110, the hood the rest)
+ *  are ESTIMATED from the photographs, not published.
+ *
+ *  Local y = 0 is the frame's working top (the caller's slot convention): the base hangs below,
+ *  everything else rises above. `w` = along the rail (271), `d` = across the frame (517). */
+export const ALMA = { sink: 60, band: 110, flue: 50, chimneyR: 50 };
+export function almaStoveGroup(w = 271, d = 517, h = 356, { chimney = 2958 } = {}) {
+  const g = new THREE.Group();
+  const steel = metal(0xc6c9cc, 0.62, 0.42);
+  const dark = metal(0x3a3c40, 0.4, 0.6);
+  const glass = new THREE.MeshStandardMaterial({ color: 0x2a3036, metalness: 0.1, roughness: 0.08,
+    transparent: true, opacity: 0.32, depthWrite: false, side: THREE.DoubleSide });
+  const { sink, band, flue, chimneyR } = ALMA;
+  const handleOut = 30;                                   // each handle's reach past the body
+  const bodyD = d - 2 * handleOut;                        // 457: the firebox across the frame
+  // The base in the slot: a hair inside the slot's 250 x 360, the ash catcher below it.
+  const base = box(g, 246, sink, 356, 4, dark, 0, -sink / 2, 0);
+  // The firebox band, with its perforated vent strip on both long faces.
+  box(g, w, band, bodyD, 6, steel, 0, band / 2, 0);
+  for (const sz of [-1, 1]) for (let i = -5; i <= 5; i++)
+    box(g, 12, 8, 1.5, 1, dark, i * 20, band * 0.3, sz * (bodyD / 2 + 0.5));
+  // The hipped glass hood: four trapezoid panes between the band and the top plate.
+  const hoodH = h - sink - band - 8;                       // the rest of the 356, less the top plate
+  const tw = w * 0.55, td = bodyD * 0.62;                  // the top plate, from the photos' slope
+  const y0 = band, y1 = band + hoodH;
+  const pane = (pts) => {
+    const geo = new THREE.BufferGeometry();
+    const v = pts.flat().map(c => c * MM);
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(v, 3));
+    geo.setIndex([0, 1, 2, 0, 2, 3]); geo.computeVertexNormals();
+    g.add(new THREE.Mesh(geo, glass));
+  };
+  const lo = [[-w / 2, y0, -bodyD / 2], [w / 2, y0, -bodyD / 2], [w / 2, y0, bodyD / 2], [-w / 2, y0, bodyD / 2]];
+  const hi = [[-tw / 2, y1, -td / 2], [tw / 2, y1, -td / 2], [tw / 2, y1, td / 2], [-tw / 2, y1, td / 2]];
+  for (let i = 0; i < 4; i++) pane([lo[i], lo[(i + 1) % 4], hi[(i + 1) % 4], hi[i]]);
+  // The stainless strips on the hood's four hips and round its foot.
+  for (let i = 0; i < 4; i++) bentTube(g, [lo[i], hi[i]], 4, steel);
+  bentTube(g, lo, 3, steel, { closed: true });
+  // Top plate and flue collar.
+  box(g, tw + 10, 8, td + 10, 3, steel, 0, y1 + 4, 0);
+  cyl(g, chimneyR + 6, chimneyR + 6, flue, 28, steel, 0, y1 + 8 + flue / 2, 0);
+  // A U handle out of each end, at the band.
+  for (const sz of [-1, 1]) bentTube(g, [
+    [-w * 0.32, band * 0.55, sz * bodyD / 2], [-w * 0.32, band * 0.55, sz * (d / 2 - 4)],
+    [w * 0.32, band * 0.55, sz * (d / 2 - 4)], [w * 0.32, band * 0.55, sz * bodyD / 2]], 5, steel, { rad: 12 });
+  // The chimney: four sections with a collar at each joint, to `chimney` over the stove's foot.
+  const c0 = y1 + 8 + flue, c1 = chimney - sink;
+  if (c1 > c0) {
+    cyl(g, chimneyR, chimneyR, c1 - c0, 28, steel, 0, (c0 + c1) / 2, 0);
+    for (let k = 1; k < 4; k++) cyl(g, chimneyR + 2.5, chimneyR + 2.5, 14, 28, steel, 0, c0 + (c1 - c0) * k / 4, 0);
+  }
+  return { group: g, body: base };
+}
+
+/** Snow Peak x Helinox Noga Table (LV-500): DAC aluminium poles under a black aluminium top.
+ *  Spec: 543 x 496 x 400 open (the two plates set either side of the 543 x 245 centre panel),
+ *  543 x 245 x 400 closed. The photos (gallery LV-500): three black panels with dark seams, two
+ *  splayed pole legs at each end braced by a cross bar, all black anodised. The splay and the
+ *  bar's height are read off the hero, not published. Stands on the ground: y = 0 is the floor. */
+export function nogaTableGroup(w = 543, d = 496, h = 400, { frame = 0x1e2023 } = {}) {
+  const g = new THREE.Group();
+  const black = metal(frame, 0.35, 0.55);
+  const seam = metal(0x0b0c0d, 0.2, 0.8);
+  const t = 12, core = 245, plate = (d - core) / 2;
+  const top = box(g, w, t, core, 2, black, 0, h - t / 2, 0);
+  for (const sz of [-1, 1]) {
+    box(g, w, t - 2, plate - 3, 2, black, 0, h - t / 2 - 1, sz * (core / 2 + plate / 2 + 1.5));
+    box(g, w - 4, 1, 3, 0, seam, 0, h - 0.4, sz * (core / 2 + 1.5));
+  }
+  // The legs: a splayed pair of poles at each end, under the centre panel (it folds to 245).
+  const r = 9.5, inX = w / 2 - 40, outX = w / 2 + 12, zTop = core / 2 - 20, zFoot = core / 2 + 8;
+  for (const sx of [-1, 1]) {
+    for (const sz of [-1, 1])
+      bentTube(g, [[sx * inX, h - t, sz * zTop], [sx * outX, 0, sz * zFoot]], r, black);
+    // The cross bar between the end's two legs, about a third up.
+    const f = 0.32, bx = sx * (outX + (inX - outX) * f);
+    bentTube(g, [[bx, h * f, -(zFoot + (zTop - zFoot) * f)], [bx, h * f, zFoot + (zTop - zFoot) * f]], 7, black);
+  }
+  return { group: g, body: top };
 }

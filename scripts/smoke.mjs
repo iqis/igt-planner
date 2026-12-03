@@ -179,6 +179,28 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   check("core: part page knows where a module goes", box.onto.bay?.includes("CK-150"), JSON.stringify(box.onto));
   check("core: part page knows what a frame takes", fr.takes.end?.includes("CK-116TR") && fr.takes.bay?.includes("CK-160"),
     JSON.stringify(Object.keys(fr.takes)));
+
+  // The Alma Stove (ST-210): its manual's own rules -- designated frames only (strict, no frame
+  // equivalence), never an end unit, a designated tray in the unit on each side.
+  const stove = (frame, places) => core.evaluate({ app: "igt-planner", v: 1, nodes: [
+    { i: 1, sku: frame, leg: "CK-112", x: 0, z: 0, rot: 0,
+      placements: places.map(([sku, span, start]) => ({ sku, span, start })) }] });
+  const keys = r => r.problems.filter(p => p.cat === "problem").map(p => p.key);
+  const sOk = stove("CK-149", [["CK-085", 2, 0], ["ST-210", 2, 2], ["CK-085", 2, 4]]);
+  const sEnd = stove("CK-149", [["ST-210", 2, 0], ["CK-085", 2, 2]]);
+  const sLight = stove("CK-913", [["CK-085", 2, 0], ["ST-210", 2, 2], ["CK-085", 2, 4]]);
+  const sSide = stove("CK-150", [["CK-085", 2, 0], ["ST-210", 2, 2], ["CK-036", 1, 4]]);
+  check("core: the Alma Stove stands in the middle unit between trays", sOk.buildable, keys(sOk).join(","));
+  check("core: the Alma Stove refuses an end unit", keys(sEnd).includes("w.stove.end"), keys(sEnd).join(","));
+  check("core: the Alma Stove's frame list is strict (not the lightweight CK-913)",
+    keys(sLight).includes("w.stove.host"), keys(sLight).join(","));
+  check("core: the Alma Stove wants a DESIGNATED tray beside it", keys(sSide).includes("w.stove.side.other"), keys(sSide).join(","));
+  // A module sold as a set bills one set per two placed; a collapsible frame's rails are in its box.
+  const pairs = core.evaluate({ app: "igt-planner", v: 1, nodes: [{ i: 1, sku: "CK-903", leg: "CK-112", x: 0, z: 0, rot: 0,
+    placements: [0, 1, 2].map(start => ({ sku: "CK-036", span: 1, start })) }] }).bill.lines;
+  const qty = sku => pairs.find(l => l.sku === sku)?.qty || 0;
+  check("core: three half-unit Light Trays bill two sets", qty("CK-036") === 2, JSON.stringify(pairs));
+  check("core: a collapsible frame does not bill its own rails again", qty("CK-903-1") === 0, JSON.stringify(pairs));
 }
 
 // ---- every language has every key ------------------------------------------------------------
@@ -529,8 +551,9 @@ try {
 
   // ---- the bench, across the builder families ---------------------------------------------------
   // One SKU per geometry family that has burned us: the frame shell, a chair, a tarp, the
-  // Land Lock loft, the GP-040 wire frame. A dispatch crash in any of them fails here.
-  for (const sku of PUBLIC ? [] : ["CK-149", "LV-085", "TP-862", "TP-671R", "GP-040"]) {
+  // Land Lock loft, the GP-040 wire frame, the Alma Stove, the Noga Table, a thin slab (CK-036).
+  // A dispatch crash in any of them fails here.
+  for (const sku of PUBLIC ? [] : ["CK-149", "LV-085", "TP-862", "TP-671R", "GP-040", "ST-210", "LV-500", "CK-036"]) {
     const bp = await browser.newPage();
     const bErrors = [];
     bp.on("console", m => { if (m.type() === "error" && !IGNORABLE(m.text())) bErrors.push(m.text()); });

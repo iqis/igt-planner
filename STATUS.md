@@ -1,4 +1,25 @@
-# Status — 2026-11-26: v1.4.5 on prod, nothing unreleased
+# Status — 2026-12-02: v1.4.5 on prod; new parts on dev, NOT committed, NOT released
+
+## 2026-12-02: Snow Peak's autumn-2026 IGT parts (working tree on main + igt-dev only)
+
+Owner asked to add what Kōrogi's "My IGT" builder (korogi.co/pages/my-igt) showed that we lacked.
+Found by diffing the sale-watch JP snapshot of 2026-12-02 against the catalogue. Added through
+`overrides.json` `_add` (NOT a JP re-sync: a full `sync_jp_specs.py` + build also rewrote material
+punctuation and image lists on ~100 parts and dropped CK-218's JP specs, since it left the JP store).
+- **ST-210 Alma Stove** (slot module, 1 unit, `almaStoveGroup`, chimney to 2958). Its manual's rules in
+  `warnings()`: designated frames CK-149/150/903/904 only (strict, `designated_hosts`, not widened by
+  frame equivalence), never an end unit, a designated tray each side (CK-026/085/125TR/126TR), bamboo
+  beside it = note, 660/830 legs = note (shelter needs 300/400). Six new `w.stove.*` strings, 6 languages.
+- **CK-912/913/914 + -1 rails**: lightweight collapsible frames, same build as CK-902/3/4.
+- **CK-036** half-unit light tray, sold as a pair: `per_set: 2`, bomLines bills ceil(n/2) sets.
+- **LV-500 Noga Table** (Snow Peak x Helinox): a prop, `nogaTableGroup`.
+- **Fixed on the way:** every collapsible frame billed its own rail set a second time (the rails are in
+  the frame's box); CK-902-1/903-1/904-1 weighed one rail, not the pair.
+- **Not done: FES-043-BK IGT Side Tray** (black, festival limited). It plugs two shafts into a frame
+  END's hook holes and has no legs -- neither the hook-on (legs) nor the slide-in (long rail) path
+  fits; needs a no-leg end guest. Manual in data/manuals/FES-043-BK.pdf; never on a rail joint.
+- Smoke 68 green (9 new checks). To ship: commit, then `py scripts/deploy.py prod` after a VERSION +
+  CHANGELOG entry -- owner's call.
 
 ## Open, as of 2026-11-26
 

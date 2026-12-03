@@ -391,5 +391,58 @@
    "Whether a bridged Jikaro and a fire in the same opening is a real setup. Geometrically they clear each other (a bridge sits at 400, this stove tops at 420, a Takibi L at 315), so the planner does not forbid it -- but nothing says anyone does it.",
    "The CANISTER is 専用容器 -- GP-250S / GP-500S / GP-500BL, bought separately, and NOT in the 1,800g -- so it stays a TOGGLE (off by default). It is drawn as the 500 can, dia 108 and 150 from base to valve: in the hero the can measures 127 from its base to the end of its shoulder. No can is in the catalog, so nothing else depends on it."
   ]
+ },
+ "ST-210": {
+  "what": "Alma Stove: a wood stove with glass on all four sides, built INTO an IGT frame -- it is never used standing alone (the JP copy: 単体ではご使用できません).",
+  "model": "almaStoveGroup -- a 246x60x356 base hung into the slot (the ash catcher), a 271x110 firebox band with vent slots, a hipped hood of four transparent trapezoid panes in stainless hip strips, a top plate with the flue collar, a U handle out of each end, and a phi-100 chimney in four sections to 2958mm over the stove's foot.",
+  "fits": "Crosses the frame in ONE unit, 517 over the handles against the frame's 496. Only in CK-149, CK-150, CK-903 or CK-904; never in an end unit; a designated tray (CK-026, CK-085, CK-125TR, CK-126TR) in the unit on each side so it cannot shift sideways. Inside a shelter only on the 300/400 legs.",
+  "confidence": "medium",
+  "derived": [
+   "517 / 271 / 356, the 360 base and the 2958 overall: manual p.25 spec drawing",
+   "the designated frames, trays and legs: manual p.31",
+   "middle unit only, trays both sides: manual p.36 (two circles, one cross)",
+   "phi-100 chimney: manual p.38 names the dia. 10x40cm section",
+   "19.6kg with the chimney set: JP spec table"
+  ],
+  "assumed": [
+   "how far the base sinks below the rails (60) and the band/hood split of the 356 -- read off the photos, not published",
+   "the top plate's size (the hood's slope)",
+   "the handles' height"
+  ],
+  "unknown": [
+   "the Alma Stand LV-200 (announced, not sold) -- not in the catalogue",
+   "which neighbours count as 'trays' on the Alma Stand; the multi-function tables it also lists"
+  ]
+ },
+ "LV-500": {
+  "what": "Snow Peak x Helinox Noga Table: a folding table on DAC aluminium poles, black anodised. Not an IGT part -- nothing hooks -- but it stands at the IGT Low datum (400) and opens to the frame's depth (496).",
+  "model": "nogaTableGroup -- a 543x245 centre panel and two side plates making 543x496, dark seams between them, two splayed pole legs at each end braced by a cross bar about a third up.",
+  "fits": "A scene prop like the chairs and the cooler: placed beside a layout, connected to nothing. Flush with a frame on the 400 legs.",
+  "confidence": "medium",
+  "derived": [
+   "543x496x400 open, 543x245x400 closed, 2.1kg: JP spec table",
+   "three panels with seams, splayed end legs with a cross bar: gallery LV-500 a001"
+  ],
+  "assumed": [
+   "leg splay and the cross bar's height, read off the hero",
+   "panel thickness 12"
+  ],
+  "unknown": [
+   "shelf mode (the plates hung under the top) -- not modelled"
+  ]
+ },
+ "CK-036": {
+  "what": "IGT Light Tray Half Unit: a half-unit aluminium top panel in black cation coat, sold as a PAIR. A lightweight stand-in for the stainless half tray.",
+  "model": "the thin-slab path -- 125x360 at the slot's recess depth, in its sampled black.",
+  "fits": "Drops into any half slot. One node is one panel; the bill counts one set per two placed. Its manual: no combustion appliance ON it, and nothing heat-sensitive within half a unit of a burner.",
+  "confidence": "medium",
+  "derived": [
+   "125x360x10, 190g each, two per set, 10kg load each: JP spec table",
+   "black, folded lips at the short ends: gallery CK-036"
+  ],
+  "assumed": [
+   "the folded lips are not drawn"
+  ],
+  "unknown": []
  }
 }

@@ -616,6 +616,20 @@
    "coverage": 0.06,
    "openness": 0.786,
    "source": "product-photo"
+  },
+  "CK-036": {
+   "color_hex": "#3a3c40",
+   "trust": 0.8,
+   "coverage": null,
+   "openness": null,
+   "source": "curated: gallery CK-036 a001 reads #54565b on the white sweep; the black cation coat under studio light, taken one step darker the way UG-471's lid sits at #282828"
+  },
+  "ST-210": {
+   "color_hex": "#c6c9cc",
+   "trust": 0.8,
+   "coverage": null,
+   "openness": null,
+   "source": "curated: brushed stainless, the GS-1000 / CK-085 family (the stove's own hero is blown out to white)"
   }
  }
 }
