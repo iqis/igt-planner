@@ -547,6 +547,25 @@ def main():
                 rec[k] = v
         parts.append(rec)
 
+    # Third-party parts (catalog/thirdparty.json): admitted one by one against the IGT standard
+    # (docs/third-party.md), each with its maker, its evidence and where the evidence is. Only
+    # slot inserts so far -- they use no interface the planner does not already have.
+    tp_path = CATALOG / "thirdparty.json"
+    tp = json.loads(tp_path.read_text(encoding="utf-8")) if tp_path.exists() else {}
+    for sku, t in (tp.get("parts") or {}).items():
+        if sku in known:
+            raise SystemExit(f"thirdparty.json: {sku} collides with a catalog SKU")
+        rec = {
+            "sku": sku, "handle": None, "title_en": t["title_en"], "title_jp": t.get("title_jp", ""),
+            "barcode": "", "role": "slot_module", "collections": [], "region_exclusive": None,
+            "packed_mm": None, "available": {}, "image": None, "curated_reason": t.get("reason"),
+            "span_source": "curated", "span_evidence": t.get("reason"),
+        }
+        rec.update({k: v for k, v in t.items() if k != "reason"})
+        rec["along_rail_mm"] = t.get("along_rail_mm") or t["assembled_mm"]["w"]
+        rec["fit_delta_mm"] = round(rec["along_rail_mm"] - t["span"] * 125.0, 1)
+        parts.append(rec)
+
     applied = 0
     for rec in parts:
         for key in sku_keys(rec["sku"]):

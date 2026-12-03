@@ -1,16 +1,21 @@
 # Status — 2026-12-02: v1.4.6 on prod (Snow Peak's autumn-2026 parts + the side tray)
 
-## 2026-12-02: third-party parts -- reviewed, NOTHING in the catalogue yet (owner to rule)
+## 2026-12-02: third-party inserts -- 24 IN (dev), prod awaits the owner
 
 Owner's rule: first take what CERTAINLY meets the IGT standard AND comes as a system.
-`py scripts/thirdparty_review.py` -> docs/third-party.md: the standard from our own Snow Peak
-measurements (insert across 340-365, along n x 125 -12/+1), every candidate judged per interface.
-Raw shop captures in data/buffer/thirdparty/2026-12-02/ (Shopify products.json via the browser --
-curl gets `local_rate_limited`). Passing: 24 slot inserts from Camping Moon (11), BUENOFE (7),
-37Camp (3), Biloc (3). Hosts (their frames, tables, Biloc's Octa ring, 37Camp's unit container) and
-new interfaces (side hangers on the long rail, BUENOFE rail joints, adjustable legs) come after.
-Pending (no sizes): Henrik Seo, MONTERRA. Out: BIGANT, Wood & Burn, TOKYO CRAFTS, theEarth.
-
+`py scripts/thirdparty_review.py` -> docs/third-party.md (the standard from our own Snow Peak
+measurements: insert across 340-365, along n x 125 -12/+1; every candidate per interface). The owner
+approved batch 1 = the 24 passing slot inserts (Camping Moon 11, BUENOFE 7, 37Camp 3, Biloc 3):
+catalog/thirdparty.json, merged by build_catalog.py as role slot_module with `brand`, `model`,
+`evidence` (size / korogi), `evidence_src`, `shape` (slab / bin / mesh -> moduleGroup), `color_hex`
+(folded into COLORS at load), `assembled_estimated` + `est_note` for 7 unpublished heights. SKUs carry a
+brand prefix (CM- 37C- BNF- BIL-): Camping Moon's CK-26 is not Snow Peak's CK-026. Palette section
+#thirdparty, subhead per maker, row drops the maker's name; hover card + part page say maker and
+evidence; bench shows maker / evidence / estimate and links the shops. Prices: us = cents from a US
+store (Korogi, campingmoon.com, BigTent's USD), jp = yen (37Camp's JPY via ?currency=JPY).
+Next tiers: their hosts (frames, Biloc Octa, 37Camp container), side hangers on the long rail, BUENOFE
+rail joints, adjustable legs. Pending (no sizes): Henrik Seo, MONTERRA. Out: BIGANT, Wood & Burn,
+TOKYO CRAFTS, theEarth. Raw captures: data/buffer/thirdparty/2026-12-02/.
 ## 2026-12-02: Snow Peak's autumn-2026 IGT parts (released in 1.4.6)
 
 Owner asked to add what Kōrogi's "My IGT" builder (korogi.co/pages/my-igt) showed that we lacked.

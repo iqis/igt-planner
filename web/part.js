@@ -58,6 +58,8 @@ const UNDERSTOOD = await fetch("../catalog/understanding.json")
   .then(r => r.ok ? r.json() : {}).catch(() => ({}));
 
 const PARTS = Object.fromEntries(CAT.parts.map(p => [p.sku, p]));
+for (const p of CAT.parts)   // a third-party part's own finish (core.js loadCatalog does the same)
+  if (p.brand && p.color_hex && !COLORS[p.sku]) COLORS[p.sku] = { color_hex: p.color_hex, source: "maker-finish" };
 // A frame that is sold with a separate `<sku>-1` rail set is a collapsible one -- the same
 // derivation core.js makes for the planner. Without it the bench drew CK-902/903/904 as the
 // standard frame.
@@ -566,8 +568,15 @@ function paintLinks() {
     a.textContent = label; a.title = title || href;
     el.append(a);
   };
-  link("snowpeak.com", p.url?.us);
-  link("ec.snowpeak.co.jp", p.url?.jp);
+  if (p.brand) {
+    // another maker's part: its shop pages, then the evidence it fits (thirdparty.json)
+    const host = u => new URL(u).hostname.replace(/^www\./, "");
+    for (const u of new Set([p.url?.us, p.url?.jp, ...(p.evidence_src || [])].filter(Boolean)))
+      link(host(u), u, (p.evidence_src || []).includes(u) ? "evidence that it fits the IGT slot" : u);
+  } else {
+    link("snowpeak.com", p.url?.us);
+    link("ec.snowpeak.co.jp", p.url?.jp);
+  }
   link("manual (pdf)", man, "the only place Snow Peak documents assembly");
   if (!p.url?.us && !p.url?.jp) el.innerHTML = `<span class="muted">no product page</span>`;
 }
@@ -691,6 +700,9 @@ function paintFacts() {
 
   $("facts").innerHTML =
     row("sku", p.sku)
+    + row("maker", p.brand && `${p.brand} ${p.model || ""}`.trim())
+    + row("fit evidence", p.evidence?.join(" + "))
+    + row("estimated", p.est_note)
     + row("title (jp)", p.title_jp)
     + row("role", p.role)
     + row("attach", p.attach ?? null) + (p.attach ? "" : gap("attach"))

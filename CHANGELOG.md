@@ -6,6 +6,12 @@ a new feature bumps the minor number, a fix the patch. Released versions are on
 
 ## [Unreleased]
 
+- **Other makers' inserts.** 24 slot inserts from Camping Moon, BUENOFE, 37Camp and Biloc, in a
+  section of their own, grouped by maker. Each one is checked against the IGT slot first: its
+  maker's published size has to fit what we measured off Snow Peak's own parts, or Kōrogi has to
+  have test-fitted it. The part page says which, and says when a height is estimated. The review,
+  with the brands not taken yet and why, is in docs/third-party.md.
+
 ## [1.4.6] — 2026-12-02
 
 - **New Snow Peak parts.** The Alma Stove, with its manual's placement rules: only in the CK-149,

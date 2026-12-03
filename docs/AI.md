@@ -119,6 +119,10 @@ adjusters — the bill adds them, because they follow from the layout.
 
 - **Span comes from the unit label, never from millimetres.** Some parts are a few mm wider
   than their slot and rest on the rails; trust `span`.
+- **Other makers' inserts carry a `brand`.** Camping Moon, 37Camp, BUENOFE and Biloc slot
+  inserts (SKUs `CM-`, `37C-`, `BNF-`, `BIL-`) are in the catalog, each checked against the IGT
+  slot; `evidence` says how (`size`: published size fits, `korogi`: test-fitted by Kōrogi). Use
+  them like any slot module, and say they are not Snow Peak when you list them.
 - **400mm is the datum.** Every Snow Peak low table is 400mm tall, and so is the IGT on
   `CK-112` legs. Tables that meet flush must be at the same height; one step apart needs a
   Height Adjuster (added for you); two steps apart cannot be bridged.
@@ -144,4 +148,6 @@ nodes       per node: resolved x/z/rotation, top height, footprint, modules, and
 
 The catalog (dimensions, weights, the 250mm unit grid, attachment rules) is compiled from
 Snow Peak's public product pages and manuals; every derived rule cites its source in
-`catalog/`. This is an unofficial, independent project — not affiliated with Snow Peak.
+`catalog/`. Other makers' inserts come from their shop pages and Kōrogi's test fits
+(`catalog/thirdparty.json`, reviewed in `docs/third-party.md`). This is an unofficial,
+independent project — not affiliated with Snow Peak or any other maker.

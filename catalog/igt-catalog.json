@@ -639,7 +639,7 @@
    }
   }
  },
- "count": 158,
+ "count": 182,
  "unmatched_sku": [
   "CK-904SET",
   "CK-080SET",
@@ -6226,6 +6226,596 @@
    ]
   },
   {
+   "sku": "37C-FR235",
+   "handle": null,
+   "title_en": "37Camp IGT Top, Half Unit (pair)",
+   "title_jp": "37CAMP IGTトップ（ハーフユニット2枚）",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Published 360 x 125 x 10, 178 g each, sold as two (one unit's worth); 5 kg each, evenly loaded. 37Camp has not checked it with metal boxes (メタルボックスとの互換性は確認しておりません). A node is one board; the bill counts one set per two.",
+   "span_source": "curated",
+   "span_evidence": "Published 360 x 125 x 10, 178 g each, sold as two (one unit's worth); 5 kg each, evenly loaded. 37Camp has not checked it with metal boxes (メタルボックスとの互換性は確認しておりません). A node is one board; the bill counts one set per two.",
+   "brand": "37Camp",
+   "model": "FR235",
+   "span": 1,
+   "per_set": 2,
+   "assembled_mm": {
+    "w": 125.0,
+    "d": 360.0,
+    "h": 10.0
+   },
+   "weight_g": 356,
+   "material": "A6061 aluminium, matte paint",
+   "price": {
+    "us": null,
+    "jp": 4070,
+    "uk": null
+   },
+   "url": {
+    "us": null,
+    "jp": "https://37camp.com/products/fr235"
+   },
+   "evidence": [
+    "size"
+   ],
+   "evidence_src": [
+    "https://37camp.com/products/fr235"
+   ],
+   "shape": "slab",
+   "along_rail_mm": 125.0,
+   "fit_delta_mm": 0.0
+  },
+  {
+   "sku": "37C-FR247-15",
+   "handle": null,
+   "title_en": "37Camp Unit Sink, 1.5 Unit",
+   "title_jp": "37CAMP ユニットシンク 1.5ユニット",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Sink, case, USB pump (40-50 L a charge) and machined pump base; the hoses suit a low (~40 cm) table. Square, so either way round in 37Camp's own container; in a frame it runs 1.5 units along. Korogi: fits frames of 2 to 5.5 units. The 1-unit FR247 (¥36,300) is not admitted: no size, not test-fitted.",
+   "span_source": "curated",
+   "span_evidence": "Sink, case, USB pump (40-50 L a charge) and machined pump base; the hoses suit a low (~40 cm) table. Square, so either way round in 37Camp's own container; in a frame it runs 1.5 units along. Korogi: fits frames of 2 to 5.5 units. The 1-unit FR247 (¥36,300) is not admitted: no size, not test-fitted.",
+   "brand": "37Camp",
+   "model": "FR247 (1.5U)",
+   "span": 3,
+   "assembled_mm": {
+    "w": 375.0,
+    "d": 360.0,
+    "h": 130.0
+   },
+   "assembled_estimated": true,
+   "est_note": "no size published; 1.5 units along, the slot's 360 across, depth taken as a one-unit sink's ~5 in",
+   "weight_g": 2000,
+   "material": "SUS304, PVD coated inside",
+   "price": {
+    "us": 32495,
+    "jp": 37400,
+    "uk": null
+   },
+   "url": {
+    "us": "https://korogi.co/products/37camp-1-5u-stainless-steel-sink-for-igt",
+    "jp": "https://37camp.com/products/fr247"
+   },
+   "evidence": [
+    "korogi"
+   ],
+   "evidence_src": [
+    "https://korogi.co/products/37camp-1-5u-stainless-steel-sink-for-igt"
+   ],
+   "shape": "bin",
+   "along_rail_mm": 375.0,
+   "fit_delta_mm": 0.0
+  },
+  {
+   "sku": "37C-FR253",
+   "handle": null,
+   "title_en": "37Camp Carbon Roll-Up Drainer, One Unit",
+   "title_jp": "37CAMP カーボン製ブラックドレーナー",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Published 360 x 250 (1ユニットサイズ), 157 g; rolls up to 14 x 2 x 2 in.",
+   "span_source": "curated",
+   "span_evidence": "Published 360 x 250 (1ユニットサイズ), 157 g; rolls up to 14 x 2 x 2 in.",
+   "brand": "37Camp",
+   "model": "FR253",
+   "span": 2,
+   "assembled_mm": {
+    "w": 250.0,
+    "d": 360.0,
+    "h": 10.0
+   },
+   "assembled_estimated": true,
+   "est_note": "plan size published (360 x 250); thickness not",
+   "weight_g": 157,
+   "material": "CFRP shafts, silicone rubber joints",
+   "price": {
+    "us": 7995,
+    "jp": 9900,
+    "uk": null
+   },
+   "url": {
+    "us": "https://korogi.co/products/1u-carbon-fiber-roll-up-drainer",
+    "jp": "https://37camp.com/products/fr253"
+   },
+   "evidence": [
+    "size",
+    "korogi"
+   ],
+   "evidence_src": [
+    "https://37camp.com/products/fr253",
+    "https://korogi.co/products/1u-carbon-fiber-roll-up-drainer"
+   ],
+   "shape": "slab",
+   "color_hex": "#1e1f22",
+   "along_rail_mm": 250.0,
+   "fit_delta_mm": 0.0
+  },
+  {
+   "sku": "BIL-IGT-BASKET",
+   "handle": null,
+   "title_en": "Biloc IGT Folding Wire Basket",
+   "title_jp": "",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Published 35.6 x 24.5 x 17 cm set up (5 cm folded), 0.9 kg -- Snow Peak's 1-unit box footprint. It also hangs on Biloc's side hanger (not modelled).",
+   "span_source": "curated",
+   "span_evidence": "Published 35.6 x 24.5 x 17 cm set up (5 cm folded), 0.9 kg -- Snow Peak's 1-unit box footprint. It also hangs on Biloc's side hanger (not modelled).",
+   "brand": "Biloc",
+   "model": "IGT Basket",
+   "span": 2,
+   "assembled_mm": {
+    "w": 245.0,
+    "d": 356.0,
+    "h": 170.0
+   },
+   "weight_g": 900,
+   "material": "304 stainless steel; polyester mesh bag",
+   "price": {
+    "us": 3900,
+    "jp": null,
+    "uk": null
+   },
+   "url": {
+    "us": "https://bigtentoutdoors.com/products/biloc-igt-folding-wire-basket",
+    "jp": null
+   },
+   "evidence": [
+    "size"
+   ],
+   "evidence_src": [
+    "https://bigtentoutdoors.com/products/biloc-igt-folding-wire-basket"
+   ],
+   "shape": "mesh",
+   "color_hex": "#c9ccd0",
+   "along_rail_mm": 245.0,
+   "fit_delta_mm": -5.0
+  },
+  {
+   "sku": "BIL-IGT-CP05-SV",
+   "handle": null,
+   "title_en": "Biloc Top Plate, Half Unit",
+   "title_jp": "",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Published 35.8 x 12.4 x 1.2 cm, 0.31 kg; a finger hole through the centre.",
+   "span_source": "curated",
+   "span_evidence": "Published 35.8 x 12.4 x 1.2 cm, 0.31 kg; a finger hole through the centre.",
+   "brand": "Biloc",
+   "model": "IGT-CP05",
+   "span": 1,
+   "assembled_mm": {
+    "w": 124.0,
+    "d": 358.0,
+    "h": 12.0
+   },
+   "weight_g": 310,
+   "material": "201 stainless steel, hairline finish",
+   "price": {
+    "us": 2300,
+    "jp": null,
+    "uk": null
+   },
+   "url": {
+    "us": "https://bigtentoutdoors.com/products/biloc-igt-table-top-plate",
+    "jp": null
+   },
+   "evidence": [
+    "size"
+   ],
+   "evidence_src": [
+    "https://bigtentoutdoors.com/products/biloc-igt-table-top-plate"
+   ],
+   "shape": "slab",
+   "color_hex": "#c9ccd0",
+   "along_rail_mm": 124.0,
+   "fit_delta_mm": -1.0
+  },
+  {
+   "sku": "BIL-IGT-CP10-SV",
+   "handle": null,
+   "title_en": "Biloc Top Plate, One Unit",
+   "title_jp": "",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Published 36 x 25 x 1.5 cm, 0.44 kg; a finger hole through the centre.",
+   "span_source": "curated",
+   "span_evidence": "Published 36 x 25 x 1.5 cm, 0.44 kg; a finger hole through the centre.",
+   "brand": "Biloc",
+   "model": "IGT-CP10",
+   "span": 2,
+   "assembled_mm": {
+    "w": 250.0,
+    "d": 360.0,
+    "h": 15.0
+   },
+   "weight_g": 440,
+   "material": "201 stainless steel, hairline finish",
+   "price": {
+    "us": 2700,
+    "jp": null,
+    "uk": null
+   },
+   "url": {
+    "us": "https://bigtentoutdoors.com/products/biloc-igt-table-top-plate",
+    "jp": null
+   },
+   "evidence": [
+    "size"
+   ],
+   "evidence_src": [
+    "https://bigtentoutdoors.com/products/biloc-igt-table-top-plate"
+   ],
+   "shape": "slab",
+   "color_hex": "#c9ccd0",
+   "along_rail_mm": 250.0,
+   "fit_delta_mm": 0.0
+  },
+  {
+   "sku": "BNF-BFSBA013",
+   "handle": null,
+   "title_en": "BUENOFE Shallow Mesh Tray, One Unit",
+   "title_jp": "",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Published W240 x L355 x H55, 0.58 kg.",
+   "span_source": "curated",
+   "span_evidence": "Published W240 x L355 x H55, 0.58 kg.",
+   "brand": "BUENOFE",
+   "model": "BFSBA013",
+   "span": 2,
+   "assembled_mm": {
+    "w": 240.0,
+    "d": 355.0,
+    "h": 55.0
+   },
+   "weight_g": 580,
+   "material": "",
+   "price": {
+    "us": 3700,
+    "jp": null,
+    "uk": null
+   },
+   "url": {
+    "us": "https://bigtentoutdoors.com/products/igt-mesh-tray",
+    "jp": null
+   },
+   "evidence": [
+    "size"
+   ],
+   "evidence_src": [
+    "https://bigtentoutdoors.com/products/igt-mesh-tray"
+   ],
+   "shape": "mesh",
+   "color_hex": "#c9ccd0",
+   "along_rail_mm": 240.0,
+   "fit_delta_mm": -10.0
+  },
+  {
+   "sku": "BNF-BFSBA014",
+   "handle": null,
+   "title_en": "BUENOFE Deep Folding Mesh Tray, One Unit",
+   "title_jp": "",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Published W240 x L355 x H145 in use, H60 folded; 1.15 kg.",
+   "span_source": "curated",
+   "span_evidence": "Published W240 x L355 x H145 in use, H60 folded; 1.15 kg.",
+   "brand": "BUENOFE",
+   "model": "BFSBA014",
+   "span": 2,
+   "assembled_mm": {
+    "w": 240.0,
+    "d": 355.0,
+    "h": 145.0
+   },
+   "weight_g": 1150,
+   "material": "",
+   "price": {
+    "us": 5700,
+    "jp": null,
+    "uk": null
+   },
+   "url": {
+    "us": "https://bigtentoutdoors.com/products/igt-mesh-tray",
+    "jp": null
+   },
+   "evidence": [
+    "size"
+   ],
+   "evidence_src": [
+    "https://bigtentoutdoors.com/products/igt-mesh-tray"
+   ],
+   "shape": "mesh",
+   "color_hex": "#c9ccd0",
+   "along_rail_mm": 240.0,
+   "fit_delta_mm": -10.0
+  },
+  {
+   "sku": "BNF-BFSBA015",
+   "handle": null,
+   "title_en": "BUENOFE Shallow Mesh Tray, Half Unit",
+   "title_jp": "",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Published W120 x L355 x H55, 0.4 kg -- Snow Peak's own mesh trays' 120 x 356 footprint.",
+   "span_source": "curated",
+   "span_evidence": "Published W120 x L355 x H55, 0.4 kg -- Snow Peak's own mesh trays' 120 x 356 footprint.",
+   "brand": "BUENOFE",
+   "model": "BFSBA015",
+   "span": 1,
+   "assembled_mm": {
+    "w": 120.0,
+    "d": 355.0,
+    "h": 55.0
+   },
+   "weight_g": 400,
+   "material": "",
+   "price": {
+    "us": 3500,
+    "jp": null,
+    "uk": null
+   },
+   "url": {
+    "us": "https://bigtentoutdoors.com/products/igt-mesh-tray",
+    "jp": null
+   },
+   "evidence": [
+    "size"
+   ],
+   "evidence_src": [
+    "https://bigtentoutdoors.com/products/igt-mesh-tray"
+   ],
+   "shape": "mesh",
+   "color_hex": "#c9ccd0",
+   "along_rail_mm": 120.0,
+   "fit_delta_mm": -5.0
+  },
+  {
+   "sku": "BNF-BFSBA016",
+   "handle": null,
+   "title_en": "BUENOFE Deep Mesh Tray, Half Unit",
+   "title_jp": "",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Published W120 x L355 x H135, 0.54 kg.",
+   "span_source": "curated",
+   "span_evidence": "Published W120 x L355 x H135, 0.54 kg.",
+   "brand": "BUENOFE",
+   "model": "BFSBA016",
+   "span": 1,
+   "assembled_mm": {
+    "w": 120.0,
+    "d": 355.0,
+    "h": 135.0
+   },
+   "weight_g": 540,
+   "material": "",
+   "price": {
+    "us": 4300,
+    "jp": null,
+    "uk": null
+   },
+   "url": {
+    "us": "https://bigtentoutdoors.com/products/igt-mesh-tray",
+    "jp": null
+   },
+   "evidence": [
+    "size"
+   ],
+   "evidence_src": [
+    "https://bigtentoutdoors.com/products/igt-mesh-tray"
+   ],
+   "shape": "mesh",
+   "color_hex": "#c9ccd0",
+   "along_rail_mm": 120.0,
+   "fit_delta_mm": -5.0
+  },
+  {
+   "sku": "BNF-BFSBA023",
+   "handle": null,
+   "title_en": "BUENOFE Folding Mesh Basket, One Unit",
+   "title_jp": "",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Published W240 x D355 x H235 in use, H50 folded; 0.87 kg.",
+   "span_source": "curated",
+   "span_evidence": "Published W240 x D355 x H235 in use, H50 folded; 0.87 kg.",
+   "brand": "BUENOFE",
+   "model": "BFSBA023",
+   "span": 2,
+   "assembled_mm": {
+    "w": 240.0,
+    "d": 355.0,
+    "h": 235.0
+   },
+   "weight_g": 870,
+   "material": "SUS304 frame, solid mesh",
+   "price": {
+    "us": 3700,
+    "jp": null,
+    "uk": null
+   },
+   "url": {
+    "us": "https://bigtentoutdoors.com/products/igt-folding-mesh-basket",
+    "jp": null
+   },
+   "evidence": [
+    "size"
+   ],
+   "evidence_src": [
+    "https://bigtentoutdoors.com/products/igt-folding-mesh-basket"
+   ],
+   "shape": "mesh",
+   "color_hex": "#2a2c30",
+   "along_rail_mm": 240.0,
+   "fit_delta_mm": -10.0
+  },
+  {
+   "sku": "BNF-BFUTA002",
+   "handle": null,
+   "title_en": "BUENOFE Insert Lid, Half Unit",
+   "title_jp": "",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Published W125 x L360 x H5, 0.2 kg. Black; grey is BFUTA001.",
+   "span_source": "curated",
+   "span_evidence": "Published W125 x L360 x H5, 0.2 kg. Black; grey is BFUTA001.",
+   "brand": "BUENOFE",
+   "model": "BFUTA002",
+   "span": 1,
+   "assembled_mm": {
+    "w": 125.0,
+    "d": 360.0,
+    "h": 5.0
+   },
+   "weight_g": 200,
+   "material": "6063 aluminium",
+   "price": {
+    "us": 2700,
+    "jp": null,
+    "uk": null
+   },
+   "url": {
+    "us": "https://bigtentoutdoors.com/products/igt-insert-lid-aluminum",
+    "jp": null
+   },
+   "evidence": [
+    "size"
+   ],
+   "evidence_src": [
+    "https://bigtentoutdoors.com/products/igt-insert-lid-aluminum"
+   ],
+   "shape": "slab",
+   "color_hex": "#25272b",
+   "along_rail_mm": 125.0,
+   "fit_delta_mm": 0.0
+  },
+  {
+   "sku": "BNF-BFUTA006",
+   "handle": null,
+   "title_en": "BUENOFE Insert Lid, One Unit",
+   "title_jp": "",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Published W250 x L360 x H5, 0.4 kg. Black; grey is BFUTA005.",
+   "span_source": "curated",
+   "span_evidence": "Published W250 x L360 x H5, 0.4 kg. Black; grey is BFUTA005.",
+   "brand": "BUENOFE",
+   "model": "BFUTA006",
+   "span": 2,
+   "assembled_mm": {
+    "w": 250.0,
+    "d": 360.0,
+    "h": 5.0
+   },
+   "weight_g": 400,
+   "material": "6063 aluminium",
+   "price": {
+    "us": 3700,
+    "jp": null,
+    "uk": null
+   },
+   "url": {
+    "us": "https://bigtentoutdoors.com/products/igt-insert-lid-aluminum",
+    "jp": null
+   },
+   "evidence": [
+    "size"
+   ],
+   "evidence_src": [
+    "https://bigtentoutdoors.com/products/igt-insert-lid-aluminum"
+   ],
+   "shape": "slab",
+   "color_hex": "#25272b",
+   "along_rail_mm": 250.0,
+   "fit_delta_mm": 0.0
+  },
+  {
    "sku": "CK-025",
    "handle": "igt-stainless-box-half-unit",
    "title_en": "Stainless Box Half Unit",
@@ -6723,6 +7313,510 @@
     "14\"(L)x4",
     ".7\"(W)x1"
    ]
+  },
+  {
+   "sku": "CM-BBQ-1U",
+   "handle": null,
+   "title_en": "Camping Moon Stainless BBQ Box, One Unit",
+   "title_jp": "",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Korogi: 14 x 10 x 3.7 in, 4.8 lb; new for 2026. Box, coal bed and grate; the vent holes double as skewer rests. No model number published.",
+   "span_source": "curated",
+   "span_evidence": "Korogi: 14 x 10 x 3.7 in, 4.8 lb; new for 2026. Box, coal bed and grate; the vent holes double as skewer rests. No model number published.",
+   "brand": "Camping Moon",
+   "model": "1U BBQ Box",
+   "span": 2,
+   "assembled_mm": {
+    "w": 250.0,
+    "d": 356.0,
+    "h": 94.0
+   },
+   "weight_g": 2177,
+   "material": "Stainless steel",
+   "price": {
+    "us": 6495,
+    "jp": null,
+    "uk": null
+   },
+   "url": {
+    "us": "https://korogi.co/products/camping-moon-1u-stainless-steel-bbq-box",
+    "jp": null
+   },
+   "evidence": [
+    "korogi"
+   ],
+   "evidence_src": [
+    "https://korogi.co/products/camping-moon-1u-stainless-steel-bbq-box"
+   ],
+   "shape": "bin",
+   "color_hex": "#c9ccd0",
+   "along_rail_mm": 250.0,
+   "fit_delta_mm": 0.0
+  },
+  {
+   "sku": "CM-BK-Z06",
+   "handle": null,
+   "title_en": "Camping Moon Dual-Valve Stove & Lantern Insert, Half Unit",
+   "title_jp": "",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Two Lindal pass-through valves 6.6 in apart: canisters screw on underneath, a stove or lantern on top.",
+   "span_source": "curated",
+   "span_evidence": "Two Lindal pass-through valves 6.6 in apart: canisters screw on underneath, a stove or lantern on top.",
+   "brand": "Camping Moon",
+   "model": "BK-Z06",
+   "span": 1,
+   "assembled_mm": {
+    "w": 125.0,
+    "d": 360.0,
+    "h": 20.0
+   },
+   "assembled_estimated": true,
+   "est_note": "no size published; a half-unit plate, thickness taken as Camping Moon's boards",
+   "weight_g": null,
+   "material": "Coated steel and aluminium, brass valves",
+   "price": {
+    "us": 3495,
+    "jp": null,
+    "uk": null
+   },
+   "url": {
+    "us": "https://korogi.co/products/5u-dual-valve-stove-lantern-insert-for-igt",
+    "jp": null
+   },
+   "evidence": [
+    "korogi"
+   ],
+   "evidence_src": [
+    "https://korogi.co/products/5u-dual-valve-stove-lantern-insert-for-igt"
+   ],
+   "shape": "slab",
+   "color_hex": "#25272b",
+   "along_rail_mm": 125.0,
+   "fit_delta_mm": 0.0
+  },
+  {
+   "sku": "CM-CK-11",
+   "handle": null,
+   "title_en": "Camping Moon Stainless Cutlery Box, Half Unit",
+   "title_jp": "",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Watertight, flush-mounted (a half- or one-unit insert covers it); boxed edges that also hook on a Shelf Container or Camping Moon's bridge frame.",
+   "span_source": "curated",
+   "span_evidence": "Watertight, flush-mounted (a half- or one-unit insert covers it); boxed edges that also hook on a Shelf Container or Camping Moon's bridge frame.",
+   "brand": "Camping Moon",
+   "model": "CK-11",
+   "span": 1,
+   "assembled_mm": {
+    "w": 125.0,
+    "d": 360.0,
+    "h": 128.0
+   },
+   "assembled_estimated": true,
+   "est_note": "no size published; Korogi calls it the standard half-unit stainless box form, so Snow Peak CK-025's 125 x 360 x 128",
+   "weight_g": null,
+   "material": "Stainless steel, one piece",
+   "price": {
+    "us": 2995,
+    "jp": null,
+    "uk": null
+   },
+   "url": {
+    "us": "https://korogi.co/products/5u-stainless-steel-cutlery-box-igt-shelcon",
+    "jp": null
+   },
+   "evidence": [
+    "korogi"
+   ],
+   "evidence_src": [
+    "https://korogi.co/products/5u-stainless-steel-cutlery-box-igt-shelcon"
+   ],
+   "shape": "bin",
+   "color_hex": "#c9ccd0",
+   "along_rail_mm": 125.0,
+   "fit_delta_mm": 0.0
+  },
+  {
+   "sku": "CM-CK-12BK",
+   "handle": null,
+   "title_en": "Camping Moon Top Board, Half Unit, Black",
+   "title_jp": "",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Published 4.9 x 14.2 x 0.8 in, 220 g (one board, CK-12BK-1P, $12.95). Korogi sells the pair (CK-12BK-2P, $34.95) as Verified.",
+   "span_source": "curated",
+   "span_evidence": "Published 4.9 x 14.2 x 0.8 in, 220 g (one board, CK-12BK-1P, $12.95). Korogi sells the pair (CK-12BK-2P, $34.95) as Verified.",
+   "brand": "Camping Moon",
+   "model": "CK-12BK",
+   "span": 1,
+   "assembled_mm": {
+    "w": 125.0,
+    "d": 360.0,
+    "h": 20.0
+   },
+   "weight_g": 220,
+   "material": "Aluminium, black powder coat",
+   "price": {
+    "us": 1295,
+    "jp": null,
+    "uk": null
+   },
+   "url": {
+    "us": "https://www.campingmoon.com/products/ck-12bk-1p-igt-top-board-for-bridge-table-laser-half-unit-black",
+    "jp": null
+   },
+   "evidence": [
+    "size",
+    "korogi"
+   ],
+   "evidence_src": [
+    "https://www.campingmoon.com/products/ck-12bk-1p-igt-top-board-for-bridge-table-laser-half-unit-black",
+    "https://korogi.co/products/5u-aluminum-insert-pair-for-igt"
+   ],
+   "shape": "slab",
+   "color_hex": "#25272b",
+   "along_rail_mm": 125.0,
+   "fit_delta_mm": 0.0
+  },
+  {
+   "sku": "CM-CK-12F",
+   "handle": null,
+   "title_en": "Camping Moon Lattice Top Board, Half Unit",
+   "title_jp": "",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Its own page prints 9.8 x 14.2 x 0.8 in -- the one-unit size, a copy slip for a board sold as a half unit ('2pcs of CK-12F can be 1 unit plate'). Plan size taken as CK-12BK's; Korogi sells the pair (CK-12F-2P) as Verified.",
+   "span_source": "curated",
+   "span_evidence": "Its own page prints 9.8 x 14.2 x 0.8 in -- the one-unit size, a copy slip for a board sold as a half unit ('2pcs of CK-12F can be 1 unit plate'). Plan size taken as CK-12BK's; Korogi sells the pair (CK-12F-2P) as Verified.",
+   "brand": "Camping Moon",
+   "model": "CK-12F",
+   "span": 1,
+   "assembled_mm": {
+    "w": 125.0,
+    "d": 360.0,
+    "h": 20.0
+   },
+   "weight_g": 160,
+   "material": "Aluminium, black powder coat, laser-cut lattice",
+   "price": {
+    "us": 1995,
+    "jp": null,
+    "uk": null
+   },
+   "url": {
+    "us": "https://www.campingmoon.com/products/ck-12f-1p-igt-top-board-for-bridge-table-laser-half-unit-black",
+    "jp": null
+   },
+   "evidence": [
+    "korogi"
+   ],
+   "evidence_src": [
+    "https://korogi.co/products/5u-aluminum-lattice-insert-pair-for-igt"
+   ],
+   "shape": "slab",
+   "color_hex": "#25272b",
+   "along_rail_mm": 125.0,
+   "fit_delta_mm": 0.0
+  },
+  {
+   "sku": "CM-CK-24BF",
+   "handle": null,
+   "title_en": "Camping Moon Folding Hex-Mesh Basket",
+   "title_jp": "",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Published expanded 35.5 x 25 x 15 cm, 1.04 kg, about 8.5 L. Black (CK-24BF) or white (CK-24SF, $59.99).",
+   "span_source": "curated",
+   "span_evidence": "Published expanded 35.5 x 25 x 15 cm, 1.04 kg, about 8.5 L. Black (CK-24BF) or white (CK-24SF, $59.99).",
+   "brand": "Camping Moon",
+   "model": "CK-24BF",
+   "span": 2,
+   "assembled_mm": {
+    "w": 250.0,
+    "d": 355.0,
+    "h": 150.0
+   },
+   "weight_g": 1040,
+   "material": "",
+   "price": {
+    "us": 3999,
+    "jp": null,
+    "uk": null
+   },
+   "url": {
+    "us": "https://www.campingmoon.com/products/ck-24bf-folding-hex-mesh-storage-basket-igt-camping-organizer-box",
+    "jp": null
+   },
+   "evidence": [
+    "size"
+   ],
+   "evidence_src": [
+    "https://www.campingmoon.com/products/ck-24bf-folding-hex-mesh-storage-basket-igt-camping-organizer-box"
+   ],
+   "shape": "mesh",
+   "color_hex": "#2a2c30",
+   "along_rail_mm": 250.0,
+   "fit_delta_mm": 0.0
+  },
+  {
+   "sku": "CM-CK-24BK",
+   "handle": null,
+   "title_en": "Camping Moon Mesh Box, One Unit",
+   "title_jp": "",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Published 14.2 D x 9.8 W x 5.9 H in, 2.3 lb.",
+   "span_source": "curated",
+   "span_evidence": "Published 14.2 D x 9.8 W x 5.9 H in, 2.3 lb.",
+   "brand": "Camping Moon",
+   "model": "CK-24BK",
+   "span": 2,
+   "assembled_mm": {
+    "w": 250.0,
+    "d": 360.0,
+    "h": 150.0
+   },
+   "weight_g": 1043,
+   "material": "Expanded steel, black",
+   "price": {
+    "us": 2999,
+    "jp": null,
+    "uk": null
+   },
+   "url": {
+    "us": "https://www.campingmoon.com/products/ck-24bk-igt-mesh-box-for-bridge-table-tray-storage-case-steel",
+    "jp": null
+   },
+   "evidence": [
+    "size"
+   ],
+   "evidence_src": [
+    "https://www.campingmoon.com/products/ck-24bk-igt-mesh-box-for-bridge-table-tray-storage-case-steel"
+   ],
+   "shape": "mesh",
+   "color_hex": "#2a2c30",
+   "along_rail_mm": 250.0,
+   "fit_delta_mm": 0.0
+  },
+  {
+   "sku": "CM-CK-25BK",
+   "handle": null,
+   "title_en": "Camping Moon Flat Burner Cover, One Unit",
+   "title_jp": "",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Made to lie over Snow Peak's Flat Burner as a work top; 'a full one-unit of space you can use it as its own insert' (Korogi). The planner offers it as the insert only.",
+   "span_source": "curated",
+   "span_evidence": "Made to lie over Snow Peak's Flat Burner as a work top; 'a full one-unit of space you can use it as its own insert' (Korogi). The planner offers it as the insert only.",
+   "brand": "Camping Moon",
+   "model": "CK-25BK",
+   "span": 2,
+   "assembled_mm": {
+    "w": 250.0,
+    "d": 360.0,
+    "h": 20.0
+   },
+   "assembled_estimated": true,
+   "est_note": "no size published; one unit by Korogi, thickness taken as Camping Moon's other boards (0.8 in)",
+   "weight_g": null,
+   "material": "Steel, black powder coat",
+   "price": {
+    "us": 3195,
+    "jp": null,
+    "uk": null
+   },
+   "url": {
+    "us": "https://korogi.co/products/1u-cover-for-flat-burner-stove",
+    "jp": null
+   },
+   "evidence": [
+    "korogi"
+   ],
+   "evidence_src": [
+    "https://korogi.co/products/1u-cover-for-flat-burner-stove"
+   ],
+   "shape": "slab",
+   "color_hex": "#25272b",
+   "along_rail_mm": 250.0,
+   "fit_delta_mm": 0.0
+  },
+  {
+   "sku": "CM-CK-25F",
+   "handle": null,
+   "title_en": "Camping Moon Lattice Top Board, One Unit",
+   "title_jp": "",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Published 9.8 x 14.2 x 0.8 in, 370 g.",
+   "span_source": "curated",
+   "span_evidence": "Published 9.8 x 14.2 x 0.8 in, 370 g.",
+   "brand": "Camping Moon",
+   "model": "CK-25F",
+   "span": 2,
+   "assembled_mm": {
+    "w": 250.0,
+    "d": 360.0,
+    "h": 20.0
+   },
+   "weight_g": 370,
+   "material": "",
+   "price": {
+    "us": 3947,
+    "jp": null,
+    "uk": null
+   },
+   "url": {
+    "us": "https://www.campingmoon.com/products/ck-25f-1p-igt-top-board-for-bridge-table-laser-one-unit-black",
+    "jp": null
+   },
+   "evidence": [
+    "size"
+   ],
+   "evidence_src": [
+    "https://www.campingmoon.com/products/ck-25f-1p-igt-top-board-for-bridge-table-laser-one-unit-black"
+   ],
+   "shape": "slab",
+   "color_hex": "#25272b",
+   "along_rail_mm": 250.0,
+   "fit_delta_mm": 0.0
+  },
+  {
+   "sku": "CM-CK-25PG",
+   "handle": null,
+   "title_en": "Camping Moon Recessed Burner Plate, One Unit",
+   "title_jp": "",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Korogi: 36 x 25 x 5 cm, 0.9 kg; a recessed well that sinks a canister-top stove up to 110 mm across below the table top. Plate alone $29.99; with Camping Moon's OD-4 burner $69.99 (Camping Moon) or $79.95 (Korogi, 'Kazeyoke 14k'). Drawn as the well, without a stove.",
+   "span_source": "curated",
+   "span_evidence": "Korogi: 36 x 25 x 5 cm, 0.9 kg; a recessed well that sinks a canister-top stove up to 110 mm across below the table top. Plate alone $29.99; with Camping Moon's OD-4 burner $69.99 (Camping Moon) or $79.95 (Korogi, 'Kazeyoke 14k'). Drawn as the well, without a stove.",
+   "brand": "Camping Moon",
+   "model": "CK-25PG",
+   "span": 2,
+   "assembled_mm": {
+    "w": 250.0,
+    "d": 360.0,
+    "h": 50.0
+   },
+   "weight_g": 900,
+   "material": "Stainless steel",
+   "price": {
+    "us": 2999,
+    "jp": null,
+    "uk": null
+   },
+   "url": {
+    "us": "https://www.campingmoon.com/products/ck-25pg-canister-top-stove-plate-stainless-steel-frame-igt-table-top-gas-burner-windproof-recessed-design-for-camping",
+    "jp": null
+   },
+   "evidence": [
+    "size",
+    "korogi"
+   ],
+   "evidence_src": [
+    "https://korogi.co/products/1u-windproof-burner-plate-for-igt"
+   ],
+   "shape": "bin",
+   "color_hex": "#c9ccd0",
+   "along_rail_mm": 250.0,
+   "fit_delta_mm": 0.0
+  },
+  {
+   "sku": "CM-CK-26",
+   "handle": null,
+   "title_en": "Camping Moon 6 L Sink, One Unit",
+   "title_jp": "",
+   "barcode": "",
+   "role": "slot_module",
+   "collections": [],
+   "region_exclusive": null,
+   "packed_mm": null,
+   "available": {},
+   "image": null,
+   "curated_reason": "Korogi: 14 x 10 x 5 in, 6 L -- whole inches, so the 10 is the one-unit 250, not 254. 740 g from Camping Moon's black version (BKCK-26). Korogi sells it with larger corner bumpers ($39.95, black or silver).",
+   "span_source": "curated",
+   "span_evidence": "Korogi: 14 x 10 x 5 in, 6 L -- whole inches, so the 10 is the one-unit 250, not 254. 740 g from Camping Moon's black version (BKCK-26). Korogi sells it with larger corner bumpers ($39.95, black or silver).",
+   "brand": "Camping Moon",
+   "model": "CK-26",
+   "span": 2,
+   "assembled_mm": {
+    "w": 250.0,
+    "d": 356.0,
+    "h": 127.0
+   },
+   "weight_g": 740,
+   "material": "304 stainless steel",
+   "price": {
+    "us": 3299,
+    "jp": null,
+    "uk": null
+   },
+   "url": {
+    "us": "https://www.campingmoon.com/products/ck-26-igt-compatible-1-unit-sink-box-stainless-steel",
+    "jp": null
+   },
+   "evidence": [
+    "korogi"
+   ],
+   "evidence_src": [
+    "https://korogi.co/products/6l-stainless-steel-sink-for-igt-1"
+   ],
+   "shape": "bin",
+   "color_hex": "#c9ccd0",
+   "along_rail_mm": 250.0,
+   "fit_delta_mm": 0.0
   },
   {
    "sku": "GP-040",

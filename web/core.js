@@ -1387,6 +1387,10 @@ export function loadCatalog({ catalog, colors, textures, fittings, experimental 
   CONN = CAT.layout.connections || { interfaces: {}, hosts: {}, guests: {}, adapters: {} };
   HALF = GRID.half_unit_mm;
   PARTS = Object.fromEntries(CAT.parts.map(p => [p.sku, p]));
+  // A third-party part carries its maker's finish (thirdparty.json), not a colour sampled from Snow
+  // Peak's photography -- folded in here so every swatch and material reads it the same way.
+  for (const p of CAT.parts)
+    if (p.brand && p.color_hex && !COLORS[p.sku]) COLORS[p.sku] = { color_hex: p.color_hex, source: "maker-finish" };
 
   for (const f of FIGURES) PARTS[f.sku] = f;
 
@@ -1642,6 +1646,8 @@ export function partInfo(sku) {
     height_mm: p.height_mm || undefined, seat_h_mm: p.seat_h_mm || undefined,
     weight_g: p.weight_g || undefined, material_jp: p.material || undefined,
     url: p.url || undefined, manual: p.manual || undefined,
+    // another maker's part: who makes it, and why it is trusted to fit (catalog/thirdparty.json)
+    maker: p.brand || undefined, maker_model: p.model || undefined, fit_evidence: p.evidence || undefined,
     takes, onto, unlisted,
     not_with: p.manual_incompatible_with || undefined,
     manual_lists: p.manual_compatible_with || undefined,

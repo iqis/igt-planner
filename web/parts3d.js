@@ -1283,6 +1283,11 @@ export function moduleGroup(p, w, d, h, color, topTex = null, cfg = null) {
   // because its hero crop is mostly the black lid. The grey EVA is the same on both bags,
   // so the builder's own sampled default stands and the swatch stays out of it.
   if (base === "UG-471" || base === "UG-472") return gearBagGroup(w, d, h);
+  // A third-party insert states its form (catalog/thirdparty.json `shape`). Its title is the
+  // maker's own wording, so the keyword and height guesses below are no basis for it.
+  if (p.shape === "mesh") return meshTrayGroup(w, d, h, new THREE.Color(color));
+  if (p.shape === "bin") return binGroup(w, d, h, { open: true, color });
+  if (p.shape === "slab") return null;
   // The Alma Stove is an appliance standing IN the slot, chimney and all -- its own builder.
   if (base === "ST-210") return almaStoveGroup(p.assembled_mm?.w ?? w, p.assembled_mm?.d ?? d, p.assembled_mm?.h ?? h, { chimney: p.chimney_mm });
   const bspec = burnerOf(p.sku);

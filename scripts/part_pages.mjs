@@ -51,11 +51,19 @@ function describe(info) {
   if (info.weight_g) bits.push(`${(info.weight_g / 1000).toFixed(2)} kg`);
   const onto = [...new Set(Object.values(info.onto).flat())].filter(s => listed.has(s));
   const takes = [...new Set(Object.values(info.takes).flat())].filter(s => listed.has(s));
-  let s = `${info.name} (Snow Peak ${info.sku}${info.name_jp ? `, ${info.name_jp}` : ""}): ${bits.join(", ")}.`;
+  const who = info.maker ? `${info.maker} ${info.maker_model || info.sku}` : `Snow Peak ${info.sku}`;
+  let s = `${info.name} (${who}${info.name_jp ? `, ${info.name_jp}` : ""}): ${bits.join(", ")}.`;
   if (onto.length) s += ` Fits ${onto.length} IGT part${onto.length > 1 ? "s" : ""}, including ${onto.slice(0, 3).map(x => PARTS[x].title_en).join(", ")}.`;
   if (takes.length) s += ` Takes ${takes.length} part${takes.length > 1 ? "s" : ""}.`;
   return s + " Plan it in 3D with the rules checked.";
 }
+
+// Another maker's insert: the evidence it fits the IGT slot (catalog/thirdparty.json).
+const FIT = {
+  "size": "its published size fits the IGT slot",
+  "korogi": "Kōrogi has test-fitted it in an IGT frame",
+  "korogi+size": "its published size fits the IGT slot, and Kōrogi has test-fitted it",
+};
 
 function page(p, info, shot) {
   const url = `${SITE}/p/${encodeURIComponent(p.sku)}/`;
@@ -66,6 +74,8 @@ function page(p, info, shot) {
     ["Weight", info.weight_g && `${(info.weight_g / 1000).toFixed(2)} kg · ${(info.weight_g / 453.592).toFixed(1)} lb`],
     ["Units", info.units ? `${info.units}u` : info.span_half_units ? `${info.span_half_units / 2}u` : ""],
     ["Height", info.height_mm && `${info.height_mm} mm`], ["Seat height", info.seat_h_mm && `${info.seat_h_mm} mm`],
+    ["Maker", info.maker && `${info.maker} (not Snow Peak)`],
+    ["Why it fits", info.fit_evidence && FIT[info.fit_evidence.slice().sort().join("+")]],
   ].filter(([, v]) => v);
   const site = p.url?.us || p.url?.jp;
   const notWith = Object.entries(info.not_with || {}).map(([s, why]) => {
@@ -132,7 +142,7 @@ footer a { color: var(--dim); }
 ${shot ? `<img class="shot" src="shot.jpg" width="1200" height="630" alt="${esc(p.title_en)}, drawn by the planner">` : ""}
 <div class="acts">
   <a class="btn primary" href="/web/#part=${encodeURIComponent(p.sku)}">Open in the planner</a>
-  ${site ? `<a class="btn" href="${esc(site)}" rel="noopener">Snow Peak page</a>` : ""}
+  ${site ? `<a class="btn" href="${esc(site)}" rel="noopener">${p.brand ? "Shop page" : "Snow Peak page"}</a>` : ""}
   ${p.manual ? `<a class="btn" href="${esc(p.manual)}" rel="noopener">Manual (PDF)</a>` : ""}
 </div>
 <dl>${spec.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
@@ -143,7 +153,7 @@ ${notWith ? `<h2>Its manual says: not with</h2><ul class="not">${notWith}</ul>` 
 </main>
 <footer>
 <p>What fits where is read off the planner's rules — the same ones that check a layout as you build it.
-Sizes and weights are Snow Peak's published figures. Not affiliated with Snow Peak.</p>
+Sizes and weights are ${p.brand ? `${esc(p.brand)}'s and its sellers' published figures${p.assembled_estimated ? " (the height is estimated)" : ""}` : "Snow Peak's published figures"}. Not affiliated with Snow Peak${p.brand ? ` or ${esc(p.brand)}` : ""}.</p>
 <p><a href="/web/">Siqi's IGT Planner</a> · <a href="https://github.com/iqis/igt-planner">source</a></p>
 </footer>
 </body>

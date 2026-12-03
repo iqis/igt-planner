@@ -2046,7 +2046,8 @@ function showPreview(p, rowEl, why = "") {
     + `<div class="pv-name">${nameOf(p)}</div>`
     + ((getLang() === "ja" ? p.title_en : p.title_jp) ? `<div class="pv-jp">${getLang() === "ja" ? p.title_en : p.title_jp}</div>` : "")
     + `<div class="pv-row"><span class="pv-sku">${p.sku}</span></div>`
-    + (a ? `<div class="pv-row"><span>${t("card.size")}</span><b>${a.w}×${a.d}×${a.h}mm</b></div>` : "")
+    + (p.brand ? `<div class="pv-row"><span>${t("card.maker")}</span><b>${p.brand}</b></div>` : "")
+    + (a ? `<div class="pv-row"><span>${t("card.size")}</span><b>${a.w}×${a.d}×${a.h}mm${p.assembled_estimated ? "*" : ""}</b></div>` : "")
     + (span ? `<div class="pv-row"><span>${t("card.span")}</span><b>${span}</b></div>` : "")
     + (p.weight_g ? `<div class="pv-row"><span>${t("card.weight")}</span><b>${(p.weight_g / 1000).toFixed(2)}kg</b></div>` : "")
     + (why ? `<div class="pv-why">${why}</div>` : "");
@@ -3033,7 +3034,7 @@ const CAT_WORDS = {
   shelter: "tent tarp shelter shell footprint",
   figure: "person people human scale figure adult child kid toddler",
 };
-const searchKey = p => `${p.sku} ${p.title_en || ""} ${CAT_WORDS[p.role] || p.role || ""}`.toLowerCase();
+const searchKey = p => `${p.sku} ${p.title_en || ""} ${p.model || ""} ${CAT_WORDS[p.role] || p.role || ""}`.toLowerCase();
 
 function partRow(p, fn, dead, why, badge) {
   const el = document.createElement("div");
@@ -3187,14 +3188,34 @@ function paintPalette() {
   const cook = $("cooking"), tray = $("trays");
   cook.innerHTML = ""; tray.innerHTML = "";
   const isCooking = p => !!burnerOf(p.sku) || p.sku.replace(/-(US|INT|EC|R)$/i, "") === "CK-160";
-  for (const p of BY_ROLE.slot_module) {
+  const third = $("thirdparty"); third.innerHTML = "";
+  const moduleRow = p => {
     const c = host ? compat(p.sku, host.sku) : { level: "ok" };
     const dead = !host || firstFit(host, p.span) < 0 || c.level === "blocked";
     const why = !host ? `${p.sku} — drops into a frame's slots. Select a frame first.`
       : c.level === "blocked" || c.level === "unlisted" ? `${p.sku} — ${c.why}` : null;
     const row = partRow(p, () => placeModule(p.sku), dead, why);
     if (c.level === "unlisted" && !dead) row.classList.add("caution");
-    (isCooking(p) ? cook : tray).append(row);
+    return row;
+  };
+  for (const p of BY_ROLE.slot_module)
+    if (!p.brand) (isCooking(p) ? cook : tray).append(moduleRow(p));
+  // Other makers' inserts (catalog/thirdparty.json), in their own section so nobody takes one for
+  // Snow Peak's: by maker, then smallest first. Each says on its card why it is trusted to fit.
+  const byMaker = BY_ROLE.slot_module.filter(p => p.brand)
+    .sort((a, b) => a.brand.localeCompare(b.brand) || a.span - b.span || a.sku.localeCompare(b.sku));
+  // A subhead per maker, so a row can drop the maker's name and fit its own. Subheads carry no
+  // data-search, so a search hides them; the row's search key and hover card still name the maker.
+  let maker = null;
+  for (const p of byMaker) {
+    if (p.brand !== maker) {
+      maker = p.brand;
+      const h = document.createElement("div"); h.className = "subhead"; h.textContent = maker; third.append(h);
+    }
+    const row = moduleRow(p), nm = row.querySelector(".nm");
+    const lead = nm.textContent.slice(0, maker.length);
+    if (lead.toLowerCase() === maker.toLowerCase()) nm.textContent = nm.textContent.slice(maker.length).trimStart();
+    third.append(row);
   }
 
   // Hanging racks occupy 2U of the grid but hang BELOW the frame instead of sitting in it.
@@ -4793,7 +4814,7 @@ function openPartPage(sku, { push = false } = {}) {
   if (row) acts.append(cardBtn(`${icon("plus")}<span>${t("pp.add")}</span>`, () => { partModal.close(); row.click(); }, "primary"));
   acts.append(cardBtn(`${icon("link")}<span>${t("pp.link")}</span>`, () => copyText(partLink(sku), t("share.link"))));
   const site = ja ? (p.url?.jp || p.url?.us) : (p.url?.us || p.url?.jp);
-  if (site) { const a = el("a", "cbtn", `${icon("external")}<span>${t("pp.official")}</span>`); a.href = site; a.target = "_blank"; a.rel = "noopener"; acts.append(a); }
+  if (site) { const a = el("a", "cbtn", `${icon("external")}<span>${t(p.brand ? "pp.shop" : "pp.official")}</span>`); a.href = site; a.target = "_blank"; a.rel = "noopener"; acts.append(a); }
   if (p.manual) { const a = el("a", "cbtn", `${icon("file")}<span>${t("pp.manual")}</span>`); a.href = p.manual; a.target = "_blank"; a.rel = "noopener"; acts.append(a); }
   body.append(acts);
 
@@ -4806,8 +4827,15 @@ function openPartPage(sku, { push = false } = {}) {
   spec(t("card.span"), info.units ? `${info.units}u` : info.span_half_units ? `${info.span_half_units / 2}u` : "");
   spec(t("pp.height"), info.height_mm && `${info.height_mm} mm`);
   spec(t("pp.seat"), info.seat_h_mm && `${info.seat_h_mm} mm`);
-  if (ja) spec(t("pp.material"), info.material_jp);
+  if (ja || p.brand) spec(t("pp.material"), info.material_jp);   // a maker's own material line is English
   body.append(dl);
+  // Another maker's part says so, and says why the planner trusts it to fit (thirdparty.json).
+  if (p.brand) {
+    const ev = p.evidence || [];
+    const how = ev.includes("size") && ev.includes("korogi") ? "both" : ev.includes("korogi") ? "korogi" : "size";
+    body.append(el("p", "ppnote", t(`pp.third.${how}`, { brand: p.brand })));
+    if (p.assembled_estimated) body.append(el("p", "ppnote", t("pp.third.est")));
+  }
 
   // where it goes, and what goes on it -- each grouped by where
   const chips = skus => {

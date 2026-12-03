@@ -214,6 +214,23 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     JSON.stringify({ tN, lines: tEnd.bill.lines }));
   check("core: the side tray refuses a long rail (no rail joint)", !tray([1, "rail+z"]).buildable);
   check("core: nothing hooks onto a side tray", !tray([1, "end+x"], [2, "bracket"]).buildable);
+
+  // Other makers' inserts (catalog/thirdparty.json): every one in the catalogue, in the slot window
+  // the review admitted it on (docs/third-party.md), and they drop into a frame like Snow Peak's.
+  const tp = Object.values(core.PARTS).filter(p => p.brand);
+  const outside = tp.filter(p => {
+    const along = p.along_rail_mm, across = p.assembled_mm.d;
+    return p.role !== "slot_module" || !(across >= 340 && across <= 365) || !(along >= p.span * 125 - 12 && along <= p.span * 125 + 1)
+      || !p.evidence?.length || !p.evidence_src?.length;
+  }).map(p => p.sku);
+  check("core: 24 third-party inserts, each inside the IGT slot window with its evidence", tp.length === 24 && !outside.length,
+    JSON.stringify({ n: tp.length, outside }));
+  const mixed = core.evaluate({ app: "igt-planner", v: 1, nodes: [{ i: 1, sku: "CK-149", leg: "CK-112", x: 0, z: 0, rot: 0,
+    placements: [["BNF-BFUTA002", 1, 0], ["CM-CK-26", 2, 1], ["37C-FR247-15", 3, 3]].map(([sku, span, start]) => ({ sku, span, start })) }] });
+  check("core: a frame takes a mix of third-party inserts", mixed.buildable, keys(mixed).join(","));
+  const fr235 = core.evaluate({ app: "igt-planner", v: 1, nodes: [{ i: 1, sku: "CK-149", leg: "CK-112", x: 0, z: 0, rot: 0,
+    placements: [0, 1].map(start => ({ sku: "37C-FR235", span: 1, start })) }] }).bill.lines;
+  check("core: two 37Camp half tops bill one pair", fr235.find(l => l.sku === "37C-FR235")?.qty === 1, JSON.stringify(fr235));
 }
 
 // ---- every language has every key ------------------------------------------------------------
@@ -288,6 +305,16 @@ try {
     return frame.placements.some(pl => pl.sku.startsWith("GS-450R")) || "not placed";
   });
   check("palette places the Flat Burner", placed === true, String(placed));
+
+  // Other makers' inserts have their own section, live with a frame selected, and nowhere else.
+  const third = await page.evaluate(() => ({
+    rows: document.querySelectorAll("#thirdparty .part").length,
+    live: document.querySelectorAll("#thirdparty .part:not(.dead)").length,
+    stray: [...document.querySelectorAll("#cooking .part, #trays .part")].filter(r => window.__igt.PARTS?.[r.dataset.sku]?.brand
+      || /^(CM|37C|BNF|BIL)-/.test(r.dataset.sku)).length,
+  }));
+  check("palette: other makers' 24 inserts in their own section", third.rows === 24 && third.live > 0 && third.stray === 0,
+    JSON.stringify(third));
 
   // hook a bamboo board onto the frame's end
   const hooked = await page.evaluate(() => {
@@ -566,7 +593,8 @@ try {
   // One SKU per geometry family that has burned us: the frame shell, a chair, a tarp, the
   // Land Lock loft, the GP-040 wire frame, the Alma Stove, the Noga Table, a thin slab (CK-036).
   // A dispatch crash in any of them fails here.
-  for (const sku of PUBLIC ? [] : ["CK-149", "LV-085", "TP-862", "TP-671R", "GP-040", "ST-210", "LV-500", "CK-036", "FES-043-BK"]) {
+  for (const sku of PUBLIC ? [] : ["CK-149", "LV-085", "TP-862", "TP-671R", "GP-040", "ST-210", "LV-500", "CK-036", "FES-043-BK",
+    "CM-CK-26", "BNF-BFSBA014", "37C-FR235"]) {
     const bp = await browser.newPage();
     const bErrors = [];
     bp.on("console", m => { if (m.type() === "error" && !IGNORABLE(m.text())) bErrors.push(m.text()); });
