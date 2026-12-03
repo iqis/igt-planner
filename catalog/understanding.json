@@ -444,5 +444,24 @@
    "the folded lips are not drawn"
   ],
   "unknown": []
+ },
+ "FES-043-BK": {
+  "what": "IGT Side Tray Black: a 500 x 191 black stainless tray, Snow Peak Festival 2026 autumn limited. No legs: it hangs off a table's end on two spring shafts. A place for plates and cutlery, 2 kg at most.",
+  "model": "sideTrayGroup -- a 1.5mm sheet with 7mm lips turned up along the outer long edge and both ends, four rivets in the middle over the shafts' mount, and two 7mm shafts that run under the sheet to its inner edge, over it, and straight down.",
+  "fits": "Hooks onto an ET port like a board -- a frame's end, the Entry IGT, the Jikaro's straight sides, the Connection Table, or a bamboo board's bracket -- and cantilevers, flush, with no legs and nothing hooking onto it in turn. Never on a frame's long rail: its manual forbids a rail joint.",
+  "confidence": "medium",
+  "derived": [
+   "500 x 191 x 58, 830g: JP spec table and the manual",
+   "the compatible list (CK-080R, CK-149, CK-150, CK-902/903/904, CK-116T/117T/116TL/117TL, LV-310, ST-050, LV-381): manual",
+   "not on a rail joint; 2 kg; no burner or lantern on it: manual",
+   "two shafts under the long edge, pressed apart and inserted into the table's holes: manual, the side view and a001"
+  ],
+  "assumed": [
+   "the shafts land in the frame's two holes (287.8 apart) 24mm outside the edge, the same as a board's hooks, so the tray stands 7.5mm off the end piece",
+   "the tray's top flush with its host; the lip height"
+  ],
+  "unknown": [
+   "LV-310 (the outer side of its upper frame) -- the kitchen table has no ET port in the planner, so it is not offered there"
+  ]
  }
 }

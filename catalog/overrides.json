@@ -1950,6 +1950,24 @@
    "url": {"us": null, "jp": "https://ec.snowpeak.co.jp/item/SNP0126A0018"},
    "manual": "https://ec.snowpeak.co.jp/assets/images/manual/LV-500_manual_web.pdf",
    "reason": "Folding table, Snow Peak x Helinox (DAC poles), 2026. Not an IGT part -- nothing hooks -- but it stands 400 high and opens to 496 deep, the IGT Low datum and the frame's depth, so it sits flush beside a low frame. A scene prop like the chairs and the cooler. 543x245 closed; the two plates either widen the top to 496 or hang under it as a shelf (shelf mode not modelled). JP 33,000 yen, UK 225 GBP; not on the US store."
+  },
+  "FES-043-BK": {
+   "role": "side_tray",
+   "attach": "hook_on",
+   "cantilever": true,
+   "title_en": "IGT Side Tray Black",
+   "title_jp": "IGTサイドトレー ブラック",
+   "assembled_mm": {"w": 500.0, "d": 191.0, "h": 58.0},
+   "weight_g": 830,
+   "load_kg": 2,
+   "material": "ステンレス（耐熱黒塗装）",
+   "price": {"us": null, "jp": 5808, "uk": 4000},
+   "url": {"us": null, "jp": "https://ec.snowpeak.co.jp/item/SNP0126A3416"},
+   "manual": "https://ec.snowpeak.co.jp/assets/images/manual/FES-043-BK_manual_web.pdf",
+   "manual_compatible_with": ["CK-080R", "CK-149", "CK-150", "CK-902", "CK-903", "CK-904", "CK-116T", "CK-117T", "CK-116TL", "CK-117TL", "LV-310", "ST-050", "LV-381"],
+   "hooks_mm": [[-143.9, -119.5], [143.9, -119.5]],
+   "hook_edge": [0.0, -1.0],
+   "reason": "Snow Peak Festival 2026 autumn limited (JP 5,808 yen, sold out; UK 40 GBP). A 500 x 191 black stainless tray with NO legs: two spring L-shafts under its long edge are pressed apart and dropped into an ET port's two holes, and it cantilevers off the end. hooks_mm are those shafts' down legs, placed where a board's hooks go (the frame's holes are 287.8 apart, and 24 mm outside the edge, so the tray stands 7.5 mm clear of the end piece like a board) -- the photographs agree, nothing measures it. Manual: never on a rail joint; 2 kg at most; no burner or lantern on it. LV-310 (outer side of its upper frame) is not modelled -- the kitchen table has no ET port here."
   }
  },
  "CK-902-1": {

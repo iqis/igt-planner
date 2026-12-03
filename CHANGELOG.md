@@ -6,6 +6,16 @@ a new feature bumps the minor number, a fix the patch. Released versions are on
 
 ## [Unreleased]
 
+## [1.4.6] — 2026-12-02
+
+- **New Snow Peak parts.** The Alma Stove, with its manual's placement rules: only in the CK-149,
+  CK-150, CK-903 or CK-904, never in an end unit, and one of four named trays in the unit on each
+  side. The lightweight collapsible frames (CK-912/913/914) and their rails. The half-unit Light
+  Tray, sold as a pair. The IGT Side Tray, which hangs off an end with no legs and never goes on a
+  rail joint. The Snow Peak x Helinox Noga Table.
+- **The bill no longer counts a collapsible frame's rails twice.** They come in the frame's box.
+  The rail sets sold on their own now weigh both rails, not one.
+
 ## [1.4.5] — 2026-11-18
 
 - **Stainless lid-trays read as silver.** At most angles they came out gunmetal, darker than the

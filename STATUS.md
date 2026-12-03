@@ -1,6 +1,6 @@
-# Status — 2026-12-02: v1.4.5 on prod; new parts on dev, NOT committed, NOT released
+# Status — 2026-12-02: v1.4.6 on prod (Snow Peak's autumn-2026 parts + the side tray)
 
-## 2026-12-02: Snow Peak's autumn-2026 IGT parts (working tree on main + igt-dev only)
+## 2026-12-02: Snow Peak's autumn-2026 IGT parts (released in 1.4.6)
 
 Owner asked to add what Kōrogi's "My IGT" builder (korogi.co/pages/my-igt) showed that we lacked.
 Found by diffing the sale-watch JP snapshot of 2026-12-02 against the catalogue. Added through
@@ -15,11 +15,12 @@ punctuation and image lists on ~100 parts and dropped CK-218's JP specs, since i
 - **LV-500 Noga Table** (Snow Peak x Helinox): a prop, `nogaTableGroup`.
 - **Fixed on the way:** every collapsible frame billed its own rail set a second time (the rails are in
   the frame's box); CK-902-1/903-1/904-1 weighed one rail, not the pair.
-- **Not done: FES-043-BK IGT Side Tray** (black, festival limited). It plugs two shafts into a frame
-  END's hook holes and has no legs -- neither the hook-on (legs) nor the slide-in (long rail) path
-  fits; needs a no-leg end guest. Manual in data/manuals/FES-043-BK.pdf; never on a rail joint.
-- Smoke 68 green (9 new checks). To ship: commit, then `py scripts/deploy.py prod` after a VERSION +
-  CHANGELOG entry -- owner's call.
+- **FES-043-BK IGT Side Tray** (black, festival limited): role `side_tray`, a hook-on guest with
+  `cantilever: true` (core `cantilevers()`: no legs, no height step, a leaf) and its shafts in its own
+  record (`hooks_mm` / `hook_edge`, read through `hookRec` when textures.json has no plan view).
+  connections.guests `side_tray` has `no_adapter`, so a frame's long rail (rail joint) is never offered.
+  Drawn by `igtSideTrayGroup` (`sideTrayGroup` is the TTA round tray CK-304). LV-310 not offered.
+- Smoke 72 green.
 
 ## Open, as of 2026-11-26
 

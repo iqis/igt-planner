@@ -256,8 +256,11 @@ export const mean = pts => ({
  *  so it worked -- right up until an angle extension arrived, whose hook edge faces -30.4
  *  degrees and got snapped to +x. The board was modelled as STRAIGHT and the entire 60
  *  degrees vanished into a rounding. Read the measured normal. */
+// Where a part's hooks are: measured off its plan photograph (textures.json), or -- for a part with no
+// plan view, the side tray -- stated in its own catalog record. Same fields, same meaning.
+export const hookRec = sku => TEXTURES[sku]?.hooks_mm?.length ? TEXTURES[sku] : (PARTS[sku] || {});
 export const hookNormal = sku => {
-  const e = TEXTURES[sku]?.hook_edge;
+  const e = hookRec(sku).hook_edge;
   return e ? { x: e[0], z: e[1] } : { x: 1, z: 0 };
 };
 
@@ -280,7 +283,7 @@ export function bracketNormal(sku) {
  *  These are the ANCHORS, and they replace "the midpoint of a bounding-box face". A slanted
  *  edge has no bounding-box face; and even a straight board is really located by its hooks,
  *  which is what actually drops into what. */
-export const hookAnchor = sku => mean(TEXTURES[sku]?.hooks_mm || [[0, 0]]);
+export const hookAnchor = sku => mean(hookRec(sku).hooks_mm || [[0, 0]]);
 export const bracketAnchor = sku => mean(TEXTURES[sku]?.legs_mm || [[0, 0]]);
 // The hook SOCKETS of a board's bracket edge, measured from its leg holes (legs_mm) straight out
 // toward the edge. The leg hole is 49.5mm in from the bamboo's edge and the two holes the next
@@ -471,7 +474,7 @@ export const edgeKeysOf = n => isJikaro(n) ? [...Object.keys(JIKARO_EDGES).filte
                                                   // form; the aperture in BOTH -- what fits in it
                                                   // is decided by measuring, in legalOn
   : isConnTable(n) ? ["end+x", "end-x", "side+z", "side-z"]   // Connection Table: ends AND long sides
-  : isSlide(PARTS[n.sku]) ? []                    // a sliding extension is a leaf -- nothing
+  : cantilevers(PARTS[n.sku]) ? []               // a sliding extension (or a side tray) is a leaf -- nothing
                                                   // hooks onto it, and its phantom bracket
                                                   // edge was intercepting the click to drag it
   : selfIgt(n.sku) ? selfIgtEdges(n)              // Entry / Slim IGT: frame-like ends (+ rails)
@@ -596,6 +599,9 @@ export function place(n) {
     n.z += along.z * off;
     if (isSlide(PARTS[n.sku])) { n.leg = null; return; }   // cantilevers off the rail; no legs
   }
+
+  // The side tray hangs off the end on its two shafts and has no legs at all (FES-043-BK manual).
+  if (cantilevers(PARTS[n.sku])) { n.leg = null; return; }
 
   // A board flush with its host stands at its host's height, so it takes its host's legs.
   // Arithmetic, not preference -- the same argument as the 400mm datum. Two frames hooked
@@ -800,9 +806,10 @@ export const adapterList = () => Object.values(CONN.adapters || {}).filter(a => 
 // guest (a frame) MAY still join a board-scale port (a rail joint / a board's bracket) -- it just
 // has to stand on its OWN legs there, because that port can't bear it. That's a warning, not a
 // block (see boardScalePort + paintWarnings).
+// A guest marked no_adapter must meet its port directly: the side tray's manual forbids a rail joint.
 export const canAttach = (guest, ports) => ports.some(port =>
   guest.via === port.iface
-  || adapterList().some(a => a.from === port.iface && (a.to || []).includes(guest.via)));
+  || !guest.no_adapter && adapterList().some(a => a.from === port.iface && (a.to || []).includes(guest.via)));
 
 export function legalOn(e) {
   const ports = portsAt(e);
@@ -891,7 +898,10 @@ export function compat(guestSku, hostSku) {
 
 // ---------------------------------------------------------------- state ops
 
-export const HOOKS_ON = new Set(["extension_table", "corner"]);
+export const HOOKS_ON = new Set(["extension_table", "corner", "side_tray"]);
+// Hung off its host with no legs of its own: a sliding extension (by its rail brackets) and the side
+// tray (by two shafts in an end's holes). Neither takes its host's legs, a height step, or a guest.
+export const cantilevers = p => !!p && (isSlide(p) || !!p.cantilever);
 // A sliding extension is a hooked node too (it hangs off a host edge, is not dragged), so it
 // is kind "ext" -- but a rail-only one, offered on long edges and drawn as a cantilever.
 export const kindOf = p => (p.role === "frame" ? "frame"
@@ -942,13 +952,13 @@ export function detachNode(n) {
 }
 /** Hook an EXISTING node onto a host edge (re-attach after a detach), like attach() but in place. */
 export function hookNode(n, host, key) {
-  const slide = isSlide(PARTS[n.sku]);
+  const slide = isSlide(PARTS[n.sku]), noLeg = cantilevers(PARTS[n.sku]);
   n.host = host.id;
   n.edge = key;
   n.rail = key.startsWith("rail");
   // A slide cantilevers and a pit in an aperture stands on its own feet -- neither takes a leg from
   // its host. Only something the host actually BEARS inherits the host's legs.
-  n.leg = (slide || key === "opening") ? null : host.leg;
+  n.leg = (noLeg || key === "opening") ? null : host.leg;
   if (n.rail) n.slide = slide ? initialSlide(host, key, n.sku) : 0;
   else delete n.slide;
 }
@@ -1399,7 +1409,7 @@ export function loadCatalog({ catalog, colors, textures, fittings, experimental 
   // only the first is honestly unplaceable, and is listed as such rather than guessed at.
   const hookRoles = p => HOOKS_ON.has(p.role) && p.assembled_mm;
   HOOKABLE = inScope.filter(p => hookRoles(p) && p.attach === "hook_on"
-    && TEXTURES[p.sku]?.hooks_mm?.length);
+    && hookRec(p.sku).hooks_mm?.length);
   // The sliding extensions -- offered on frame LONG rails only. No measured hooks needed: they
   // mount by their brackets along a whole edge, which hookGeometry supplies synthetically.
   SLIDE_IN = inScope.filter(p => isSlide(p) && p.assembled_mm);

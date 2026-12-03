@@ -201,6 +201,19 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const qty = sku => pairs.find(l => l.sku === sku)?.qty || 0;
   check("core: three half-unit Light Trays bill two sets", qty("CK-036") === 2, JSON.stringify(pairs));
   check("core: a collapsible frame does not bill its own rails again", qty("CK-903-1") === 0, JSON.stringify(pairs));
+
+  // The side tray (FES-043-BK): hangs off an end's holes like a board, but no legs, no rail joint,
+  // and nothing hooks onto it.
+  const tray = (...guests) => core.evaluate({ app: "igt-planner", v: 1, nodes: [
+    { i: 1, sku: "CK-149", leg: "CK-112", x: 0, z: 0, rot: 0, placements: [] },
+    ...guests.map(([host, edge], k) => ({ i: k + 2, sku: "FES-043-BK", host, edge }))] });
+  const tEnd = tray([1, "end+x"]), tN = tEnd.nodes.find(n => n.sku === "FES-043-BK");
+  check("core: the side tray hangs off a frame end, flush, 7.5mm clear, with no legs",
+    tEnd.buildable && !tN.leg && tN.top_mm === 400 && Math.abs(tN.x_mm - (423 - 16.5 + 119.5)) < 0.5
+      && (tEnd.bill.lines.find(l => l.sku === "CK-112")?.qty === 2),
+    JSON.stringify({ tN, lines: tEnd.bill.lines }));
+  check("core: the side tray refuses a long rail (no rail joint)", !tray([1, "rail+z"]).buildable);
+  check("core: nothing hooks onto a side tray", !tray([1, "end+x"], [2, "bracket"]).buildable);
 }
 
 // ---- every language has every key ------------------------------------------------------------
@@ -553,7 +566,7 @@ try {
   // One SKU per geometry family that has burned us: the frame shell, a chair, a tarp, the
   // Land Lock loft, the GP-040 wire frame, the Alma Stove, the Noga Table, a thin slab (CK-036).
   // A dispatch crash in any of them fails here.
-  for (const sku of PUBLIC ? [] : ["CK-149", "LV-085", "TP-862", "TP-671R", "GP-040", "ST-210", "LV-500", "CK-036"]) {
+  for (const sku of PUBLIC ? [] : ["CK-149", "LV-085", "TP-862", "TP-671R", "GP-040", "ST-210", "LV-500", "CK-036", "FES-043-BK"]) {
     const bp = await browser.newPage();
     const bErrors = [];
     bp.on("console", m => { if (m.type() === "error" && !IGNORABLE(m.text())) bErrors.push(m.text()); });

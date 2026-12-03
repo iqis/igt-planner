@@ -630,6 +630,13 @@
    "coverage": null,
    "openness": null,
    "source": "curated: brushed stainless, the GS-1000 / CK-085 family (the stove's own hero is blown out to white)"
+  },
+  "FES-043-BK": {
+   "color_hex": "#25272b",
+   "trust": 0.8,
+   "coverage": null,
+   "openness": null,
+   "source": "curated: heat-resistant black paint (耐熱黒塗装), matte; in the field photos (a010-a012) it sits a shade lighter than the frame's black end pieces"
   }
  }
 }

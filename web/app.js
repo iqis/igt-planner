@@ -20,7 +20,7 @@ import {
   expCfg, expDef, figH, findDropTarget, firstFit, fitsOpening, floatSpot, footprint,
   footprintOf, footprintSpot, freeBlock, guestsFor, hasBay, hasHangRack, hookAnchor, hookGeometry,
   hookNode, hookNormal, hostEdge, hostEquivalents, hostLegOf, hostsHanging, initialSlide, insertAt,
-  isConnTable, isExpandable, isHangRack, isJikaro, isSlide, jikaroCfg, kindOf, legAtStep,
+  cantilevers, isConnTable, isExpandable, isHangRack, isJikaro, isSlide, jikaroCfg, kindOf, legAtStep,
   legMm, legRung, legalOn, loadCatalog, mean, neighbours, nextRulerId, norm,
   occupancy, openEdges, overhead, partsForRole, place, portsAt, pruneModules, railW,
   readLayout, resolve, rootOf, rotv, rulerSeq, runOf, sel, selfIgt,
@@ -37,7 +37,7 @@ import { moduleGroup, flatBoardGeo as flatGeo, frameGroup, tableGroup,
          propGroup, shelterOf, SHELTER_FILL, shelterVerts, shelterBBox, burnerOf,
          tarpPitchGroup, landLockGroup, pentaTarpGroup, figureGroup, clothTarpGroup } from "./parts3d.js";
 import { legGroup, connectionHookGroup, heightAdjusterGroup, hookHoleZ } from "./parts3d.js";   // frames
-import { hookBoardGroup } from "./parts3d.js";   // boards
+import { hookBoardGroup, igtSideTrayGroup } from "./parts3d.js";   // boards
 import { myTableGroup, connTableGroup } from "./parts3d.js";   // fire
 import { PATTERNS as TARP_PATTERNS, solvePitch, pitchOf, letterOf, MAIN_POLES, SUB_POLES, MID_POLES, LEANS, RIDGES, ridgeOf } from "./tarp.js";
 import { openTarpMode } from "./tarpmode.js";
@@ -1040,6 +1040,7 @@ function drawTable(g, n) {
   const f = footprint(n);
   const top = topOf(n);
   const isSel = state.sel === n.id;
+  if (p.role === "side_tray") return drawSideTray(g, n, p, f, top);
   if (n.kind === "ext") return drawHookBoard(g, n, p, f, top, isSel);
   // The board's REAL thickness. A hook-on board was being drawn 30mm thick because that is
   // what the frame's rail is; the spec says 25mm, and the spec is right there.
@@ -1120,6 +1121,13 @@ function drawHookBoard(g, n, p, f, top, isSel) {
   if (!n.leg || !PARTS[n.leg]?.height_mm) return;
   const seats = t.legs_mm?.length ? t.legs_mm : [[-(f.w / 2 - 45), -f.d * 0.3], [-(f.w / 2 - 45), f.d * 0.3]];
   for (const [bx, bz] of seats) boardLeg(g, bx, bz, top - total, legColorOf(n));
+}
+
+/** The side tray (FES-043-BK), hung at its host's height off its two shafts -- no legs. */
+function drawSideTray(g, n, p, f, top) {
+  const { group, body } = igtSideTrayGroup(f.w, f.d, p.assembled_mm?.h ?? 58, { hooks: p.hooks_mm, color: swatchOf(n.sku) });
+  group.position.y = top * MM;
+  body.userData.node = n; g.add(group); nodeMeshes.push(body);
 }
 
 /** One leg under a hook-on board: the frame's own leg, to the measurements drawFrame gives -- a
@@ -1532,7 +1540,7 @@ const hasActions = n => !!n && (isJikaro(n) || isExpandable(n)
   || PARTS[n.sku].shell3d === "landlock"     // the 跳ね上げ awnings, either end
   || PARTS[n.sku].shelter_type === "tarp"    // wing-pole length -- a tarp pitches on any of them
   || PARTS[n.sku].role === "figure"          // a figure's height and pose
-  || (n.kind === "ext" && n.host && !isSlide(PARTS[n.sku]))
+  || (n.kind === "ext" && n.host && !cantilevers(PARTS[n.sku]))
   || (n.kind === "frame" && n.host));
 
 /** Leg-height options. A frame sets its own; a hooked board is flush with its host, so this sets the
@@ -1692,7 +1700,7 @@ function fillActions(box, n) {
       () => { n.canister = !n.canister; render(); }));
   // Height adjuster: a hooked board sits flush with its host, or drops ONE rung of the ladder
   // (830->660->400->300) via a CK-151. One step per adjuster -- lower still means chaining.
-  if (n.kind === "ext" && n.host && !isSlide(PARTS[n.sku])) {
+  if (n.kind === "ext" && n.host && !cantilevers(PARTS[n.sku])) {
     const hostLeg = hostLegOf(byId(n.host));
     const room = Math.min(1, stepRoom(hostLeg));
     for (let s = 0; s <= room; s++) {
@@ -2626,7 +2634,7 @@ function previewNode(sku) {
     // The click would hook it: show it ON that edge. place() positions a node from its host alone.
     const slide = isSlide(p);
     Object.assign(n, { host: to.host.id, edge: to.key, rail: to.key.startsWith("rail"), hooked: true,
-      leg: (slide || to.key === "opening") ? null : to.host.leg,
+      leg: (cantilevers(p) || to.key === "opening") ? null : to.host.leg,
       ...(to.key.startsWith("rail") ? { slide: slide ? initialSlide(to.host, to.key, sku) : 0 } : {}) });
     place(n);
     return n;
@@ -2645,7 +2653,7 @@ function attach(sku, host, key) {
     id: state.nextId++, sku, kind: kindOf(PARTS[sku]), host: host.id, edge: key,
     // A slide cantilevers, a pit in an aperture stands on its own feet -- neither takes a leg from
     // its host. Only what the host BEARS inherits its legs. (Same rule as hookNode.)
-    x: 0, z: 0, rot: 0, leg: (slide || key === "opening") ? null : host.leg, placements: [],
+    x: 0, z: 0, rot: 0, leg: (cantilevers(PARTS[sku]) || key === "opening") ? null : host.leg, placements: [],
     rail: key.startsWith("rail"),
     // Anything on the long rail carries a slide offset so it can be dragged ALONG the rail --
     // a sliding extension starts staggered, a hook-on board starts centred (0).

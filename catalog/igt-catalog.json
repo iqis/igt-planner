@@ -507,6 +507,12 @@
      "via": "ext_table",
      "scale": "board"
     },
+    "side_tray": {
+     "via": "ext_table",
+     "scale": "board",
+     "no_adapter": true,
+     "note": "FES-043-BK: two shafts drop into an ET port's holes. Its manual: never on a rail joint (it tips the table) -- so no adapter, a frame's long rail is not offered."
+    },
     "frame": {
      "via": "ext_table",
      "scale": "table"
@@ -633,7 +639,7 @@
    }
   }
  },
- "count": 157,
+ "count": 158,
  "unmatched_sku": [
   "CK-904SET",
   "CK-080SET",
@@ -6155,6 +6161,69 @@
     "d": 12200
    },
    "weight_source": "TP-862H, the tarp alone (JP 3.6kg); the Pro set TP-862S is 9.8kg"
+  },
+  {
+   "sku": "FES-043-BK",
+   "handle": null,
+   "title_en": "IGT Side Tray Black",
+   "title_jp": "IGTサイドトレー ブラック",
+   "barcode": "",
+   "role": "side_tray",
+   "collections": [],
+   "region_exclusive": "jp",
+   "assembled_mm": {
+    "w": 500.0,
+    "d": 191.0,
+    "h": 58.0
+   },
+   "packed_mm": null,
+   "weight_g": 830,
+   "material": "ステンレス（耐熱黒塗装）",
+   "price": {
+    "us": null,
+    "jp": 5808,
+    "uk": 4000
+   },
+   "available": {},
+   "image": null,
+   "url": {
+    "us": null,
+    "jp": "https://ec.snowpeak.co.jp/item/SNP0126A3416"
+   },
+   "curated_reason": "Snow Peak Festival 2026 autumn limited (JP 5,808 yen, sold out; UK 40 GBP). A 500 x 191 black stainless tray with NO legs: two spring L-shafts under its long edge are pressed apart and dropped into an ET port's two holes, and it cantilevers off the end. hooks_mm are those shafts' down legs, placed where a board's hooks go (the frame's holes are 287.8 apart, and 24 mm outside the edge, so the tray stands 7.5 mm clear of the end piece like a board) -- the photographs agree, nothing measures it. Manual: never on a rail joint; 2 kg at most; no burner or lantern on it. LV-310 (outer side of its upper frame) is not modelled -- the kitchen table has no ET port here.",
+   "attach": "hook_on",
+   "cantilever": true,
+   "load_kg": 2,
+   "manual": "https://ec.snowpeak.co.jp/assets/images/manual/FES-043-BK_manual_web.pdf",
+   "manual_compatible_with": [
+    "CK-080R",
+    "CK-149",
+    "CK-150",
+    "CK-902",
+    "CK-903",
+    "CK-904",
+    "CK-116T",
+    "CK-117T",
+    "CK-116TL",
+    "CK-117TL",
+    "LV-310",
+    "ST-050",
+    "LV-381"
+   ],
+   "hooks_mm": [
+    [
+     -143.9,
+     -119.5
+    ],
+    [
+     143.9,
+     -119.5
+    ]
+   ],
+   "hook_edge": [
+    0.0,
+    -1.0
+   ]
   },
   {
    "sku": "CK-025",

@@ -206,6 +206,7 @@
   "guests": {
    "extension_table":   {"via": "ext_table", "scale": "board"},
    "corner":            {"via": "ext_table", "scale": "board"},
+   "side_tray":         {"via": "ext_table", "scale": "board", "no_adapter": true, "note": "FES-043-BK: two shafts drop into an ET port's holes. Its manual: never on a rail joint (it tips the table) -- so no adapter, a frame's long rail is not offered."},
    "frame":             {"via": "ext_table", "scale": "table"},
    "sliding_extension": {"via": "side_rail"},
    "slot_module":       {"via": "slot"},

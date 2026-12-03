@@ -12,7 +12,7 @@ import { moduleGroup, flatBoardGeo, frameGroup, tableGroup, jikaroGroup,
          pentaTarpGroup } from "./parts3d.js";
 import { legGroup, connectionHookGroup, heightAdjusterGroup, frameConnectorGroup } from "./parts3d.js";   // frames
 import { unitClampGroup } from "./parts3d.js";   // standalone
-import { hookBoardGroup } from "./parts3d.js";   // boards
+import { hookBoardGroup, igtSideTrayGroup } from "./parts3d.js";   // boards
 import { burnerGroup, gs230Group, burnerOf } from "./parts3d.js";   // cooking
 import { myTableGroup, grillBridgeGroup, connTableGroup } from "./parts3d.js";   // fire
 import { garbageFrameGroup, gardenRingTableGroup, grillPanGroup, softBoxGroup, slatInsertGroup,
@@ -269,6 +269,8 @@ function benchGeo(p, box) {
 
   // A bamboo sliding extension (CK-153/154): mounts on the frame's long side, reaches out.
   if (role === "extension") return slideExtGroup(w, d, h, color, loadTex(BAMBOO_GRAIN), p.board_mm ?? 13).group;
+  // The IGT side tray: no legs, two shafts that drop into an end's holes (parts3d igtSideTrayGroup).
+  if (role === "side_tray") return igtSideTrayGroup(w, d, h, { hooks: p.hooks_mm, color }).group;
 
   if (role === "case") return caseGroup(w, d, h, color).group;
   if (role === "rails" && SECTION)

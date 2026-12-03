@@ -5255,3 +5255,33 @@ export function nogaTableGroup(w = 543, d = 496, h = 400, { frame = 0x1e2023 } =
   }
   return { group: g, body: top };
 }
+
+/** IGT Side Tray (FES-043-BK): a 500 x 191 black stainless sheet with no legs, hung off an end by two
+ *  spring shafts. Top face at y = 0, flush with its host like a board; the shafts' down legs at
+ *  `hooks` (mm, on the -z edge), which is where core.js aims them -- into the end piece's two holes.
+ *  From the photographs (a001/a002/a010): lips turned UP along the outer long edge and both ends, the
+ *  shafts' edge plain; four rivets in the middle hold the shafts' mount underneath. Lip height and the
+ *  shafts' run under the sheet are read off the photos, not published. */
+export function igtSideTrayGroup(w = 500, d = 191, h = 58,
+  { hooks = [[-143.9, -119.5], [143.9, -119.5]], color = 0x1f2124 } = {}) {
+  const g = new THREE.Group();
+  const coat = metal(color, 0.3, 0.62), steel = metal(0xdadde1, 0.5, 0.32);
+  const sheet = 1.5, lip = 7, r = 3.5, zEdge = -d / 2;
+  const plate = box(g, w, sheet, d, 0, coat, 0, -sheet / 2, 0);
+  box(g, w, lip + sheet, sheet, 0, coat, 0, (lip - sheet) / 2, d / 2 - sheet / 2);              // outer lip
+  for (const sx of [-1, 1])
+    box(g, sheet, lip + sheet, d, 0, coat, sx * (w / 2 - sheet / 2), (lip - sheet) / 2, 0);      // end lips
+  box(g, w, 8, sheet, 0, coat, 0, -sheet - 4, zEdge + sheet / 2);                                // turned-down shaft edge
+  for (const sx of [-1, 1]) for (const sz of [-1, 1])
+    cyl(g, 3, 3, 0.8, 10, steel, sx * 11, 0.2, sz * 9);                                          // the four rivets
+  box(g, 44, 8, 26, 2, steel, 0, -sheet - 4, 0);                                                  // the shafts' mount
+  // Each shaft: out of the mount under the sheet, to the edge, over it, and straight down into a
+  // hole -- the same path a board's wire hook takes, so it clears the end piece the same way.
+  const yU = -sheet - r, run = 2 - r, drop = -(h - lip);
+  for (const [hx, hz] of hooks) {
+    const sx = Math.sign(hx) || 1;
+    bentTube(g, [[sx * 18, yU, 0], [hx, yU, zEdge + 30], [hx, yU, zEdge - 3], [hx, run, zEdge - 8],
+      [hx, run, hz], [hx, drop, hz]], r, steel, { rad: [0, 12, 4, 4, 7, 0], radial: 8 });
+  }
+  return { group: g, body: plate };
+}
