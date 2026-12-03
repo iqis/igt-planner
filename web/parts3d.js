@@ -1301,6 +1301,7 @@ export function moduleGroup(p, w, d, h, color, topTex = null, cfg = null) {
   if (base === "KH-002BK") return takudoGroup(p.assembled_mm?.w ?? w, p.assembled_mm?.d ?? d, p.assembled_mm?.h ?? h, { rise: p.rise_mm ?? 20 });
   if (base === "PG-025") return shogiBoardGroup(p.assembled_mm?.w ?? w, p.assembled_mm?.d ?? d, p.assembled_mm?.h ?? h);
   if (base === "ST-210") return almaStoveGroup(p.assembled_mm?.w ?? w, p.assembled_mm?.d ?? d, p.assembled_mm?.h ?? h, { chimney: p.chimney_mm });
+  if (base === "CK-036") return lightTrayGroup(p.assembled_mm?.w ?? w, p.assembled_mm?.d ?? d, p.assembled_mm?.h ?? h);
   const bspec = burnerOf(p.sku);
   // GP-040 is not a burner -- it is the bare wire frame the GS-1000 stands in. Its own shape,
   // ahead of the generic branches that used to dress it in a housing, a head and a knob.
@@ -5282,18 +5283,23 @@ export const ALMA = { sink: 60, band: 110, flue: 50, chimneyR: 50 };
 export function almaStoveGroup(w = 271, d = 517, h = 356, { chimney = 2958 } = {}) {
   const g = new THREE.Group();
   const steel = metal(0xc6c9cc, 0.62, 0.42);
+  const pan = metal(0xaeb2b6, 0.55, 0.45);                 // the ash pan: the same stainless, in shade
   const dark = metal(0x3a3c40, 0.4, 0.6);
-  const glass = new THREE.MeshStandardMaterial({ color: 0x2a3036, metalness: 0.1, roughness: 0.08,
-    transparent: true, opacity: 0.32, depthWrite: false, side: THREE.DoubleSide });
+  // CLEAR glass, faintly tinted. The close crops of 00/01 look straight through the hood at the
+  // firebox floor and the far panes' edge strips; a dark tint read as a solid grey roof (audit 12-03).
+  const glass = new THREE.MeshStandardMaterial({ color: 0xdfe7ec, metalness: 0, roughness: 0.04,
+    transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide });
   const { sink, band, flue, chimneyR } = ALMA;
   const handleOut = 30;                                   // each handle's reach past the body
   const bodyD = d - 2 * handleOut;                        // 457: the firebox across the frame
-  // The base in the slot: a hair inside the slot's 250 x 360, the ash catcher below it.
-  const base = box(g, 246, sink, 356, 4, dark, 0, -sink / 2, 0);
-  // The firebox band, with its perforated vent strip on both long faces.
+  // The base in the slot: a hair inside the slot's 250 x 360 -- the stainless ash pan (00/01: steel,
+  // not black), the ends chamfered in toward its foot.
+  const base = box(g, 246, sink, 356, 4, pan, 0, -sink / 2, 0);
+  // The firebox band. Its vents run along the LONG faces (00/01: one dashed row, the dashes stepping
+  // up and down alternately, rivets between), not the ends.
   box(g, w, band, bodyD, 6, steel, 0, band / 2, 0);
-  for (const sz of [-1, 1]) for (let i = -5; i <= 5; i++)
-    box(g, 12, 8, 1.5, 1, dark, i * 20, band * 0.3, sz * (bodyD / 2 + 0.5));
+  for (const sx of [-1, 1]) for (let i = -8; i <= 8; i++)
+    box(g, 1.5, 4, 18, 1, dark, sx * (w / 2 + 0.5), band * 0.45 + (i % 2 ? 4 : -4), i * 25);
   // The hipped glass hood: four trapezoid panes between the band and the top plate.
   const hoodH = h - sink - band - 8;                       // the rest of the 356, less the top plate
   const tw = w * 0.55, td = bodyD * 0.62;                  // the top plate, from the photos' slope
@@ -5308,12 +5314,18 @@ export function almaStoveGroup(w = 271, d = 517, h = 356, { chimney = 2958 } = {
   const lo = [[-w / 2, y0, -bodyD / 2], [w / 2, y0, -bodyD / 2], [w / 2, y0, bodyD / 2], [-w / 2, y0, bodyD / 2]];
   const hi = [[-tw / 2, y1, -td / 2], [tw / 2, y1, -td / 2], [tw / 2, y1, td / 2], [-tw / 2, y1, td / 2]];
   for (let i = 0; i < 4; i++) pane([lo[i], lo[(i + 1) % 4], hi[(i + 1) % 4], hi[i]]);
-  // The stainless strips on the hood's four hips and round its foot.
-  for (let i = 0; i < 4; i++) bentTube(g, [lo[i], hi[i]], 4, steel);
-  bentTube(g, lo, 3, steel, { closed: true });
+  // The stainless strips that hold the panes: on the four hips, round the foot and round the top --
+  // flat bars ~12 wide in the crops, the frame you read the hood by.
+  for (let i = 0; i < 4; i++) bentTube(g, [lo[i], hi[i]], 6, steel);
+  bentTube(g, lo, 5, steel, { closed: true });
+  bentTube(g, hi, 5, steel, { closed: true });
   // Top plate and flue collar.
   box(g, tw + 10, 8, td + 10, 3, steel, 0, y1 + 4, 0);
   cyl(g, chimneyR + 6, chimneyR + 6, flue, 28, steel, 0, y1 + 8 + flue / 2, 0);
+  // Two wire carry handles standing up off the top plate's ends (00/01: an upright U at each end).
+  for (const sz of [-1, 1]) bentTube(g, [
+    [-tw * 0.3, y1 + 8, sz * (td / 2 - 12)], [-tw * 0.3, y1 + 38, sz * (td / 2 - 12)],
+    [tw * 0.3, y1 + 38, sz * (td / 2 - 12)], [tw * 0.3, y1 + 8, sz * (td / 2 - 12)]], 3, steel, { rad: 6 });
   // A U handle out of each end, at the band.
   for (const sz of [-1, 1]) bentTube(g, [
     [-w * 0.32, band * 0.55, sz * bodyD / 2], [-w * 0.32, band * 0.55, sz * (d / 2 - 4)],
@@ -5369,8 +5381,8 @@ export function nogaTableGroup(w = 543, d = 496, h = 400, { frame = 0x1e2023 } =
 export function mkStoveGroup(w = 590, d = 360, h = 480, { chimney = 2000 } = {}) {
   const g = new THREE.Group();
   const steel = metal(0xc9ccd0, 0.62, 0.4), dark = metal(0x3b3e43, 0.4, 0.6), black = metal(0x16171a, 0.2, 0.8);
-  const glass = new THREE.MeshStandardMaterial({ color: 0x2a3036, metalness: 0.1, roughness: 0.08,
-    transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide });
+  const glass = new THREE.MeshStandardMaterial({ color: 0xdfe7ec, metalness: 0, roughness: 0.04,
+    transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide });
   const sink = 15, stand = 154, skirt = 60, fire = h - stand - skirt - 12;
   const y0 = -sink, ys = y0 + stand, yf = ys + skirt, yt = yf + fire;
   // the stand: a post at each corner of the two-unit footprint, rails round its foot, the ash drawer
@@ -5383,18 +5395,36 @@ export function mkStoveGroup(w = 590, d = 360, h = 480, { chimney = 2000 } = {})
   // the louvred skirt, a little wider than the stand
   box(g, w - 40, skirt, d - 16, 3, steel, 0, ys + skirt / 2, 0);
   for (const sz of [-1, 1]) for (let i = -4; i <= 4; i++) box(g, 30, 6, 1.5, 0, black, i * 56, ys + skirt * 0.55, sz * ((d - 16) / 2 + 0.5));
-  // the firebox: a window in each long side, a feed door in each end, the top plate and flue collar
-  const bw = w - 30, bd = d - 20;
-  box(g, bw, fire, bd, 4, steel, 0, yf + fire / 2, 0);
+  // The firebox: HOLLOW sheet, a window in each long side, a feed door in each end. Through one
+  // window you see out of the other (06/07: the far window's white backdrop fills the near one), so
+  // it is drawn as plates round the windows, not a steel block behind the glass (audit 12-03).
+  const bw = w - 30, bd = d - 20, tk = 3;
+  const wy = yf + fire * 0.58, ww = 440, wh = 140, side = (bw - ww) / 2;
+  box(g, bw, tk, bd, 0, steel, 0, yf + tk / 2, 0);                                   // floor
+  for (const sx of [-1, 1]) box(g, tk, fire, bd, 0, steel, sx * (bw / 2 - tk / 2), yf + fire / 2, 0);
   for (const sz of [-1, 1]) {
-    const pane = new THREE.Mesh(new THREE.PlaneGeometry(440 * MM, 140 * MM), glass);
-    pane.position.set(0, (yf + fire * 0.58) * MM, sz * (bd / 2 + 1) * MM);
+    const z = sz * (bd / 2 - tk / 2);
+    box(g, bw, wy - wh / 2 - yf, tk, 0, steel, 0, (yf + wy - wh / 2) / 2, z);      // under the window
+    box(g, bw, yt - wy - wh / 2, tk, 0, steel, 0, (yt + wy + wh / 2) / 2, z);      // over it
+    for (const sx of [-1, 1]) box(g, side, wh, tk, 0, steel, sx * (ww / 2 + side / 2), wy, z);
+    const pane = new THREE.Mesh(new THREE.PlaneGeometry(ww * MM, wh * MM), glass);
+    pane.position.set(0, wy * MM, sz * (bd / 2 + 1) * MM);
     g.add(pane);
-    box(g, 440, 4, 4, 0, black, 0, yf + fire * 0.58 + 72, sz * (bd / 2 + 2));
-    box(g, 440, 4, 4, 0, black, 0, yf + fire * 0.58 - 72, sz * (bd / 2 + 2));
+    box(g, ww + 8, 4, 4, 0, black, 0, wy + wh / 2 + 2, sz * (bd / 2 + 2));
+    box(g, ww + 8, 4, 4, 0, black, 0, wy - wh / 2 - 2, sz * (bd / 2 + 2));
   }
+  // inside: the baffle across the window's top (04/05: the bright strip there) and the grate bars
+  const baffle = box(g, bw - 2 * tk - 4, 3, bd * 0.8, 0, steel, 0, wy + wh / 2 - 16, 0);
+  baffle.rotation.x = 0.28;
+  for (let i = -6; i <= 6; i++) box(g, 6, 6, bd - 2 * tk - 10, 0, dark, i * 36, yf + 14, 0);
   for (const sx of [-1, 1]) {
-    box(g, 4, fire * 0.6, bd * 0.7, 2, dark, sx * (bw / 2 + 2), yf + fire * 0.5, 0);           // feed door
+    // the feed door: stainless, three rows of slanted louvres (08: the door the glove opens), handle
+    const dx = sx * (bw / 2 + 2);
+    box(g, 4, fire * 0.66, bd * 0.72, 2, steel, dx, yf + fire * 0.48, 0);
+    for (const ry of [0.22, 0.42, 0.62]) for (let i = -2; i <= 2; i++) {
+      const s = box(g, 1.5, 4, 30, 1, black, sx * (bw / 2 + 4.2), yf + fire * ry, i * 46);
+      s.rotation.x = -0.5;
+    }
     bentTube(g, [[sx * (bw / 2 + 2), yt - 40, -90], [sx * (w / 2 + 6), yt - 40, -90],
       [sx * (w / 2 + 6), yt - 40, 90], [sx * (bw / 2 + 2), yt - 40, 90]], 5, steel, { rad: 10 });   // handle
   }
@@ -5421,8 +5451,11 @@ export function takudoGroup(w = 371, d = 358, h = 334, { rise = 20 } = {}) {
   const g = new THREE.Group();
   const black = metal(0x141518, 0.3, 0.55), grey = metal(0x9aa3ad, 0.55, 0.4), chrome = metal(0xd9dde2, 0.9, 0.2);
   const yb = rise - h;                                      // the 置台's underside
-  cyl(g, d / 2, d / 2, 14, 40, black, 0, yb + 7, 0);        // 置台, the stand tray
-  const tank = cyl(g, 150, 150, 96, 40, black, 0, yb + 14 + 48, 0);
+  // 置台: a wide black dish with a turned-up rim (00/01: its rim carries the logo plate)
+  cyl(g, d / 2 - 6, d / 2 - 16, 10, 40, black, 0, yb + 5, 0);
+  cyl(g, d / 2, d / 2 - 6, 22, 40, black, 0, yb + 11, 0);
+  // the tank: grey steel, not black (00/01: the black is the dish under it and the 燃焼筒 over it)
+  const tank = cyl(g, 150, 150, 96, 40, grey, 0, yb + 14 + 48, 0);
   cyl(g, 120, 130, 70, 40, grey, 0, yb + 110 + 35, 0);      // the wick body and its knob ring
   cyl(g, 18, 18, 30, 16, metal(0xb3332b, 0.2, 0.6), 0, yb + 140, 132, Math.PI / 2);
   cyl(g, 100, 108, h - 210, 40, black, 0, yb + 180 + (h - 210) / 2 - 15, 0);   // 燃焼筒
@@ -5441,20 +5474,38 @@ export function takudoGroup(w = 371, d = 358, h = 334, { rise = 20 } = {}) {
   return { group: g, body: tank };
 }
 
+/** IGT Light Tray Half Unit (CK-036; IGTライトトレー ハーフユニット): a black cation-coated aluminium
+ *  sheet, 125 x 360, its two short ends folded DOWN over the rails (gallery CK-036 a001/a002: the
+ *  lips, each with a notch either side). The 10 published is the lips' depth; the sheet itself is
+ *  thin -- the fall-through slab drew it as a 10 mm plate (audit 12-03). Top face at y = 0. */
+export function lightTrayGroup(w = 125, d = 360, h = 10, { color = 0x1f2124 } = {}) {
+  const g = new THREE.Group();
+  const coat = metal(color, 0.3, 0.62);
+  const sheet = 1.6;
+  const body = box(g, w, sheet, d, 0, coat, 0, -sheet / 2, 0);
+  for (const sz of [-1, 1]) {
+    // the lip, less a notch 10 in from each corner
+    box(g, w - 40, h, sheet, 0, coat, 0, -h / 2, sz * (d / 2 - sheet / 2));
+    for (const sx of [-1, 1]) box(g, 8, h, sheet, 0, coat, sx * (w / 2 - 4), -h / 2, sz * (d / 2 - sheet / 2));
+  }
+  return { group: g, body };
+}
+
 /** IGT Shogi Board (PG-025; IGT将棋盤): a 1.5-unit hinoki board that drops into the frame like a
  *  table top (商品説明: IGT規格の1.5ユニットサイズ) and folds in half for its bag. Its size prints
  *  garbled on the JP page (37736018(h)mm = 377 x 360 x 18); the US page sells it as IGT Shogi.
  *  A 9 x 9 grid of ink lines with the four star points, the fold across the middle. Top at y = 0. */
 export function shogiBoardGroup(w = 377, d = 360, h = 18) {
   const g = new THREE.Group();
-  const hinoki = new THREE.MeshStandardMaterial({ color: 0xe6c993, metalness: 0, roughness: 0.75 });
-  const ink = new THREE.MeshStandardMaterial({ color: 0x2a2219, metalness: 0, roughness: 0.9 });
+  // 01/06: laminated hinoki, a warm pale honey; the grid is ruled thin in a mid brown
+  const hinoki = new THREE.MeshStandardMaterial({ color: 0xcf9a5c, metalness: 0, roughness: 0.75 });
+  const ink = new THREE.MeshStandardMaterial({ color: 0x8a5a30, metalness: 0, roughness: 0.9 });
   const body = box(g, w, h, d, 2, hinoki, 0, -h / 2, 0);
   box(g, 1.2, 0.6, d, 0, metal(0x8b6c3e, 0.2, 0.8), 0, 0.1, 0);            // the fold
   const gw = 300, gd = 330;                                                // 9 x 9, cells longer than wide
   for (let i = 0; i <= 9; i++) {
-    box(g, 1.2, 0.4, gd, 0, ink, -gw / 2 + (i * gw) / 9, 0.2, 0);
-    box(g, gw, 0.4, 1.2, 0, ink, 0, 0.2, -gd / 2 + (i * gd) / 9);
+    box(g, 0.9, 0.4, gd, 0, ink, -gw / 2 + (i * gw) / 9, 0.2, 0);
+    box(g, gw, 0.4, 0.9, 0, ink, 0, 0.2, -gd / 2 + (i * gd) / 9);
   }
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) cyl(g, 3, 3, 0.6, 10, ink, sx * gw / 6, 0.3, sz * gd / 6);
   return { group: g, body };
@@ -5516,17 +5567,25 @@ export function oneActionRackGroup(w = 1020, d = 360, h = 830, { frame = 0x1b1c1
   const g = new THREE.Group();
   const blk = metal(frame, 0.35, 0.55);
   const oak = new THREE.MeshStandardMaterial({ color: wood, metalness: 0, roughness: 0.7 });
-  const t = 22, topX = w / 2 - 120, footX = w / 2 - 70, z = d / 2 - 18;
+  // Measured on the front elevation (03, 1020 = 410 px): each leg 185 in from the board's end at the
+  // top, 65 at the foot -- a clear A, not near-vertical posts. The rails under each board run the
+  // board's whole length (05, the bare frame), and wire stays brace them: the top rail's overhanging
+  // end from OUTSIDE the leg, the lower rail from INSIDE it, ~160 down the leg (audit 12-03).
+  const t = 22, topX = w / 2 - 185, footX = w / 2 - 65, z = d / 2 - 18;
+  const legX = y => footX + (topX - footX) * y / (h - t);
   let body = null;
   for (const y of shelves) {
     const b = box(g, w, t, d, 2, oak, 0, y - t / 2, 0);
     body = body || b;
-    for (const sz of [-1, 1]) box(g, 2 * topX + 40, 14, 14, 1, blk, 0, y - t - 7, sz * z);
+    for (const sz of [-1, 1]) box(g, w - 20, 14, 14, 1, blk, 0, y - t - 7, sz * z);
   }
-  for (const sx of [-1, 1]) for (const sz of [-1, 1])
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
     bentTube(g, [[sx * topX, h - t, sz * z], [sx * footX, 0, sz * z]], 9, blk);
-  for (const sx of [-1, 1]) for (const y of shelves)
-    bentTube(g, [[sx * (topX - 4), y - t - 14, -z], [sx * (topX - 4), y - t - 90, z]], 3, blk);
+    const [lo, hi] = [Math.min(...shelves), Math.max(...shelves)];
+    bentTube(g, [[sx * (w / 2 - 14), hi - t - 14, sz * z], [sx * legX(hi - t - 160), hi - t - 160, sz * z]], 2, blk);
+    if (lo !== hi)
+      bentTube(g, [[sx * (legX(lo) - 190), lo - t - 14, sz * z], [sx * legX(lo - t - 160), lo - t - 160, sz * z]], 2, blk);
+  }
   return { group: g, body };
 }
 

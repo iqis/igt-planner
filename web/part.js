@@ -274,6 +274,9 @@ function benchGeo(p, box) {
   // The IGT side tray: no legs, two shafts that drop into an end's holes (parts3d igtSideTrayGroup).
   if (role === "side_tray") return igtSideTrayGroup(w, d, h, { hooks: p.hooks_mm, color }).group;
 
+  // BG-016 is a tall tote (two handles meeting over the top), not a wrap case -- and it must come
+  // BEFORE the case branch, or it is drawn as a grey roll in the default case colour (audit 12-03).
+  if (sku === "BG-016") return softBoxGroup(w, d, h, { cloth: Number(p.fabric_hex) || undefined }).group;
   if (role === "case") return caseGroup(w, d, h, color).group;
   if (role === "rails" && SECTION)
     return railsGroup({ w, d, thick: h, section: SECTION, color }).group;
@@ -295,7 +298,6 @@ function benchGeo(p, box) {
   if (sku === "GR-006") return grillPanGroup().group;                    // a black steel pan
   if (role === "storage")                                                 // BG-031/032, FES-366: a closed soft box
     return softBoxGroup(w, d, h, { cloth: Number(p.fabric_hex) || undefined }).group;
-  if (sku === "BG-016") return softBoxGroup(w, d, h, { cloth: Number(p.fabric_hex) || undefined }).group;   // a tall tote, not a wrap case
   if (sku === "GF-010") return slatInsertGroup(w, d, h, color).group;    // eight half-round slats
   if (sku === "GF-015") return gardenUnitTableGroup(w, d, h).group;      // slatted top, IGT opening, square legs
   if (sku === "ST-032BP") return basePlateGroup(w, d, h).group;          // black tray with four slots

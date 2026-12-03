@@ -12,6 +12,13 @@ a new feature bumps the minor number, a fix the patch. Released versions are on
   (frames and bamboo boards in a U), Osaka Rinku's low duo table (two collapsible frames, a Takudo)
   and Tosashimizu's low style set.
 - Examples card: the pictures keep their shape; they were cropped to tall strips.
+- **The newer parts checked against Snow Peak's photographs.** The Alma Stove's hood is clear glass
+  in its stainless strips, with its two carry handles on top; it read as a grey steel roof. The MK
+  Stove's firebox is hollow, so you look through one window and out of the other, and its end doors
+  are louvred stainless; they were black panels. The Single Action Rack stands on splayed legs with
+  wire stays. The Light Tray is a thin sheet with its ends folded down, not a 10 mm slab. The Takudo
+  has its grey tank and wide black dish, the shogi board is warmer hinoki with fine brown lines, and
+  the Gear Tote M is black.
 - **Other makers' inserts** (on dev; not in a release yet). 24 slot inserts from Camping Moon,
   BUENOFE, 37Camp and Biloc, in a section of their own, grouped by maker. Each one is checked against the IGT slot first: its
   maker's published size has to fit what we measured off Snow Peak's own parts, or Kōrogi has to

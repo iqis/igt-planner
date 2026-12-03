@@ -1,4 +1,4 @@
-# Status — 2026-12-03: v1.5.0 on prod; dev ahead by the Snow Peak store layouts + the 24 third-party inserts (held)
+# Status — 2026-12-03: v1.5.0 on prod; dev ahead by the Snow Peak store layouts, the newer-parts shape audit + the 24 third-party inserts (held)
 
 **Release 1.5.0 (owner: 这部分可以上prod; scope: hold the inserts).** Ships the 12 watch parts, the
 half net + half griddle, the December prices and the Takibi stand / compact Jikaro / LV-091 rulings.
@@ -6,6 +6,21 @@ The third-party inserts stay on dev: `build_public.py` `HOLD_THIRD_PARTY = True`
 a `brand` from the prod catalog copy (so no palette rows, no /p/ pages; part_pages.mjs now reads the
 SHIPPED catalog) and AI.md's `<!-- third-party -->` passages; the empty palette section hides. To
 release them: set it False, move their CHANGELOG bullet into a version.
+
+## 2026-12-03: the parts added since 1.4.5, set beside the photographs (dev)
+
+The 2026-11 audit covered the parts then in the catalogue; the 23 Snow Peak parts added since had not
+been checked the same way. Run: `data/runs/2026-12-03T05-24-57Z_model-audit-new/` (render_bench.mjs
+now frames a stove's BODY, not its 2-3 m chimney; make_sheets.py / pair.py put the photos beside the
+renders; findings.md). Fixed: ST-210 Alma (the hood is clear glass in flat strips, top carry handles,
+vents on the long faces, a steel ash pan), ST-110 MK (hollow firebox you see through, louvred end
+doors, baffle and grate), LV-250 (legs 185 / 65 in from the ends, A-shaped, rails full length, wire
+stays outside the leg at the top and inside it at the bottom), CK-036 (new `lightTrayGroup`: a 1.6
+sheet, lips down at the short ends; it fell through to a 10 mm slab), KH-002BK (grey tank, black
+dish), PG-025 (hinoki tone, thin brown lines), BG-016 on the bench (its tote branch sat after the
+`role === "case"` branch and never ran). Looked at and left: CK-912/913/914 and their rails, CK-055,
+DB-030, LV-500 (the top overhangs its legs a little more than the hero shows), LV-010TR (the stay
+between the X's may be a diagonal wire, not a bar), FES-043-BK, FES-366, ST-032BSR.
 
 ## 2026-12-03: Snow Peak store layouts as examples (dev)
 
