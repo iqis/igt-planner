@@ -1,4 +1,7 @@
-# Status — 2026-12-03: v1.5.0 on prod; dev ahead by the Snow Peak store layouts, the newer-parts shape audit + the 24 third-party inserts (held)
+# Status — 2026-12-03: v1.6.0 on prod; dev ahead only by the 24 third-party inserts (held)
+
+**Release 1.6.0 (owner 12-03: 行，上吧; scope: 不含第三方插件).** Ships the four Snow Peak store layouts
+(examples), the examples-card image fix and the newer-parts shape fixes. `HOLD_THIRD_PARTY` stays True.
 
 **Release 1.5.0 (owner: 这部分可以上prod; scope: hold the inserts).** Ships the 12 watch parts, the
 half net + half griddle, the December prices and the Takibi stand / compact Jikaro / LV-091 rulings.

@@ -6,6 +6,14 @@ a new feature bumps the minor number, a fix the patch. Released versions are on
 
 ## [Unreleased]
 
+- **Other makers' inserts** (on dev; not in a release yet). 24 slot inserts from Camping Moon,
+  BUENOFE, 37Camp and Biloc, in a section of their own, grouped by maker. Each one is checked against the IGT slot first: its
+  maker's published size has to fit what we measured off Snow Peak's own parts, or Kōrogi has to
+  have test-fitted it. The part page says which, and says when a height is estimated. The review,
+  with the brands not taken yet and why, is in docs/third-party.md.
+
+## [1.6.0] — 2026-12-03
+
 - **Snow Peak store layouts.** Four new examples, rebuilt from the staff layouts on Snow Peak Japan's
   Layout System page, under a heading of their own with a link to it: Osaka Rinku's standing kitchen
   (2.2 m at 830, double burner, gabbing stand and shelf under it), Tosashimizu's kitchen and counter
@@ -19,11 +27,6 @@ a new feature bumps the minor number, a fix the patch. Released versions are on
   wire stays. The Light Tray is a thin sheet with its ends folded down, not a 10 mm slab. The Takudo
   has its grey tank and wide black dish, the shogi board is warmer hinoki with fine brown lines, and
   the Gear Tote M is black.
-- **Other makers' inserts** (on dev; not in a release yet). 24 slot inserts from Camping Moon,
-  BUENOFE, 37Camp and Biloc, in a section of their own, grouped by maker. Each one is checked against the IGT slot first: its
-  maker's published size has to fit what we measured off Snow Peak's own parts, or Kōrogi has to
-  have test-fitted it. The part page says which, and says when a height is estimated. The review,
-  with the brands not taken yet and why, is in docs/third-party.md.
 
 ## [1.5.0] — 2026-12-02
 
