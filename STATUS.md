@@ -1,4 +1,11 @@
-# Status — 2026-12-02: v1.4.6 on prod; dev ahead (third-party inserts, store refresh, 12 new parts)
+# Status — 2026-12-02: v1.5.0 on prod; dev ahead only by the 24 third-party inserts (held)
+
+**Release 1.5.0 (owner: 这部分可以上prod; scope: hold the inserts).** Ships the 12 watch parts, the
+half net + half griddle, the December prices and the Takibi stand / compact Jikaro / LV-091 rulings.
+The third-party inserts stay on dev: `build_public.py` `HOLD_THIRD_PARTY = True` drops every part with
+a `brand` from the prod catalog copy (so no palette rows, no /p/ pages; part_pages.mjs now reads the
+SHIPPED catalog) and AI.md's `<!-- third-party -->` passages; the empty palette section hides. To
+release them: set it False, move their CHANGELOG bullet into a version.
 
 ## 2026-12-02 (later): the 12 watch candidates IN, CK-160 half net + half griddle (dev; prod on hold)
 

@@ -23,7 +23,8 @@ const CHANNEL = process.argv[3] || "prod";
 const SITE = CHANNEL === "dev" ? "https://igt-dev.iqis.app" : "https://igt.iqis.app";
 const PORT = 8819;
 
-const cat = f => JSON.parse(readFileSync(join(ROOT, "catalog", f), "utf8"));
+// The catalogue that SHIPS (dist/catalog): a prod build holds some parts back (build_public.py).
+const cat = f => JSON.parse(readFileSync(join(DIST, "catalog", f), "utf8"));
 core.loadCatalog({ catalog: cat("igt-catalog.json"), colors: cat("colors.json"),
   textures: cat("textures.json"), fittings: cat("frame_fittings.json"), experimental: CHANNEL === "dev" });
 const PARTS = core.PARTS;

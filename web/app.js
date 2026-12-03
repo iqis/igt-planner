@@ -3228,6 +3228,7 @@ function paintPalette() {
     if (lead.toLowerCase() === maker.toLowerCase()) nm.textContent = nm.textContent.slice(maker.length).trimStart();
     third.append(row);
   }
+  third.closest(".cat").style.display = byMaker.length ? "" : "none";   // prod holds them back (build_public)
 
   // Hanging racks occupy 2U of the grid but hang BELOW the frame instead of sitting in it.
   // One per frame -- their side frames collide otherwise (both manuals say so). So they are

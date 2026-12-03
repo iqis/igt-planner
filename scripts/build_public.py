@@ -53,6 +53,11 @@ def commit():
 PHOTO_FREE = {"brushed_steel.jpg", "canvas.jpg", "chair_mesh.png"}
 BENCH = {"part.html", "part.js", "part.css"}
 CATALOG = ["igt-catalog.json", "colors.json", "textures.json", "frame_fittings.json"]
+# Other makers' inserts (catalog/thirdparty.json, every part with a `brand`) are on DEV ONLY until the
+# owner releases them -- owner 2026-12-02: prod 1.5.0 ships without them. A prod build drops them from
+# the catalog copy (so no palette rows and no part pages) and drops docs/AI.md's passages between
+# <!-- third-party --> and <!-- /third-party -->. To release them: set this False.
+HOLD_THIRD_PARTY = True
 
 # HSTS: once a browser has seen the site over https it never tries plain http again (a year). The
 # http -> https redirect itself is the zone's "Always Use HTTPS", plus the Worker for its own paths.
@@ -143,6 +148,12 @@ def main():
 
     for name in CATALOG:
         shutil.copy2(ROOT / "catalog" / name, DIST / "catalog" / name)
+    if CHANNEL == "prod" and HOLD_THIRD_PARTY:
+        cat_path = DIST / "catalog" / "igt-catalog.json"
+        cat = json.loads(cat_path.read_text(encoding="utf-8"))
+        cat["parts"] = [p for p in cat["parts"] if not p.get("brand")]
+        cat["count"] = len(cat["parts"])
+        cat_path.write_text(json.dumps(cat, ensure_ascii=False, indent=1), encoding="utf-8")
 
     build = (DIST / "web" / "build.js").read_text(encoding="utf-8")
     build, n1 = re.subn(r"export const PUBLIC = false;", "export const PUBLIC = true;", build)
@@ -161,6 +172,8 @@ def main():
     # The AI entry: ONE source (docs/AI.md), two forms -- llms.txt at the site root for agents, and a
     # rendered page for people, linked from the planner's header.
     ai_md = (ROOT / "docs" / "AI.md").read_text(encoding="utf-8")
+    if CHANNEL == "prod" and HOLD_THIRD_PARTY:
+        ai_md = re.sub(r"<!-- third-party -->.*?<!-- /third-party -->\n?", "", ai_md, flags=re.S)
     (DIST / "llms.txt").write_text(ai_md, encoding="utf-8")
     body = markdown.markdown(ai_md, extensions=["fenced_code", "tables"])
     (DIST / "web" / "ai.html").write_text(AI_PAGE.replace("{{BODY}}", body), encoding="utf-8")

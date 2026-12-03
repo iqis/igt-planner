@@ -6,6 +6,14 @@ a new feature bumps the minor number, a fix the patch. Released versions are on
 
 ## [Unreleased]
 
+- **Other makers' inserts** (on dev; not in a release yet). 24 slot inserts from Camping Moon,
+  BUENOFE, 37Camp and Biloc, in a section of their own, grouped by maker. Each one is checked against the IGT slot first: its
+  maker's published size has to fit what we measured off Snow Peak's own parts, or Kōrogi has to
+  have test-fitted it. The part page says which, and says when a height is estimated. The review,
+  with the brands not taken yet and why, is in docs/third-party.md.
+
+## [1.5.0] — 2026-12-02
+
 - **Twelve more Snow Peak parts.** The MK Stove builds into the middle of a frame, between trays,
   as its manual says; the planner refuses it off centre. The Takudo kerosene stove hangs in a
   frame, and the IGT shogi board drops in like a table top. The Mesh Rack Stand, Gabbing Stand,
@@ -13,11 +21,6 @@ a new feature bumps the minor number, a fix the patch. Released versions are on
   colours), the Gear Tote M and the Table Top Architect set are in the catalogue.
 - **Half net + half griddle.** The Double BBQ Box and the Takibi's grill bridge can now take a
   half net beside the half griddle (S-029HA + S-029HD). Both go on the bill.
-- **Other makers' inserts.** 24 slot inserts from Camping Moon, BUENOFE, 37Camp and Biloc, in a
-  section of their own, grouped by maker. Each one is checked against the IGT slot first: its
-  maker's published size has to fit what we measured off Snow Peak's own parts, or Kōrogi has to
-  have test-fitted it. The part page says which, and says when a height is estimated. The review,
-  with the brands not taken yet and why, is in docs/third-party.md.
 - **Prices and stock, December 2026.** Read from the stores' own daily listings. A part's price is
   now its regular price: Black Friday prices and clearance markdowns no longer show as the price.
   Parts that had no Japanese or UK price have one where the store lists them.

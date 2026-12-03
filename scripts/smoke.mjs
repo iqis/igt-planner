@@ -19,6 +19,8 @@ const PORT = 8817;
 // there, and one extra check -- that the page never asked for a photograph.
 const SERVE_ROOT = process.env.SMOKE_ROOT ? join(ROOT, process.env.SMOKE_ROOT) : ROOT;
 const PUBLIC = SERVE_ROOT !== ROOT;
+// The prod build holds other makers' inserts back (build_public.py HOLD_THIRD_PARTY, owner 2026-12-02).
+const HOLD_THIRD = process.env.SMOKE_ROOT === "dist";
 const BASE = `http://127.0.0.1:${PORT}`;
 
 const BROWSERS = [
@@ -240,6 +242,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     return p.role !== "slot_module" || !(across >= 340 && across <= 365) || !(along >= p.span * 125 - 12 && along <= p.span * 125 + 1)
       || !p.fit_evidence?.length || !p.fit_src?.length;
   }).map(p => p.sku);
+  // (These read the REPO's catalogue whatever is served, so a prod build's hold does not touch them.)
   check("core: 24 third-party inserts, each inside the IGT slot window with its evidence", tp.length === 24 && !outside.length,
     JSON.stringify({ n: tp.length, outside }));
   const mixed = core.evaluate({ app: "igt-planner", v: 1, nodes: [{ i: 1, sku: "CK-149", leg: "CK-112", x: 0, z: 0, rot: 0,
@@ -359,6 +362,10 @@ try {
     stray: [...document.querySelectorAll("#cooking .part, #trays .part")].filter(r => window.__igt.PARTS?.[r.dataset.sku]?.brand
       || /^(CM|37C|BNF|BIL)-/.test(r.dataset.sku)).length,
   }));
+  if (HOLD_THIRD) {
+    const shown = await page.evaluate(() => document.querySelector("#thirdparty").closest(".cat").style.display !== "none");
+    check("palette: prod shows no other makers' section", third.rows === 0 && !shown, JSON.stringify({ ...third, shown }));
+  } else
   check("palette: other makers' 24 inserts in their own section", third.rows === 24 && third.live > 0 && third.stray === 0,
     JSON.stringify(third));
 
