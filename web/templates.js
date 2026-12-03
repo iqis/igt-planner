@@ -136,4 +136,80 @@ export const TEMPLATES = [
       { i: 5, sku: "FIG-ADULT", x: -250, z: 680, rot: Math.PI, pose: "ground" },
     ]),
   },
+
+  // ---- Snow Peak store layouts (by: "sp") -------------------------------------------------------
+  // Rebuilt from the staff layouts on Snow Peak Japan's "Snow Peak Layout System" page (SP_SOURCE),
+  // each from its photographs and its "利用アイテム" list (the list also carries colour variants and
+  // unrelated gear, so the photographs decide). Buffered 2026-12-02 in data/buffer/official-layouts/.
+  // What the catalogue cannot draw is left out: tableware, lanterns, the Takudo's own top plate, the
+  // tent. The grid shows these under their own heading, with a link to the page.
+  {
+    // Osaka Rinku, styling 61247486 ("王道のIGTハイスタイルキッチンレイアウト"): the Four Unit Frame at
+    // 830 with the Long table off its end -- "全幅約2.2m" (1096 + 1096) -- a double burner at the far
+    // end, the Gabbing Stand under the frame and the long folding shelf under the board.
+    id: "sp-kitchen", by: "sp", src: "https://ec.snowpeak.co.jp/staff/styling/detail/?id=61247486",
+    doc: doc("meadow", [
+      { i: 1, sku: "CK-150", leg: "CK-114", x: 0, z: 0, rot: 0, placements: [
+        { sku: "GS-230", span: 4, start: 0 }, { sku: "CK-085", span: 2, start: 4 },
+        { sku: "CK-085", span: 2, start: 6 }] },
+      { i: 2, sku: "CK-117TR", host: 1, edge: "end+x" },
+      { i: 3, sku: "DB-030", x: 250, z: 0, rot: 0 },
+      { i: 4, sku: "LV-066TR", x: 1100, z: 0, rot: 0 },
+    ]),
+  },
+  {
+    // Tosashimizu, styling 37970835 ("自由に組める不朽の名作！IGT"), the 830 "bar counter": a Four and a
+    // Three Unit Frame end to end (grill burner, flat burner, a bamboo insert), a table at the far
+    // end, and at the near end two right corners turning the run back on itself -- the photographs'
+    // semicircle -- into a bamboo counter along the kitchen, closed by a left corner.
+    id: "sp-counter", by: "sp", src: "https://ec.snowpeak.co.jp/staff/styling/detail/?id=37970835",
+    doc: doc("meadow", [
+      { i: 1, sku: "CK-150", leg: "CK-114", x: 0, z: 0, rot: 0, placements: [
+        { sku: "GS-355", span: 2, start: 0 }, { sku: "CK-085", span: 2, start: 2 },
+        { sku: "GS-450R-US", span: 2, start: 4 }, { sku: "CK-085", span: 2, start: 6 }] },
+      { i: 2, sku: "CK-149", leg: "CK-114", host: 1, edge: "end+x", placements: [
+        { sku: "CK-126TR", span: 4, start: 0 }, { sku: "CK-085", span: 2, start: 4 }] },
+      { i: 3, sku: "CK-116TR", host: 1, edge: "end-x" },
+      { i: 4, sku: "CK-119TR", host: 2, edge: "end+x" },
+      { i: 5, sku: "CK-119TR", host: 4, edge: "bracket" },
+      { i: 6, sku: "CK-117TR", host: 5, edge: "bracket" },
+      { i: 7, sku: "CK-116TR", host: 6, edge: "bracket" },
+      { i: 8, sku: "CK-118TR", host: 7, edge: "bracket" },
+      { i: 9, sku: "LV-077RD", x: -250, z: 1250, rot: Math.PI },
+      { i: 10, sku: "LV-077RD", x: 350, z: 1250, rot: Math.PI },
+      { i: 11, sku: "LV-077GY", x: 950, z: 1250, rot: Math.PI },
+    ]),
+  },
+  {
+    // Osaka Rinku, styling 57112388 (Zeyz Pro.): "IGTテーブルを2連結" -- the collapsible 3 and 2 Unit
+    // frames end to end on 400mm legs, the Takudo hanging in the 2 Unit, a grill burner and a flat
+    // burner in the 3 Unit, the half slide-top on the rail, a Takibi My Table, two low chairs.
+    id: "sp-duo", by: "sp", src: "https://ec.snowpeak.co.jp/staff/styling/detail/?id=57112388",
+    doc: doc("beach", [
+      { i: 1, sku: "CK-903", leg: "CK-112", x: 0, z: 0, rot: 0, placements: [
+        { sku: "CK-085", span: 2, start: 0 }, { sku: "GS-355", span: 2, start: 2 },
+        { sku: "GS-450R-US", span: 2, start: 4 }] },
+      { i: 2, sku: "CK-902", leg: "CK-112", host: 1, edge: "end-x", placements: [
+        { sku: "CK-026", span: 1, start: 0 }, { sku: "KH-002BK", span: 3, start: 1 }] },
+      { i: 3, sku: "CK-153TR", host: 1, edge: "rail-z" },
+      { i: 4, sku: "LV-039", x: -1500, z: 0, rot: 0 },
+      { i: 5, sku: "LV-091", x: 200, z: -800, rot: 0 },
+      { i: 6, sku: "LV-093", x: -500, z: 800, rot: Math.PI },
+    ]),
+  },
+  {
+    // Tosashimizu, styling 47074816 (Amenity Dome M + Hexa L): the IGT Low Style Set (FK-329) -- a
+    // Three Unit Frame on 400mm legs -- with a flat burner and two trays, a low chair either side.
+    id: "sp-low", by: "sp", src: "https://ec.snowpeak.co.jp/staff/styling/detail/?id=47074816",
+    doc: doc("meadow", [
+      { i: 1, sku: "CK-149", leg: "CK-112", x: 0, z: 0, rot: 0, placements: [
+        { sku: "GS-450R-US", span: 2, start: 0 }, { sku: "CK-085", span: 2, start: 2 },
+        { sku: "CK-085", span: 2, start: 4 }] },
+      { i: 2, sku: "LV-091", x: -350, z: -750, rot: 0 },
+      { i: 3, sku: "LV-091", x: 350, z: 750, rot: Math.PI },
+    ]),
+  },
 ];
+
+/** Where the "sp" layouts come from: Snow Peak Japan's Layout System page. */
+export const SP_SOURCE = "https://ec.snowpeak.co.jp/s/feature/LP/hfno/snow_peak_layout_system.html";

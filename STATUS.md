@@ -1,4 +1,4 @@
-# Status — 2026-12-02: v1.5.0 on prod; dev ahead only by the 24 third-party inserts (held)
+# Status — 2026-12-03: v1.5.0 on prod; dev ahead by the Snow Peak store layouts + the 24 third-party inserts (held)
 
 **Release 1.5.0 (owner: 这部分可以上prod; scope: hold the inserts).** Ships the 12 watch parts, the
 half net + half griddle, the December prices and the Takibi stand / compact Jikaro / LV-091 rulings.
@@ -6,6 +6,28 @@ The third-party inserts stay on dev: `build_public.py` `HOLD_THIRD_PARTY = True`
 a `brand` from the prod catalog copy (so no palette rows, no /p/ pages; part_pages.mjs now reads the
 SHIPPED catalog) and AI.md's `<!-- third-party -->` passages; the empty palette section hides. To
 release them: set it False, move their CHANGELOG bullet into a version.
+
+## 2026-12-03: Snow Peak store layouts as examples (dev)
+
+- **Owner asked for presets from the JP site's examples.** Source: Snow Peak Japan's "Snow Peak Layout
+  System" page (9 staff layouts, Low/Middle/High), buffered with each styling page and all 73 photos
+  in `data/buffer/official-layouts/` (cards.json, cards_items.json, photos/, sheets/). The
+  "利用アイテム" lists carry colour variants and unrelated gear, so the PHOTOGRAPHS decided each layout.
+- **Four rebuilt** (templates.js, `by: "sp"`, `src` = the styling page; SP_SOURCE = the page):
+  sp-kitchen (Rinku 61247486: CK-150@830 + GS-230 + 2x CK-085, CK-117TR off the end = the page's
+  "全幅約2.2m", DB-030 + LV-066TR under), sp-counter (Tosashimizu 37970835: CK-150 + CK-149 end to end
+  @830, CK-116TR at the far end, CK-119TR x2 = the photos' semicircle turning the run back, CK-117TR +
+  CK-116TR counter, CK-118TR closing it; 3 FD chairs), sp-duo (Rinku 57112388, Zeyz Pro.: CK-903 +
+  CK-902 @400, Takudo in the 2-unit, GS-355 + flat burner, CK-153TR, LV-039, LV-091 + LV-093),
+  sp-low (Tosashimizu 47074816: the IGT Low Style Set, CK-149@400).
+- **Not rebuilt:** the low-chair card (chairs, not a table), the 雪峰苑 BBQ card (same staff and site
+  as sp-counter; the takoyaki plate isn't in the catalogue), the Rarge Pro. tarp card (One Action
+  table, no IGT), Land Nest and Landlock (tents; the IGT barely shows).
+- Grid + file menu show them under "Snow Peak store layouts" with a link to the page (6 languages).
+- Fixed on the way: example pictures were 143x300 strips (`<img height=300>` beat the CSS aspect-ratio;
+  now `height: auto`). Also on prod until the next release.
+- Local-dev trap: the dev planner draws photo textures async, so a thumbnail or screenshot taken right
+  after a load can show bamboo BLACK. The public build's tpl/*.jpg are fine -- check those.
 
 ## 2026-12-02 (later): the 12 watch candidates IN, CK-160 half net + half griddle (dev; prod on hold)
 

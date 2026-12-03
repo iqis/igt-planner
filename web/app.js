@@ -6,7 +6,7 @@ import { PUBLIC, GRAIN_MEANS, CHANNEL, EXPERIMENTAL, VERSION, COMMIT } from "./b
 import { proceduralGrain } from "./proctex.js";
 import { icon, brand } from "./icons.js";
 import qrcode from "./vendor/qrcode.mjs";
-import { TEMPLATES } from "./templates.js";
+import { TEMPLATES, SP_SOURCE } from "./templates.js";
 import { initTour, startTour, tourTick, tourSeen, tourActive } from "./tour.js";
 import { t, getLang, setLang, applyStatic, LANGS } from "./i18n.js";
 import {
@@ -3669,16 +3669,29 @@ function paintEmpty() {
 // public builds draw them once, at build time (part_pages.mjs writes web/tpl/<id>.jpg), and the grid
 // just loads those. The working copy has no such files and still draws them here.
 const tplShot = tp => docShot(tp.doc, `tpl:${tp.id}`, 480, 300, "image/jpeg", tp.view || [.7, .55, .9], tp.zoom);
+// Ours first; then the layouts rebuilt from Snow Peak's own stores (by: "sp"), under a heading that
+// says so and links the page they came from.
 function templateGrid(after) {
-  const grid = el("div", "egrid");
-  for (const tp of TEMPLATES) {
-    const b = el("button", "ecard");
-    const shot = PUBLIC ? `tpl/${tp.id}.jpg?v=${VERSION}` : tplShot(tp);
-    b.innerHTML = (shot ? `<img src="${shot}" alt="" width="480" height="300">` : "") + `<b>${t(`tpl.${tp.id}`)}</b><span>${t(`tpl.${tp.id}.sub`)}</span>`;
-    b.onclick = () => { openTemplate(tp); after?.(); };
-    grid.append(b);
+  const wrap = el("div", "egroups");
+  const gridOf = list => {
+    const grid = el("div", "egrid");
+    for (const tp of list) {
+      const b = el("button", "ecard");
+      const shot = PUBLIC ? `tpl/${tp.id}.jpg?v=${VERSION}` : tplShot(tp);
+      b.innerHTML = (shot ? `<img src="${shot}" alt="" width="480" height="300">` : "") + `<b>${t(`tpl.${tp.id}`)}</b><span>${t(`tpl.${tp.id}.sub`)}</span>`;
+      b.onclick = () => { openTemplate(tp); after?.(); };
+      grid.append(b);
+    }
+    return grid;
+  };
+  wrap.append(gridOf(TEMPLATES.filter(tp => !tp.by)));
+  const sp = TEMPLATES.filter(tp => tp.by === "sp");
+  if (sp.length) {
+    const h = el("div", "esub");
+    h.innerHTML = `<b>${t("tpl.sp.head")}</b> <a href="${SP_SOURCE}" target="_blank" rel="noopener">${t("tpl.sp.src")}</a>`;
+    wrap.append(h, gridOf(sp));
   }
-  return grid;
+  return wrap;
 }
 
 /** Put a read layout on screen. */
@@ -4099,7 +4112,9 @@ function paintFiles() {
   });
 
   head(t("tpl.head"));
-  for (const tp of TEMPLATES) row(t(`tpl.${tp.id}`), t(`tpl.${tp.id}.sub`), () => openTemplate(tp));
+  for (const tp of TEMPLATES.filter(tp => !tp.by)) row(t(`tpl.${tp.id}`), t(`tpl.${tp.id}.sub`), () => openTemplate(tp));
+  head(t("tpl.sp.head"));
+  for (const tp of TEMPLATES.filter(tp => tp.by === "sp")) row(t(`tpl.${tp.id}`), t(`tpl.${tp.id}.sub`), () => openTemplate(tp));
 
   head(t(names.length ? "files.saved" : "files.none"));
   for (const n of names) {

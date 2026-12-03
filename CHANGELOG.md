@@ -6,6 +6,12 @@ a new feature bumps the minor number, a fix the patch. Released versions are on
 
 ## [Unreleased]
 
+- **Snow Peak store layouts.** Four new examples, rebuilt from the staff layouts on Snow Peak Japan's
+  Layout System page, under a heading of their own with a link to it: Osaka Rinku's standing kitchen
+  (2.2 m at 830, double burner, gabbing stand and shelf under it), Tosashimizu's kitchen and counter
+  (frames and bamboo boards in a U), Osaka Rinku's low duo table (two collapsible frames, a Takudo)
+  and Tosashimizu's low style set.
+- Examples card: the pictures keep their shape; they were cropped to tall strips.
 - **Other makers' inserts** (on dev; not in a release yet). 24 slot inserts from Camping Moon,
   BUENOFE, 37Camp and Biloc, in a section of their own, grouped by maker. Each one is checked against the IGT slot first: its
   maker's published size has to fit what we measured off Snow Peak's own parts, or Kōrogi has to
